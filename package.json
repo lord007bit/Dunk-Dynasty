@@ -1,0 +1,45 @@
+{
+  "name": "dunk-dynasty",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "server": "node dist/server/index.js",
+    "dev": "npm run build && node dist/server/index.js",
+    "typecheck": "tsc -p packages/engine/tsconfig.json && tsc -p packages/client/tsconfig.json && tsc -p packages/server/tsconfig.json && tsc -p packages/sim/tsconfig.json && tsc -p packages/net/tsconfig.json && tsc -p packages/tools/tsconfig.json && tsc -p tsconfig.tests.json",
+    "net:sim": "esbuild --bundle packages/tools/src/net-sim.ts --platform=node --format=esm --external:ws --outfile=scripts/.net-sim.mjs && node scripts/.net-sim.mjs",
+    "net:soak": "esbuild --bundle packages/tools/src/net-sim.ts --platform=node --format=esm --external:ws --outfile=scripts/.net-sim.mjs && node scripts/.net-sim.mjs --soak",
+    "lint": "eslint packages tests --max-warnings=0",
+    "test": "node packages/tools/src/copy-fixtures.mjs && node packages/tools/src/gen-audio-fixture.mjs && node packages/tools/src/manifest-gen.mjs && vitest run",
+    "e2e": "playwright test",
+    "ci": "npm run lint && npm run typecheck && npm run test && npm run build && npm run e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@gltf-transform/cli": "^4.5.1",
+    "@playwright/test": "^1.50.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20.0.0",
+    "@types/ws": "^8.18.2",
+    "@webgpu/types": "^0.1.60",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "gl-matrix": "^3.4.3",
+    "prettier": "^3.3.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "better-sqlite3": "^12.11.1"
+  }
+}
