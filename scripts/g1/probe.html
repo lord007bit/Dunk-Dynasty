@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>G1 probe</title></head>
+<body style="margin:0;background:#111">
+<canvas id="c" width="256" height="256"></canvas>
+<script>
+(async () => {
+  const R = { gpuApi: !!navigator.gpu, adapter: null, device: false, rendered: false, pixels: null, error: null, flags: location.hash || '' };
+  try {
+    if (!R.gpuApi) throw new Error('navigator.gpu missing');
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    if (!adapter) throw new Error('requestAdapter returned null');
+    R.adapter = { vendor: adapter.info?.vendor ?? '?', architecture: adapter.info?.architecture ?? '?', features: [...adapter.features].slice(0, 8) };
+    const device = await adapter.requestDevice();
+    device.lost.then((info) => { R.deviceLost = String(info.reason || info.message || 'unknown'); });
+    R.device = true;
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('webgpu');
+    const format = navigator.gpu.getPreferredCanvasFormat();
+    ctx.configure({ device, format, alphaMode: 'opaque' });
+    const module = device.createShaderModule({ code: `
+      struct VSOut { @builtin(position) pos: vec4f, @location(0) col: vec3f };
+      @vertex fn vs(@builtin(vertex_index) i: u32) -> VSOut {
+        var p = array<vec2f,3>(vec2f(0.0,-0.8), vec2f(-0.8,0.8), vec2f(0.8,0.8));
+        var c = array<vec3f,3>(vec3f(1.0,0.3,0.2), vec3f(0.2,1.0,0.4), vec3f(0.3,0.4,1.0));
+        var o: VSOut; o.pos = vec4f(p[i], 0.0, 1.0); o.col = c[i]; return o;
+      }
+      @fragment fn fs(o: VSOut) -> @location(0) vec4f { return vec4f(o.col, 1.0); }
+    `});
+    const pipeline = device.createRenderPipeline({ layout: 'auto', vertex: { module, entryPoint: 'vs' }, fragment: { module, entryPoint: 'fs', targets: [{ format }] } });
+    const enc = device.createCommandEncoder();
+    const pass = enc.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store', clearValue: { r: 0.05, g: 0.06, b: 0.1, a: 1 } }] });
+    pass.setPipeline(pipeline); pass.draw(3); pass.end();
+    // GPU-side readback: copy the rendered frame into a mappable buffer
+    const W = 256, H = 256, BPR = Math.ceil((W * 4) / 256) * 256;
+    const read = device.createBuffer({ size: BPR * H, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+    enc.copyTextureToBuffer({ texture: ctx.getCurrentTexture() }, { buffer: read, bytesPerRow: BPR, rowsPerImage: H }, [W, H, 1]);
+    device.queue.submit([enc.finish()]);
+    await read.mapAsync(GPUMapMode.READ);
+    const d = new Uint8Array(read.getMappedRange());
+    let sum = 0, sum2 = 0; const n = W * H;
+    for (let i = 0; i < W * H; i++) { const o = i * 4; const v = (d[o] + d[o+1] + d[o+2]) / 3; sum += v; sum2 += v * v; }
+    const mean = sum / n, sd = Math.sqrt(sum2 / n - mean * mean);
+    R.pixels = { mean: +mean.toFixed(2), sd: +sd.toFixed(2), format };
+    R.rendered = sd > 2;
+    read.unmap(); read.destroy();
+  } catch (e) { R.error = String(e && e.message || e); }
+  window.__probe = R;
+  document.title = R.rendered ? 'RENDERED' : 'NOT-RENDERED';
+  const pre = document.createElement('pre'); pre.textContent = JSON.stringify(R, null, 2); pre.style.color = '#eee'; document.body.appendChild(pre);
+})();
+</script></body></html>

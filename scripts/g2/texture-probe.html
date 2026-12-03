@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>texture path probe</title></head>
+<body><canvas id="c" width="64" height="64"></canvas>
+<script type="module">
+import { Scene, Renderer, Camera, DirectionalLight, makePlane } from '/engine.js';
+const out = {};
+const canvas = document.getElementById('c');
+const scene = new Scene(); const camera = new Camera(); const light = new DirectionalLight();
+const renderer = await Renderer.create(canvas, { scene, camera, light });
+renderer.resize(64, 64);
+light.intensity = 2.2; light.direction = [0.2, -0.6, -0.9]; light.ambientIntensity = 0.9;
+async function probeColor(name, bitmap) {
+  // render a full-screen quad with the texture, read back center pixel
+  const mat = renderer.materials.fromBitmap('p' + name, bitmap, { hasTexture: true });
+  renderer.attachMaterial(mat);
+  // clear scene, add plane at camera front
+  for (const r of [...scene.renderables]) scene.renderables.pop();
+  const geo = makePlane(2, 2, 1);
+  const mesh = renderer.createMesh('probe-' + name, geo);
+  const node = scene.node('probe-' + name);
+  // rotate XZ-plane (+Y normal) to face +Z (toward camera)
+  node.setLocal(new Float32Array([1,0,0,0, 0,0,-1,0, 0,1,0,0, 0,0,-1.5,1]));
+  scene.add({ node, mesh, material: mat, castShadow: false });
+  camera.autoOrbit = false;
+  camera.azimuth = 0; camera.elevation = 0; camera.radius = 1.7;
+  camera.setTarget(0, 0, -1.5);
+  camera.update(0.016, 1);
+  renderer.render(0.016); // canvas path (same as bench)
+  const px = await renderer.readbackPixels(16, 16);
+  const c = (8 * 16 + 8) * 4;
+  out[name] = { r: px.rgba[c], g: px.rgba[c + 1], b: px.rgba[c + 2] };
+}
+// A: canvas 2D → createImageBitmap(canvas)
+{
+  const cv = document.createElement('canvas'); cv.width = 32; cv.height = 32;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = 'rgb(200, 30, 30)'; ctx.fillRect(0, 0, 32, 32);
+  await probeColor('canvas', await createImageBitmap(cv));
+}
+// B: ImageData → createImageBitmap(imageData)
+{
+  const d = new ImageData(new Uint8ClampedArray(32 * 32 * 4).fill(0), 32, 32);
+  for (let i = 0; i < d.data.length; i += 4) { d.data[i] = 30; d.data[i+1] = 200; d.data[i+2] = 30; d.data[i+3] = 255; }
+  await probeColor('imagedata', await createImageBitmap(d));
+}
+// C: direct fetch → blob → createImageBitmap (control)
+{
+  const res = await fetch('/assets/textures/Asphalt007_Color.png');
+  await probeColor('file', await createImageBitmap(await res.blob()));
+}
+document.body.setAttribute('data-probe', 'done');
+window.__texprobe = out;
+</script></body></html>

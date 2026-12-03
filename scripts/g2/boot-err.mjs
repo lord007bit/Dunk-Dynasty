@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ channel: 'chromium', args: ['--enable-unsafe-webgpu','--enable-features=Vulkan','--use-vulkan=swiftshader','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--disable-dev-shm-usage'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 760 } });
+page.on('console', (m) => console.log(`[${m.type()}]`, m.text().slice(0, 400)));
+page.on('pageerror', (e) => console.log('[pageerror]', String(e).slice(0, 600)));
+await page.goto('http://127.0.0.1:4173/bench.html');
+await page.waitForTimeout(8000);
+console.log('data-bench:', await page.getAttribute('body', 'data-bench'));
+console.log('bench.error:', await page.evaluate(() => window.__bench?.error));
+await browser.close();

@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>G1 probe2</title></head>
+<body style="margin:0;background:#111">
+<canvas id="c" width="256" height="256"></canvas>
+<script>
+(async () => {
+  const R = { gpuApi: !!navigator.gpu, adapter: null, device: false, offscreen: null, canvas: null, error: null };
+  try {
+    if (!R.gpuApi) throw new Error('navigator.gpu missing');
+    let adapter = null;
+    for (let i = 0; i < 6 && !adapter; i++) {
+      adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+      if (!adapter) await new Promise(r => setTimeout(r, 700));
+    }
+    if (!adapter) throw new Error('requestAdapter returned null after retries');
+    R.adapter = { vendor: adapter.info?.vendor ?? '?', architecture: adapter.info?.architecture ?? '?' };
+    const device = await adapter.requestDevice();
+    R.device = true;
+    const format = 'rgba8unorm';
+    const W = 64, H = 64;
+    const module = device.createShaderModule({ code: `
+      struct VSOut { @builtin(position) pos: vec4f, @location(0) col: vec3f };
+      @vertex fn vs(@builtin(vertex_index) i: u32) -> VSOut {
+        var p = array<vec2f,3>(vec2f(0.0,-0.8), vec2f(-0.8,0.8), vec2f(0.8,0.8));
+        var c = array<vec3f,3>(vec3f(1.0,0.3,0.2), vec3f(0.2,1.0,0.4), vec3f(0.3,0.4,1.0));
+        var o: VSOut; o.pos = vec4f(p[i], 0.0, 1.0); o.col = c[i]; return o;
+      }
+      @fragment fn fs(o: VSOut) -> @location(0) vec4f { return vec4f(o.col, 1.0); }
+    `});
+    const pipeline = device.createRenderPipeline({ layout: 'auto', vertex: { module, entryPoint: 'vs' }, fragment: { module, entryPoint: 'fs', targets: [{ format }] } });
+
+    const stats = (d) => { let s=0,s2=0; const n=W*H; for (let i=0;i<n;i++){const o=i*4; const v=(d[o]+d[o+1]+d[o+2])/3; s+=v; s2+=v*v;} const m=s/n; return {mean:+m.toFixed(2), sd:+Math.sqrt(s2/n-m*m).toFixed(2)}; };
+    const readTex = async (tex) => {
+      const BPR = Math.ceil((W*4)/256)*256;
+      const buf = device.createBuffer({ size: BPR*H, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+      const enc = device.createCommandEncoder();
+      enc.copyTextureToBuffer({ texture: tex }, { buffer: buf, bytesPerRow: BPR, rowsPerImage: H }, [W,H,1]);
+      device.queue.submit([enc.finish()]);
+      await buf.mapAsync(GPUMapMode.READ);
+      const d = new Uint8Array(buf.getMappedRange());
+      const out = stats(d); buf.unmap(); buf.destroy(); return out;
+    };
+
+    // A) OFFSCREEN render target — pure GPU pipeline validation, no canvas involved
+    const tex = device.createTexture({ size: [W,H,1], format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
+    const enc = device.createCommandEncoder();
+    const pass = enc.beginRenderPass({ colorAttachments: [{ view: tex.createView(), loadOp: 'clear', storeOp: 'store', clearValue: { r:0.02,g:0.02,b:0.05,a:1 } }] });
+    pass.setPipeline(pipeline); pass.draw(3); pass.end();
+    device.queue.submit([enc.finish()]);
+    R.offscreen = await readTex(tex);
+    tex.destroy();
+
+    // B) canvas path with compositor frames before readback
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('webgpu');
+    ctx.configure({ device, format, alphaMode: 'opaque' });
+    const drawFrame = () => {
+      const e = device.createCommandEncoder();
+      const p = e.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store', clearValue: { r:0.05,g:0.06,b:0.1,a:1 } }] });
+      p.setPipeline(pipeline); p.draw(3); p.end();
+      device.queue.submit([e.finish()]);
+    };
+    drawFrame();
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    drawFrame();
+    await new Promise(r => setTimeout(r, 150));
+    R.canvas = await readTex(ctx.getCurrentTexture());
+    R.rendered = R.offscreen && R.offscreen.sd > 2;
+  } catch (e) { R.error = String(e && e.message || e); }
+  window.__probe = R;
+  document.title = R.rendered ? 'RENDERED' : 'NOT-RENDERED';
+  const pre = document.createElement('pre'); pre.textContent = JSON.stringify(R, null, 2); pre.style.color = '#eee'; document.body.appendChild(pre);
+})();
+</script></body></html>

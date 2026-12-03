@@ -1,0 +1,7266 @@
+{
+ "version": 8,
+ "count": 220,
+ "scenarios": [
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2299158209,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     3.172715747728944,
+     1.8315108049660926
+    ],
+    "ballSpawn": [
+     3.5727157477289437,
+     0.5,
+     1.8315108049660926
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "8f85c92a",
+    "finalHash": "10aede42",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1940283277,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     7.571307671256363,
+     -1.380232016835362
+    ],
+    "ballSpawn": [
+     7.971307671256364,
+     0.5,
+     -1.380232016835362
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "0c2f9e38",
+    "finalHash": "f8d07313",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3166980614,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     7.502061099559069,
+     0.14012698186561456
+    ],
+    "ballSpawn": [
+     7.902061099559069,
+     0.5,
+     0.14012698186561456
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "70bf29bb",
+    "finalHash": "a8987647",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1298934393,
+    "ticks": 300,
+    "holdTicks": 57,
+    "spawn": [
+     4.091826498694718,
+     -1.8998664830811323
+    ],
+    "ballSpawn": [
+     4.491826498694718,
+     0.5,
+     -1.8998664830811323
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "20536a49",
+    "finalHash": "ecc0ce35",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 535878560,
+    "ticks": 300,
+    "holdTicks": 84,
+    "spawn": [
+     5.30247864574194,
+     -1.4552296126261355
+    ],
+    "ballSpawn": [
+     5.70247864574194,
+     0.5,
+     -1.4552296126261355
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "e1779d44",
+    "finalHash": "4245167c",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3533227618,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     6.803427606448531,
+     2.128052317909897
+    ],
+    "ballSpawn": [
+     7.203427606448531,
+     0.5,
+     2.128052317909897
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3b4be2ae",
+    "finalHash": "a5cbf336",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 730602506,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     4.224259302020073,
+     -1.6772502342239024
+    ],
+    "ballSpawn": [
+     4.624259302020073,
+     0.5,
+     -1.6772502342239024
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "c0b2279d",
+    "finalHash": "7e0b4ffe",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3486596880,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     6.057731025107205,
+     1.4305283828638493
+    ],
+    "ballSpawn": [
+     6.457731025107205,
+     0.5,
+     1.4305283828638493
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "d5e6e60d",
+    "finalHash": "2fe3aae6",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2681263435,
+    "ticks": 300,
+    "holdTicks": 86,
+    "spawn": [
+     7.532476785220205,
+     0.5619474657811225
+    ],
+    "ballSpawn": [
+     7.932476785220206,
+     0.5,
+     0.5619474657811225
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "0f9c63f8",
+    "finalHash": "ebed9d41",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3099124096,
+    "ticks": 300,
+    "holdTicks": 59,
+    "spawn": [
+     5.21987565420568,
+     -1.0123914963565768
+    ],
+    "ballSpawn": [
+     5.61987565420568,
+     0.5,
+     -1.0123914963565768
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6f67963c",
+    "finalHash": "f07424ed",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1997435768,
+    "ticks": 300,
+    "holdTicks": 63,
+    "spawn": [
+     4.617452569119632,
+     -2.0574503607116643
+    ],
+    "ballSpawn": [
+     5.017452569119633,
+     0.5,
+     -2.0574503607116643
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "9c5253f9",
+    "finalHash": "e5a1b4a1",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1377782304,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     4.028512417897582,
+     1.0934367563575509
+    ],
+    "ballSpawn": [
+     4.428512417897583,
+     0.5,
+     1.0934367563575509
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "5f5fd100",
+    "finalHash": "6d3b9896",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3783888495,
+    "ticks": 300,
+    "holdTicks": 65,
+    "spawn": [
+     4.804621682129801,
+     2.1372130575589834
+    ],
+    "ballSpawn": [
+     5.204621682129801,
+     0.5,
+     2.1372130575589834
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "75e1214a",
+    "finalHash": "dce3cedf",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 106686457,
+    "ticks": 300,
+    "holdTicks": 76,
+    "spawn": [
+     3.5577745363116264,
+     -1.821475291531533
+    ],
+    "ballSpawn": [
+     3.9577745363116263,
+     0.5,
+     -1.821475291531533
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ab6e47ae",
+    "finalHash": "4ab9a922",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2836582484,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     4.282178541645408,
+     1.3450496163219214
+    ],
+    "ballSpawn": [
+     4.682178541645408,
+     0.5,
+     1.3450496163219214
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "c5e1fcc0",
+    "finalHash": "f249ecd4",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2772254728,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     5.726363038457929,
+     -0.445297512691468
+    ],
+    "ballSpawn": [
+     6.12636303845793,
+     0.5,
+     -0.445297512691468
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "8f05b237",
+    "finalHash": "56ae3444",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3287558940,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     3.0295356946066025,
+     1.291286936681718
+    ],
+    "ballSpawn": [
+     3.4295356946066025,
+     0.5,
+     1.291286936681718
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "48597b45",
+    "finalHash": "53cfbb19",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3577098530,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     6.832405351102352,
+     1.5219598825089635
+    ],
+    "ballSpawn": [
+     7.2324053511023525,
+     0.5,
+     1.5219598825089635
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a9476f2b",
+    "finalHash": "59f432b5",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3409767183,
+    "ticks": 300,
+    "holdTicks": 54,
+    "spawn": [
+     2.926113998889923,
+     0.4415507648140191
+    ],
+    "ballSpawn": [
+     3.326113998889923,
+     0.5,
+     0.4415507648140191
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6cd66c62",
+    "finalHash": "59cd3586",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 679080911,
+    "ticks": 300,
+    "holdTicks": 57,
+    "spawn": [
+     7.447409957461059,
+     -1.6304486759938301
+    ],
+    "ballSpawn": [
+     7.84740995746106,
+     0.5,
+     -1.6304486759938301
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a362d381",
+    "finalHash": "1142196c",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2137679263,
+    "ticks": 300,
+    "holdTicks": 68,
+    "spawn": [
+     7.2951654471457,
+     -1.0866675890982151
+    ],
+    "ballSpawn": [
+     7.6951654471457,
+     0.5,
+     -1.0866675890982151
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "d77d1d8b",
+    "finalHash": "8fd58374",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 184861578,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     5.8482956236228345,
+     -0.535091700963676
+    ],
+    "ballSpawn": [
+     6.248295623622835,
+     0.5,
+     -0.535091700963676
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "2f5cd40a",
+    "finalHash": "edc47704",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2041564478,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     7.374988431483507,
+     -0.5929253807291388
+    ],
+    "ballSpawn": [
+     7.774988431483507,
+     0.5,
+     -0.5929253807291388
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "cb9864d4",
+    "finalHash": "25f925eb",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3224184430,
+    "ticks": 300,
+    "holdTicks": 65,
+    "spawn": [
+     4.50058404058218,
+     -1.7814760498702529
+    ],
+    "ballSpawn": [
+     4.900584040582181,
+     0.5,
+     -1.7814760498702529
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6f43dc24",
+    "finalHash": "c8130e84",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 284270602,
+    "ticks": 300,
+    "holdTicks": 65,
+    "spawn": [
+     2.42708511389792,
+     -0.2718425841070711
+    ],
+    "ballSpawn": [
+     2.82708511389792,
+     0.5,
+     -0.2718425841070711
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "702d4b7f",
+    "finalHash": "1091b367",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3729080226,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     4.086654858663678,
+     -0.5868675651960076
+    ],
+    "ballSpawn": [
+     4.4866548586636785,
+     0.5,
+     -0.5868675651960076
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "039d484b",
+    "finalHash": "0f43fd8d",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2122660373,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     3.071676895581186,
+     0.508340433612466
+    ],
+    "ballSpawn": [
+     3.471676895581186,
+     0.5,
+     0.508340433612466
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "117be657",
+    "finalHash": "f0af4366",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2465559376,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     3.4944639198482035,
+     1.8064077020622795
+    ],
+    "ballSpawn": [
+     3.8944639198482034,
+     0.5,
+     1.8064077020622795
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6ee92f6b",
+    "finalHash": "09662d70",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 345245141,
+    "ticks": 300,
+    "holdTicks": 49,
+    "spawn": [
+     7.7840914549306035,
+     -2.0539295665919783
+    ],
+    "ballSpawn": [
+     8.184091454930604,
+     0.5,
+     -2.0539295665919783
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "71dd7579",
+    "finalHash": "82e40c61",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3343489005,
+    "ticks": 300,
+    "holdTicks": 59,
+    "spawn": [
+     6.090177878178656,
+     -0.9033824293874204
+    ],
+    "ballSpawn": [
+     6.490177878178656,
+     0.5,
+     -0.9033824293874204
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "aa37f3ad",
+    "finalHash": "0389307c",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2997113289,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     7.271161361783743,
+     -0.14009203054010877
+    ],
+    "ballSpawn": [
+     7.671161361783743,
+     0.5,
+     -0.14009203054010877
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "54203dc0",
+    "finalHash": "d9b76339",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2126107240,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     2.6549378730356694,
+     0.7659507676959039
+    ],
+    "ballSpawn": [
+     3.0549378730356693,
+     0.5,
+     0.7659507676959039
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ee20e1b2",
+    "finalHash": "a62b8cd6",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3322799310,
+    "ticks": 300,
+    "holdTicks": 68,
+    "spawn": [
+     4.194700778834521,
+     0.6027778814546765
+    ],
+    "ballSpawn": [
+     4.594700778834522,
+     0.5,
+     0.6027778814546765
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "0ad95b7d",
+    "finalHash": "a5cb0f46",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1667558093,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     5.158040158078075,
+     -0.6128118653781713
+    ],
+    "ballSpawn": [
+     5.558040158078075,
+     0.5,
+     -0.6128118653781713
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6ab392c5",
+    "finalHash": "11cb2686",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3764994501,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     7.660355795547366,
+     1.2806075841188433
+    ],
+    "ballSpawn": [
+     8.060355795547366,
+     0.5,
+     1.2806075841188433
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "980c3153",
+    "finalHash": "58a89a60",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3423610536,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     6.737017180584371,
+     1.6089696711860597
+    ],
+    "ballSpawn": [
+     7.137017180584372,
+     0.5,
+     1.6089696711860597
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3aca4843",
+    "finalHash": "798e40ce",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 737363736,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     6.280692315846681,
+     1.4977414537221194
+    ],
+    "ballSpawn": [
+     6.680692315846682,
+     0.5,
+     1.4977414537221194
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "8f6a1ac2",
+    "finalHash": "c9bd8c9d",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 117691068,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     7.679058502428234,
+     -1.6235386861488226
+    ],
+    "ballSpawn": [
+     8.079058502428234,
+     0.5,
+     -1.6235386861488226
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "8d1cc411",
+    "finalHash": "d9208034",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2944017381,
+    "ticks": 300,
+    "holdTicks": 50,
+    "spawn": [
+     4.01545348353684,
+     0.6531250461004676
+    ],
+    "ballSpawn": [
+     4.41545348353684,
+     0.5,
+     0.6531250461004676
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "c0fce047",
+    "finalHash": "94cf7fc7",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1125905838,
+    "ticks": 300,
+    "holdTicks": 86,
+    "spawn": [
+     2.8320009535178543,
+     1.2261834385804833
+    ],
+    "ballSpawn": [
+     3.232000953517854,
+     0.5,
+     1.2261834385804833
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3b6df493",
+    "finalHash": "919e89fa",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1729481222,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     6.384604360163212,
+     -2.098485909122974
+    ],
+    "ballSpawn": [
+     6.784604360163212,
+     0.5,
+     -2.098485909122974
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "c811848c",
+    "finalHash": "fa611077",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1168395660,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     7.243697481416166,
+     0.7133370663970711
+    ],
+    "ballSpawn": [
+     7.643697481416166,
+     0.5,
+     0.7133370663970711
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "d8756498",
+    "finalHash": "ca027bb3",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1801914559,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     2.216951544210315,
+     1.011042067036033
+    ],
+    "ballSpawn": [
+     2.616951544210315,
+     0.5,
+     1.011042067036033
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "848ee463",
+    "finalHash": "e40ff366",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2929642814,
+    "ticks": 300,
+    "holdTicks": 84,
+    "spawn": [
+     4.25458018463105,
+     0.9376222699880601
+    ],
+    "ballSpawn": [
+     4.65458018463105,
+     0.5,
+     0.9376222699880601
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ac7a3ad9",
+    "finalHash": "78cb301a",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2382297750,
+    "ticks": 300,
+    "holdTicks": 81,
+    "spawn": [
+     7.767723032273352,
+     -0.40642093932256107
+    ],
+    "ballSpawn": [
+     8.167723032273353,
+     0.5,
+     -0.40642093932256107
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "18794482",
+    "finalHash": "a80631d0",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2489245151,
+    "ticks": 300,
+    "holdTicks": 71,
+    "spawn": [
+     3.3426511721685532,
+     -0.8590767555870116
+    ],
+    "ballSpawn": [
+     3.742651172168553,
+     0.5,
+     -0.8590767555870116
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6c5ba216",
+    "finalHash": "853eab95",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2732233301,
+    "ticks": 300,
+    "holdTicks": 68,
+    "spawn": [
+     5.9023319110274315,
+     -1.5780266768299045
+    ],
+    "ballSpawn": [
+     6.302331911027432,
+     0.5,
+     -1.5780266768299045
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "9c650f24",
+    "finalHash": "6d29936f",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3326438655,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     5.006958189234138,
+     -1.9539123394526543
+    ],
+    "ballSpawn": [
+     5.406958189234138,
+     0.5,
+     -1.9539123394526543
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "004773ab",
+    "finalHash": "23a5ad88",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1834131790,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     6.531376826949417,
+     -1.8546904529444874
+    ],
+    "ballSpawn": [
+     6.931376826949418,
+     0.5,
+     -1.8546904529444874
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "66ebd5f0",
+    "finalHash": "9a82fbf4",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1168757209,
+    "ticks": 300,
+    "holdTicks": 77,
+    "spawn": [
+     5.709025122597813,
+     1.439571894146502
+    ],
+    "ballSpawn": [
+     6.109025122597814,
+     0.5,
+     1.439571894146502
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ae072686",
+    "finalHash": "2f216779",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 484799950,
+    "ticks": 300,
+    "holdTicks": 65,
+    "spawn": [
+     2.5567431423813107,
+     0.6874354378320278
+    ],
+    "ballSpawn": [
+     2.9567431423813106,
+     0.5,
+     0.6874354378320278
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "07a4a42c",
+    "finalHash": "a8f6ef5f",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1056324909,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     7.283681133948266,
+     2.0634556657634677
+    ],
+    "ballSpawn": [
+     7.683681133948267,
+     0.5,
+     2.0634556657634677
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "f5d8d75f",
+    "finalHash": "41972bf7",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2265742906,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     6.5818000242114065,
+     1.8788633180782197
+    ],
+    "ballSpawn": [
+     6.981800024211407,
+     0.5,
+     1.8788633180782197
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "d80fed6d",
+    "finalHash": "17374c9a",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 15996134,
+    "ticks": 300,
+    "holdTicks": 75,
+    "spawn": [
+     3.209794883057475,
+     1.5800307266414166
+    ],
+    "ballSpawn": [
+     3.609794883057475,
+     0.5,
+     1.5800307266414166
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "01a93595",
+    "finalHash": "a524155c",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1612996750,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     7.627590414136648,
+     -0.40825659232214107
+    ],
+    "ballSpawn": [
+     8.027590414136649,
+     0.5,
+     -0.40825659232214107
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "80e375fb",
+    "finalHash": "5cb6dbab",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 4282171517,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     6.769301684573293,
+     -1.1836441472172738
+    ],
+    "ballSpawn": [
+     7.169301684573293,
+     0.5,
+     -1.1836441472172738
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6fb1ee8f",
+    "finalHash": "9c297ab2",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2954733862,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     3.4560138510540126,
+     -1.8550376253202558
+    ],
+    "ballSpawn": [
+     3.8560138510540125,
+     0.5,
+     -1.8550376253202558
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6a9f204f",
+    "finalHash": "bea94741",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3481365886,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     2.7147391011938455,
+     -0.6184845381416382
+    ],
+    "ballSpawn": [
+     3.1147391011938454,
+     0.5,
+     -0.6184845381416382
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "44ceb697",
+    "finalHash": "52883186",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3043606053,
+    "ticks": 300,
+    "holdTicks": 54,
+    "spawn": [
+     7.751283518411219,
+     -1.0634261408820749
+    ],
+    "ballSpawn": [
+     8.15128351841122,
+     0.5,
+     -1.0634261408820749
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "630a4771",
+    "finalHash": "61b8cff2",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2563075771,
+    "ticks": 300,
+    "holdTicks": 52,
+    "spawn": [
+     4.035092870891094,
+     -1.5430920837447049
+    ],
+    "ballSpawn": [
+     4.435092870891094,
+     0.5,
+     -1.5430920837447049
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "60c55723",
+    "finalHash": "dcffaa97",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 837770207,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     2.8107519952580335,
+     -2.1387894927524034
+    ],
+    "ballSpawn": [
+     3.2107519952580335,
+     0.5,
+     -2.1387894927524034
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "122ee225",
+    "finalHash": "f9390b93",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3395817321,
+    "ticks": 300,
+    "holdTicks": 63,
+    "spawn": [
+     5.784430541656912,
+     1.9044337567873297
+    ],
+    "ballSpawn": [
+     6.184430541656912,
+     0.5,
+     1.9044337567873297
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bebb0f47",
+    "finalHash": "1952adef",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1621889130,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     2.7552594216540456,
+     -0.9696118340827526
+    ],
+    "ballSpawn": [
+     3.1552594216540455,
+     0.5,
+     -0.9696118340827526
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a549054f",
+    "finalHash": "a5390748",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2275188758,
+    "ticks": 300,
+    "holdTicks": 74,
+    "spawn": [
+     2.9614974204450846,
+     -0.09989742534235102
+    ],
+    "ballSpawn": [
+     3.3614974204450845,
+     0.5,
+     -0.09989742534235102
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a5110c7e",
+    "finalHash": "bf4693e7",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2189504907,
+    "ticks": 300,
+    "holdTicks": 59,
+    "spawn": [
+     6.558127153664827,
+     -0.8025470019318164
+    ],
+    "ballSpawn": [
+     6.958127153664828,
+     0.5,
+     -0.8025470019318164
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "c3d660cf",
+    "finalHash": "db4b83e9",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3525071988,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     7.711880885623395,
+     -1.4055018548853697
+    ],
+    "ballSpawn": [
+     8.111880885623394,
+     0.5,
+     -1.4055018548853697
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "f1938063",
+    "finalHash": "35218dc4",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1295060374,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     6.94066846948117,
+     2.154159344546497
+    ],
+    "ballSpawn": [
+     7.34066846948117,
+     0.5,
+     2.154159344546497
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "f41b1913",
+    "finalHash": "e7c2db10",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3894462178,
+    "ticks": 300,
+    "holdTicks": 63,
+    "spawn": [
+     3.483459469676018,
+     -0.4195725749246777
+    ],
+    "ballSpawn": [
+     3.883459469676018,
+     0.5,
+     -0.4195725749246777
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3c21ee91",
+    "finalHash": "8e6329ae",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2574389830,
+    "ticks": 300,
+    "holdTicks": 68,
+    "spawn": [
+     6.846111190132796,
+     -2.177705794479698
+    ],
+    "ballSpawn": [
+     7.246111190132797,
+     0.5,
+     -2.177705794479698
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "e9b3d467",
+    "finalHash": "ca59885c",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3018826625,
+    "ticks": 300,
+    "holdTicks": 71,
+    "spawn": [
+     6.675787034071981,
+     -0.022019742801785647
+    ],
+    "ballSpawn": [
+     7.075787034071982,
+     0.5,
+     -0.022019742801785647
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "9408e982",
+    "finalHash": "df36e33d",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3716110539,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     5.801374365761876,
+     1.6705584696494045
+    ],
+    "ballSpawn": [
+     6.201374365761876,
+     0.5,
+     1.6705584696494045
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ade4088b",
+    "finalHash": "599dd98f",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2998946965,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     4.760383061133325,
+     1.4687681346200407
+    ],
+    "ballSpawn": [
+     5.1603830611333255,
+     0.5,
+     1.4687681346200407
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "b6810986",
+    "finalHash": "68c3904b",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2746760023,
+    "ticks": 300,
+    "holdTicks": 68,
+    "spawn": [
+     4.8888088090345265,
+     -1.109285959787667
+    ],
+    "ballSpawn": [
+     5.288808809034527,
+     0.5,
+     -1.109285959787667
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ef63e049",
+    "finalHash": "f63e5119",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3370689558,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     3.376420524530113,
+     1.2507402673363686
+    ],
+    "ballSpawn": [
+     3.776420524530113,
+     0.5,
+     1.2507402673363686
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "5b102b5f",
+    "finalHash": "94d55ee8",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1252500242,
+    "ticks": 300,
+    "holdTicks": 77,
+    "spawn": [
+     5.857211238332093,
+     -0.8747739924117923
+    ],
+    "ballSpawn": [
+     6.2572112383320935,
+     0.5,
+     -0.8747739924117923
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "e451a458",
+    "finalHash": "bb3077eb",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1798506089,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     3.5631980217993258,
+     -0.25448044221848254
+    ],
+    "ballSpawn": [
+     3.9631980217993257,
+     0.5,
+     -0.25448044221848254
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "34a50962",
+    "finalHash": "85aa696d",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 4113307156,
+    "ticks": 300,
+    "holdTicks": 68,
+    "spawn": [
+     6.149955144152045,
+     1.9669585258699955
+    ],
+    "ballSpawn": [
+     6.549955144152046,
+     0.5,
+     1.9669585258699955
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "c3abf1bd",
+    "finalHash": "08969242",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 730044466,
+    "ticks": 300,
+    "holdTicks": 68,
+    "spawn": [
+     2.742028158530593,
+     0.07264293963089585
+    ],
+    "ballSpawn": [
+     3.142028158530593,
+     0.5,
+     0.07264293963089585
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "467e703d",
+    "finalHash": "8be24807",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2964931957,
+    "ticks": 300,
+    "holdTicks": 73,
+    "spawn": [
+     5.552544882148505,
+     -1.391064226254821
+    ],
+    "ballSpawn": [
+     5.952544882148505,
+     0.5,
+     -1.391064226254821
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a09a9bec",
+    "finalHash": "2537c371",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 658309958,
+    "ticks": 300,
+    "holdTicks": 61,
+    "spawn": [
+     5.177094173431397,
+     1.54747763145715
+    ],
+    "ballSpawn": [
+     5.577094173431397,
+     0.5,
+     1.54747763145715
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a99a21cb",
+    "finalHash": "a4fb5c7d",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3027488827,
+    "ticks": 300,
+    "holdTicks": 63,
+    "spawn": [
+     6.960624415054917,
+     1.9541115334257482
+    ],
+    "ballSpawn": [
+     7.360624415054917,
+     0.5,
+     1.9541115334257482
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "51d664fb",
+    "finalHash": "0838d3a1",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 876894854,
+    "ticks": 300,
+    "holdTicks": 63,
+    "spawn": [
+     5.102504485659301,
+     1.634955367539078
+    ],
+    "ballSpawn": [
+     5.502504485659301,
+     0.5,
+     1.634955367539078
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "b6c8681d",
+    "finalHash": "5a3381f8",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3205891484,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     5.0211323665454985,
+     1.8015299222432075
+    ],
+    "ballSpawn": [
+     5.421132366545499,
+     0.5,
+     1.8015299222432075
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "4e6e2a45",
+    "finalHash": "836a3fa9",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2998631182,
+    "ticks": 300,
+    "holdTicks": 84,
+    "spawn": [
+     4.902126909978688,
+     0.18800579020753494
+    ],
+    "ballSpawn": [
+     5.302126909978688,
+     0.5,
+     0.18800579020753494
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "095402b6",
+    "finalHash": "3a6ec9e6",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 941355064,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     4.409404571354389,
+     -2.0240433096885684
+    ],
+    "ballSpawn": [
+     4.809404571354389,
+     0.5,
+     -2.0240433096885684
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "d748fcfb",
+    "finalHash": "78388825",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3051654569,
+    "ticks": 300,
+    "holdTicks": 63,
+    "spawn": [
+     6.075265269726515,
+     1.6155944476835429
+    ],
+    "ballSpawn": [
+     6.475265269726515,
+     0.5,
+     1.6155944476835429
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "84d0f469",
+    "finalHash": "f71f7049",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 329159303,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     7.729284686408937,
+     -0.12743833223357814
+    ],
+    "ballSpawn": [
+     8.129284686408937,
+     0.5,
+     -0.12743833223357814
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "161d6d2a",
+    "finalHash": "2435ff0e",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3032480993,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     7.024388295970857,
+     0.5545881777070463
+    ],
+    "ballSpawn": [
+     7.424388295970857,
+     0.5,
+     0.5545881777070463
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "e2b1b9b0",
+    "finalHash": "9366ae81",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3821127867,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     5.299089788086713,
+     2.0641837058588868
+    ],
+    "ballSpawn": [
+     5.699089788086713,
+     0.5,
+     2.0641837058588868
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "9578dce2",
+    "finalHash": "b4f0b02d",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3156701225,
+    "ticks": 300,
+    "holdTicks": 73,
+    "spawn": [
+     7.6062981562688945,
+     -1.7184245604090393
+    ],
+    "ballSpawn": [
+     8.006298156268894,
+     0.5,
+     -1.7184245604090393
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "70240f97",
+    "finalHash": "00e6b177",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2567967160,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     6.937298887968063,
+     1.5201840822584929
+    ],
+    "ballSpawn": [
+     7.337298887968063,
+     0.5,
+     1.5201840822584929
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ea1d14ec",
+    "finalHash": "35180278",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2162691329,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     3.1328856745734814,
+     -1.7892431857064368
+    ],
+    "ballSpawn": [
+     3.5328856745734813,
+     0.5,
+     -1.7892431857064368
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6a77492d",
+    "finalHash": "4bd0a4ab",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1852975059,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     7.552064637839794,
+     1.0973476884886622
+    ],
+    "ballSpawn": [
+     7.952064637839794,
+     0.5,
+     1.0973476884886622
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "f2f5e4ef",
+    "finalHash": "32310db0",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2120069578,
+    "ticks": 300,
+    "holdTicks": 85,
+    "spawn": [
+     3.3821276420727373,
+     1.1645882966928185
+    ],
+    "ballSpawn": [
+     3.782127642072737,
+     0.5,
+     1.1645882966928185
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "59b44786",
+    "finalHash": "aa151144",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1902536042,
+    "ticks": 300,
+    "holdTicks": 49,
+    "spawn": [
+     3.3721219409257177,
+     0.1483516525477171
+    ],
+    "ballSpawn": [
+     3.7721219409257176,
+     0.5,
+     0.1483516525477171
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a54bbe3b",
+    "finalHash": "c714fe4f",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3291866903,
+    "ticks": 300,
+    "holdTicks": 65,
+    "spawn": [
+     3.8870759207755325,
+     1.722180594969541
+    ],
+    "ballSpawn": [
+     4.287075920775533,
+     0.5,
+     1.722180594969541
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ed58b9af",
+    "finalHash": "1b685b9e",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3917501948,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     6.372784985788167,
+     1.147243960853666
+    ],
+    "ballSpawn": [
+     6.772784985788167,
+     0.5,
+     1.147243960853666
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7310a215",
+    "finalHash": "dd944cb1",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2256591552,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     7.351865409500896,
+     0.09059508349746448
+    ],
+    "ballSpawn": [
+     7.751865409500897,
+     0.5,
+     0.09059508349746448
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "74fdedf2",
+    "finalHash": "57725e1d",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3881259005,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     5.767110098712147,
+     2.0967355081811547
+    ],
+    "ballSpawn": [
+     6.167110098712147,
+     0.5,
+     2.0967355081811547
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "0f5eb83c",
+    "finalHash": "e9bc05c5",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1170562740,
+    "ticks": 300,
+    "holdTicks": 76,
+    "spawn": [
+     3.5851906083524225,
+     1.7929663608781996
+    ],
+    "ballSpawn": [
+     3.9851906083524224,
+     0.5,
+     1.7929663608781996
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "148ca136",
+    "finalHash": "ce16eff4",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 59494619,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     4.602395254001022,
+     0.46748142847791296
+    ],
+    "ballSpawn": [
+     5.002395254001022,
+     0.5,
+     0.46748142847791296
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7fe102f7",
+    "finalHash": "fc7d5897",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1547884628,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     7.393912520632147,
+     -2.0885289078578353
+    ],
+    "ballSpawn": [
+     7.793912520632148,
+     0.5,
+     -2.0885289078578353
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7a3180cf",
+    "finalHash": "94cbbb45",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 4048437657,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     6.0638605931773775,
+     -1.0148014659062028
+    ],
+    "ballSpawn": [
+     6.463860593177378,
+     0.5,
+     -1.0148014659062028
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3ce6cef0",
+    "finalHash": "fafddb45",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3782506174,
+    "ticks": 300,
+    "holdTicks": 54,
+    "spawn": [
+     5.663441990688443,
+     -0.9940681781619789
+    ],
+    "ballSpawn": [
+     6.063441990688443,
+     0.5,
+     -0.9940681781619789
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3826f08d",
+    "finalHash": "846afc4d",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2137964359,
+    "ticks": 300,
+    "holdTicks": 74,
+    "spawn": [
+     7.2050604181364175,
+     -1.1882445487193765
+    ],
+    "ballSpawn": [
+     7.605060418136418,
+     0.5,
+     -1.1882445487193765
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "96a3a701",
+    "finalHash": "82f814c0",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3078601193,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     4.175224578939378,
+     -1.7543451933190228
+    ],
+    "ballSpawn": [
+     4.575224578939379,
+     0.5,
+     -1.7543451933190228
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "cd9c21ea",
+    "finalHash": "fa072b9e",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1077509852,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     2.471176197566092,
+     -0.9775043263100089
+    ],
+    "ballSpawn": [
+     2.871176197566092,
+     0.5,
+     -0.9775043263100089
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "f090eccd",
+    "finalHash": "a36f9738",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 866543269,
+    "ticks": 300,
+    "holdTicks": 65,
+    "spawn": [
+     7.144319828785956,
+     -0.10149529520422229
+    ],
+    "ballSpawn": [
+     7.544319828785956,
+     0.5,
+     -0.10149529520422229
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "2a6d7277",
+    "finalHash": "70553843",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3634197328,
+    "ticks": 300,
+    "holdTicks": 74,
+    "spawn": [
+     4.844868904352188,
+     0.32131577199324957
+    ],
+    "ballSpawn": [
+     5.244868904352188,
+     0.5,
+     0.32131577199324957
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "1b7e6e56",
+    "finalHash": "f54f310f",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2433995470,
+    "ticks": 300,
+    "holdTicks": 73,
+    "spawn": [
+     4.742954914830625,
+     -0.7850783905014396
+    ],
+    "ballSpawn": [
+     5.142954914830625,
+     0.5,
+     -0.7850783905014396
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "2d4bec41",
+    "finalHash": "edce3f6f",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3759614169,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     5.419206304848194,
+     0.9405234809964895
+    ],
+    "ballSpawn": [
+     5.819206304848194,
+     0.5,
+     0.9405234809964895
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "0da9b77c",
+    "finalHash": "6bb50b8b",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 535716877,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     6.604949775151908,
+     1.3756949983537199
+    ],
+    "ballSpawn": [
+     7.004949775151909,
+     0.5,
+     1.3756949983537199
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "68f07900",
+    "finalHash": "08f0c949",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1076866048,
+    "ticks": 300,
+    "holdTicks": 71,
+    "spawn": [
+     4.460044446587562,
+     -0.6206178966909648
+    ],
+    "ballSpawn": [
+     4.860044446587563,
+     0.5,
+     -0.6206178966909648
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7d3494f6",
+    "finalHash": "f33c8b18",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 399263259,
+    "ticks": 300,
+    "holdTicks": 80,
+    "spawn": [
+     6.646285450085998,
+     -0.4749644368886947
+    ],
+    "ballSpawn": [
+     7.046285450085998,
+     0.5,
+     -0.4749644368886947
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "71ea537c",
+    "finalHash": "36806f25",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3689727105,
+    "ticks": 300,
+    "holdTicks": 49,
+    "spawn": [
+     6.379421044141054,
+     1.7304238062351942
+    ],
+    "ballSpawn": [
+     6.7794210441410545,
+     0.5,
+     1.7304238062351942
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "de5c2ada",
+    "finalHash": "6d0b1b7e",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3312147760,
+    "ticks": 300,
+    "holdTicks": 65,
+    "spawn": [
+     3.9948933370411397,
+     1.4611286509782078
+    ],
+    "ballSpawn": [
+     4.39489333704114,
+     0.5,
+     1.4611286509782078
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "9d4ac257",
+    "finalHash": "73e991c6",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2462519060,
+    "ticks": 300,
+    "holdTicks": 69,
+    "spawn": [
+     7.73672960344702,
+     -1.9979565047658983
+    ],
+    "ballSpawn": [
+     8.13672960344702,
+     0.5,
+     -1.9979565047658983
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "34b57a4d",
+    "finalHash": "1ca39cb0",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 969713964,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     2.477577011100948,
+     -0.614005714841187
+    ],
+    "ballSpawn": [
+     2.8775770111009478,
+     0.5,
+     -0.614005714841187
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7fb898ab",
+    "finalHash": "d3ddc7b7",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3434184310,
+    "ticks": 300,
+    "holdTicks": 50,
+    "spawn": [
+     6.556205279007554,
+     0.7816896844655274
+    ],
+    "ballSpawn": [
+     6.956205279007555,
+     0.5,
+     0.7816896844655274
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7c050876",
+    "finalHash": "5e0f3e70",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 598571539,
+    "ticks": 300,
+    "holdTicks": 50,
+    "spawn": [
+     5.469235531613231,
+     -1.454566196165979
+    ],
+    "ballSpawn": [
+     5.869235531613231,
+     0.5,
+     -1.454566196165979
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "9358e2ad",
+    "finalHash": "1e3c97fb",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 702832198,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     4.625558935292065,
+     -0.16873094504699093
+    ],
+    "ballSpawn": [
+     5.025558935292065,
+     0.5,
+     -0.16873094504699093
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "df0a5bf5",
+    "finalHash": "da7ad177",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1969049998,
+    "ticks": 300,
+    "holdTicks": 67,
+    "spawn": [
+     4.676602091826498,
+     -1.8831783453933897
+    ],
+    "ballSpawn": [
+     5.076602091826499,
+     0.5,
+     -1.8831783453933897
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "047e1612",
+    "finalHash": "3052f77a",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3798216365,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     7.040400100871921,
+     1.030769054312259
+    ],
+    "ballSpawn": [
+     7.440400100871921,
+     0.5,
+     1.030769054312259
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a12d57f0",
+    "finalHash": "243f3eef",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1528889302,
+    "ticks": 300,
+    "holdTicks": 54,
+    "spawn": [
+     5.655646784789861,
+     0.44351386511698365
+    ],
+    "ballSpawn": [
+     6.055646784789861,
+     0.5,
+     0.44351386511698365
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "23df35db",
+    "finalHash": "421e324d",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3740760908,
+    "ticks": 300,
+    "holdTicks": 86,
+    "spawn": [
+     7.154256128519774,
+     2.0521963078528644
+    ],
+    "ballSpawn": [
+     7.554256128519774,
+     0.5,
+     2.0521963078528644
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "e35ddaff",
+    "finalHash": "1cfb1aec",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3052777352,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     2.595816136710346,
+     -0.9575184551998974
+    ],
+    "ballSpawn": [
+     2.9958161367103457,
+     0.5,
+     -0.9575184551998974
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "743af8f6",
+    "finalHash": "6366c0c7",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 888110904,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     4.84091168474406,
+     -0.32216490367427464
+    ],
+    "ballSpawn": [
+     5.24091168474406,
+     0.5,
+     -0.32216490367427464
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7930de13",
+    "finalHash": "a26a3b1f",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 1755803612,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     5.428936108388006,
+     0.5054828602820636
+    ],
+    "ballSpawn": [
+     5.828936108388007,
+     0.5,
+     0.5054828602820636
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "f712d703",
+    "finalHash": "71384ed4",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3884472390,
+    "ticks": 300,
+    "holdTicks": 72,
+    "spawn": [
+     2.3759793464094403,
+     -1.9963686182163658
+    ],
+    "ballSpawn": [
+     2.77597934640944,
+     0.5,
+     -1.9963686182163658
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3178690a",
+    "finalHash": "e7f96313",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 700732917,
+    "ticks": 300,
+    "holdTicks": 50,
+    "spawn": [
+     5.406168872304261,
+     -2.0187038900330663
+    ],
+    "ballSpawn": [
+     5.806168872304261,
+     0.5,
+     -2.0187038900330663
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a49e537e",
+    "finalHash": "a56f2be8",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2695867001,
+    "ticks": 300,
+    "holdTicks": 66,
+    "spawn": [
+     5.671136514469981,
+     2.1466150050982833
+    ],
+    "ballSpawn": [
+     6.071136514469981,
+     0.5,
+     2.1466150050982833
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "1122238a",
+    "finalHash": "41f6e7fd",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 3411271074,
+    "ticks": 300,
+    "holdTicks": 68,
+    "spawn": [
+     4.504408942721784,
+     -0.7409302204847337
+    ],
+    "ballSpawn": [
+     4.904408942721784,
+     0.5,
+     -0.7409302204847337
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ea997681",
+    "finalHash": "c6f8857c",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 596727600,
+    "ticks": 300,
+    "holdTicks": 64,
+    "spawn": [
+     6.639211872592568,
+     -1.1895633150823415
+    ],
+    "ballSpawn": [
+     7.039211872592569,
+     0.5,
+     -1.1895633150823415
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7e49731d",
+    "finalHash": "f39e3e99",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 252348682,
+    "ticks": 300,
+    "holdTicks": 77,
+    "spawn": [
+     7.491383956559003,
+     0.34161066273227325
+    ],
+    "ballSpawn": [
+     7.891383956559003,
+     0.5,
+     0.34161066273227325
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3d38868a",
+    "finalHash": "1afee670",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2320028257,
+    "ticks": 300,
+    "holdTicks": 85,
+    "spawn": [
+     4.34697195161134,
+     0.9534597393125295
+    ],
+    "ballSpawn": [
+     4.74697195161134,
+     0.5,
+     0.9534597393125295
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "aa44be39",
+    "finalHash": "0e258178",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 2913638609,
+    "ticks": 300,
+    "holdTicks": 63,
+    "spawn": [
+     2.6118672266602516,
+     0.36297065457329136
+    ],
+    "ballSpawn": [
+     3.0118672266602515,
+     0.5,
+     0.36297065457329136
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bf945115",
+    "finalHash": "aa9de796",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 108372912,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     4.351160851307213,
+     -0.7617906225845219
+    ],
+    "ballSpawn": [
+     4.751160851307214,
+     0.5,
+     -0.7617906225845219
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "460459ca",
+    "finalHash": "b22406ab",
+    "scored": 0,
+    "rimouts": 1,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 188231778,
+    "ticks": 300,
+    "holdTicks": 70,
+    "spawn": [
+     3.7068380841985347,
+     1.1451959035359325
+    ],
+    "ballSpawn": [
+     4.106838084198535,
+     0.5,
+     1.1451959035359325
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7d1e6c14",
+    "finalHash": "1268dbff",
+    "scored": 1,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 960616059,
+    "ticks": 300,
+    "holdTicks": 76,
+    "spawn": [
+     3.5051576465368273,
+     1.18635500529781
+    ],
+    "ballSpawn": [
+     3.905157646536827,
+     0.5,
+     1.18635500529781
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "94074203",
+    "finalHash": "1efa5867",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "shot",
+    "seed": 4048707817,
+    "ticks": 300,
+    "holdTicks": 48,
+    "spawn": [
+     4.022350170090794,
+     1.6107754992321133
+    ],
+    "ballSpawn": [
+     4.422350170090795,
+     0.5,
+     1.6107754992321133
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "88418dd2",
+    "finalHash": "8383f5c1",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1087895357,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -1.319571526022628,
+     3.4248274757992476,
+     0.9200642035342752
+    ],
+    "ballVel": [
+     -6.108480417402461,
+     1.2695884613785893,
+     0.8878331761807203
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "316d1ae2",
+    "finalHash": "9d7e4fd3",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 4053726901,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.01518371026031673,
+     2.5461466003209354,
+     1.1754420406185089
+    ],
+    "ballVel": [
+     -9.429125774418935,
+     0.7324788747355342,
+     -1.7376780593767762
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "374f4291",
+    "finalHash": "fc519356",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1327110413,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.6039767959155142,
+     2.7994898930657657,
+     0.10733535168692465
+    ],
+    "ballVel": [
+     -9.82078120764345,
+     2.940301005728543,
+     0.3889689203351736
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": 0
+   },
+   "e": {
+    "trajHash": "e5fdf39b",
+    "finalHash": "65e328e2",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 715319946,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.35488541843369603,
+     3.0094985771458598,
+     -0.28255272069945936
+    ],
+    "ballVel": [
+     -3.6114058380480856,
+     5.379136172356084,
+     -0.8508756011724472
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "1def33e6",
+    "finalHash": "fd523e78",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1235245151,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.863898036419414,
+     2.4742076023481787,
+     -0.11482201935723424
+    ],
+    "ballVel": [
+     -3.9965090139303356,
+     3.0188783251214772,
+     -1.4603144936263561
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "8b33c940",
+    "finalHash": "1b7b908c",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 4231289647,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.11283093981910497,
+     1.8317176036536693,
+     1.365575321391225
+    ],
+    "ballVel": [
+     -6.046303920680657,
+     0.07036577677354217,
+     0.5954673541709781
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "09743e98",
+    "finalHash": "b15537b8",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1602905180,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.4360574370948598,
+     1.5346494177822023,
+     -0.18086300995200877
+    ],
+    "ballVel": [
+     -5.875354037387297,
+     -0.6638555857352912,
+     0.3334259046241641
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "d730212f",
+    "finalHash": "f41d86ea",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3993097544,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.6194680304033682,
+     1.52354586282745,
+     -0.43396111726760866
+    ],
+    "ballVel": [
+     -9.383151613874361,
+     3.1477961423806846,
+     -0.467607575468719
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "164541be",
+    "finalHash": "3ff55ab9",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3792377608,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5835540321422741,
+     4.041493196459488,
+     -0.234021761547774
+    ],
+    "ballVel": [
+     -10.916467368369922,
+     -0.35898267664015293,
+     -0.7899677576497197
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": 0
+   },
+   "e": {
+    "trajHash": "cb7e62cc",
+    "finalHash": "2aabef18",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 140357002,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.4686731282854453,
+     2.2782314254902305,
+     -1.1493675790727138
+    ],
+    "ballVel": [
+     -11.659101678058505,
+     2.844562898389995,
+     -1.1275832895189524
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "8195467f",
+    "finalHash": "3fa5e612",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 4002274311,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.37100837484467775,
+     3.5522621226496995,
+     0.07637619590386757
+    ],
+    "ballVel": [
+     -10.50956841534935,
+     5.04783390276134,
+     -0.8129014503210783
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "e44d3608",
+    "finalHash": "6b382dd4",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3349202024,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.42967611202038825,
+     3.046591506851837,
+     1.2180664607323703
+    ],
+    "ballVel": [
+     -4.448028645012528,
+     -0.39769339351914823,
+     0.11853160616010427
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "0812109b",
+    "finalHash": "1c8db62d",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 339018956,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.6011491295648739,
+     1.9846536036580802,
+     -0.9213365931995212
+    ],
+    "ballVel": [
+     -7.917607226176187,
+     1.1358171885367483,
+     0.03369489312171936
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "1affc1d6",
+    "finalHash": "8e25dfb5",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 4172027286,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.1769570077303797,
+     2.348958744620904,
+     -0.25527365412563086
+    ],
+    "ballVel": [
+     -10.730936764273793,
+     2.823652777587995,
+     1.5780033487826586
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a1fcc3d0",
+    "finalHash": "5058c913",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 2680005282,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5546260685659945,
+     1.6073156585451216,
+     1.3987886846996842
+    ],
+    "ballVel": [
+     -11.727656455244869,
+     5.515922456979752,
+     1.4451156025752425
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "d9ef5d8b",
+    "finalHash": "c79e56d8",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3873977398,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.4726959097897634,
+     2.0256371097639203,
+     -0.8300252348184585
+    ],
+    "ballVel": [
+     -4.783031586790457,
+     2.017905628308654,
+     1.3637323081493378
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ae8bd183",
+    "finalHash": "6797f563",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 2639975564,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.9503461197018623,
+     4.068302201572806,
+     -0.26830855458974834
+    ],
+    "ballVel": [
+     -4.080294371349737,
+     -0.5180848655290902,
+     1.2686254074797034
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "f12f153a",
+    "finalHash": "8223ad63",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3759161173,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.04348817653954029,
+     1.5322112887166441,
+     1.31255535306409
+    ],
+    "ballVel": [
+     -4.245845361845568,
+     4.057260815985501,
+     -0.9358042581006885
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "553c7e05",
+    "finalHash": "852ee88a",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3353256890,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.8047465558629483,
+     3.350227305199951,
+     -0.03955812165513639
+    ],
+    "ballVel": [
+     -4.068204944953322,
+     5.166850409470499,
+     -0.8026359342038631
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "b79fb64f",
+    "finalHash": "f93b17bd",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3832113842,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.7911134497262537,
+     1.5888967169448733,
+     0.7059380798600614
+    ],
+    "ballVel": [
+     -4.522184381727129,
+     -0.7511746564414352,
+     0.7282002214342356
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "36e462ea",
+    "finalHash": "12837e4c",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 2279948449,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.513212424935773,
+     3.466521160816774,
+     -0.5989665725268423
+    ],
+    "ballVel": [
+     -6.359032625332475,
+     1.9929866201709956,
+     1.9109413465484977
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6e617c79",
+    "finalHash": "42a12890",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 525658731,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.0763820621650666,
+     1.740119441319257,
+     -1.1083150479011237
+    ],
+    "ballVel": [
+     -9.728247312130406,
+     2.082033483311534,
+     -0.5273887608200312
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "964dd27e",
+    "finalHash": "dba57d3b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 795144205,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.1473372804466635,
+     2.8465851564425977,
+     1.0808165750466285
+    ],
+    "ballVel": [
+     -6.066569097340107,
+     2.452935126144439,
+     1.136605598963797
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "7a78755a",
+    "finalHash": "09ae4834",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1304762911,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.8083874292206019,
+     3.907394959777594,
+     0.2135266413912178
+    ],
+    "ballVel": [
+     -3.0504084178246558,
+     3.302546568447724,
+     0.2731183236464858
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "cf46890d",
+    "finalHash": "7d47689c",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1082078831,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5640447566984221,
+     3.1277512029279024,
+     0.714245959557593
+    ],
+    "ballVel": [
+     -11.064992867410183,
+     -0.05510696955025196,
+     -0.577074040658772
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "23043113",
+    "finalHash": "c9a6347d",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3844304441,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -1.222646257141605,
+     3.8542318906635047,
+     0.04852994671091437
+    ],
+    "ballVel": [
+     -8.473229669267312,
+     5.020878845592961,
+     -0.26689849607646465
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "77d451d3",
+    "finalHash": "da4d9175",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 4026306140,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.8724045611452311,
+     3.3160485836211593,
+     -0.48862125463783734
+    ],
+    "ballVel": [
+     -11.096682860981673,
+     1.8693763019982725,
+     1.5208824826404452
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "342ecd06",
+    "finalHash": "13ce0ba5",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 2328166764,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.3741015980485827,
+     3.027469285018742,
+     -0.8360891285352409
+    ],
+    "ballVel": [
+     -8.680738824186847,
+     -0.47894553025253117,
+     -0.7032889369875193
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "2979f9ca",
+    "finalHash": "ee2241c4",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1147955653,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.2700484028318897,
+     2.3583246794063597,
+     0.989207670558244
+    ],
+    "ballVel": [
+     -7.641902364324778,
+     4.1061879941262305,
+     -1.0334215788170695
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": 0
+   },
+   "e": {
+    "trajHash": "d74e75ee",
+    "finalHash": "7d8032d0",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 741830032,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.5924547013128176,
+     4.021994276251644,
+     -1.2361162560991943
+    ],
+    "ballVel": [
+     -6.548198513220996,
+     4.732468324480578,
+     -1.9235960990190506
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "0ac30729",
+    "finalHash": "c5aeed28",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1797506982,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -1.083604551735334,
+     1.552112412918359,
+     -0.8009959306567906
+    ],
+    "ballVel": [
+     -6.6569402266759425,
+     5.280391345731914,
+     -1.9477317603304982
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "d5e5cc82",
+    "finalHash": "46141b57",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3585671833,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.9203698476776481,
+     3.8768797762691976,
+     -0.675575516372919
+    ],
+    "ballVel": [
+     -3.3562318780459464,
+     3.4626147630624473,
+     1.9507363960146904
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "28a06e0c",
+    "finalHash": "e6fdbadf",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3891556998,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5794339303392917,
+     2.030558883678168,
+     -0.06631118580698958
+    ],
+    "ballVel": [
+     -4.100317153846845,
+     2.0258693990763277,
+     0.12339651957154274
+    ],
+    "spin": true,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "1d41b98a",
+    "finalHash": "c43090e3",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 2093091262,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.4630386751377955,
+     3.984303704602644,
+     0.05721990186721082
+    ],
+    "ballVel": [
+     -10.231904570711777,
+     2.539478214457631,
+     -1.2691715406253934
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "9b360583",
+    "finalHash": "328cf7bf",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 1008959647,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -1.2621389641426504,
+     3.0990836788434537,
+     -0.12788047911599287
+    ],
+    "ballVel": [
+     -4.652353699319065,
+     5.608213620726019,
+     1.686805217526853
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "45f8dc28",
+    "finalHash": "277518ad",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 2035594255,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.2817125074798241,
+     3.7149429145269095,
+     -0.5220546442084014
+    ],
+    "ballVel": [
+     -10.384462079498917,
+     2.325561188161373,
+     0.7820276208221912
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "65175bc7",
+    "finalHash": "55e328e5",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 4192483419,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5133193087531254,
+     1.9719060407485813,
+     -0.43523554289713495
+    ],
+    "ballVel": [
+     -5.745628151809797,
+     5.152592723723501,
+     -1.5547725101932883
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3a465051",
+    "finalHash": "dc4913b4",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3002727470,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.22762410249561071,
+     3.781588185625151,
+     -0.7727204593829811
+    ],
+    "ballVel": [
+     -3.363634368404746,
+     2.664989189710468,
+     -0.4232314610853791
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ac0502aa",
+    "finalHash": "00226ff5",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 247642983,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5314610365312546,
+     4.045230835396797,
+     0.16985791958868512
+    ],
+    "ballVel": [
+     -9.89777728007175,
+     0.14766423776745796,
+     -0.6942987721413374
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "44eb479b",
+    "finalHash": "ecb00cbf",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "ballistic",
+    "seed": 3753310453,
+    "ticks": 360,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     -0.5590915828943253,
+     2.937011616677046,
+     -0.09239612314850087
+    ],
+    "ballVel": [
+     -8.064230666030198,
+     -0.9738461580127478,
+     0.8801741488277912
+    ],
+    "spin": false,
+    "moveSeed": 0,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "e92815e6",
+    "finalHash": "e71ce4ac",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 938818925,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 3804585801,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "c1ce4c77",
+    "finalHash": "2486983c",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 1340986070,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 2207852128,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3752247a",
+    "finalHash": "d19ec39f",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 2085077730,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 382271409,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "1a566f10",
+    "finalHash": "0f78256b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 1567566883,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 2043574128,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "2b1e44ef",
+    "finalHash": "86b6fdb2",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 2780963504,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 1252745660,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "27097e21",
+    "finalHash": "bbca947d",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 1469880665,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 2440333195,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "ffaa3f92",
+    "finalHash": "987737ce",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 867974698,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 1227457712,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "3df2e763",
+    "finalHash": "52cae7ec",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 3678124113,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 736528525,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "2343bc4e",
+    "finalHash": "f077dd2f",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 3015482927,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 3977334613,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "897c29d9",
+    "finalHash": "c4a194f1",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 1433401101,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 3382891393,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "6a3da87a",
+    "finalHash": "e1253877",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 2661175971,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 1631371327,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "28b585e2",
+    "finalHash": "ceb7ea8a",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 3340631164,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 1956593145,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "86c16e9b",
+    "finalHash": "ed4e2e41",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 767121010,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 59912365,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "0e8de997",
+    "finalHash": "e5abfabc",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 928735303,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 3847771941,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "de2277d4",
+    "finalHash": "17b40b01",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 3526995359,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 2560632198,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "54d8e482",
+    "finalHash": "406debcf",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 3567903882,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 1653177885,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "89850f54",
+    "finalHash": "64e5888f",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 2959465622,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 3768241773,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "35afb1cc",
+    "finalHash": "3bf07792",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 3492977834,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 3137797903,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "a1c1b039",
+    "finalHash": "7c48a6f4",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 776391130,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 4128379986,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "f8942864",
+    "finalHash": "ec7d10bc",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "handling",
+    "seed": 1975396126,
+    "ticks": 240,
+    "holdTicks": null,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": false,
+    "moveSeed": 3921987183,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "176b8121",
+    "finalHash": "42720f35",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 0,
+    "blocks": 0
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 1295981385,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 4275037693,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 1217033157,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 1959559032,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 1033663015,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 2057499966,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 4129456508,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 1034352491,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 2556901173,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 3699096199,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 535012602,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 250503716,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 1081356606,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 3636086201,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 3952292489,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 814018608,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 3022254980,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 4032381334,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 709130599,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 2080168135,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 97517968,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 323508834,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 1432940441,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 1869668501,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 3821372336,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 2486752925,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 3765291510,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 1110218569,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 1545518310,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 573473324,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 1386874627,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 1729696870,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 702235361,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 2875472254,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 1998226085,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 917983098,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 645863292,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 4196512815,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  },
+  {
+   "s": {
+    "kind": "defense",
+    "seed": 3465557504,
+    "ticks": 200,
+    "holdTicks": 66,
+    "spawn": [
+     0,
+     0
+    ],
+    "ballSpawn": [
+     0.5,
+     0.5,
+     0
+    ],
+    "ballVel": [
+     0,
+     0,
+     0
+    ],
+    "spin": true,
+    "moveSeed": 1124016296,
+    "_holder": -1
+   },
+   "e": {
+    "trajHash": "bc61b5eb",
+    "finalHash": "caf6575b",
+    "scored": 0,
+    "rimouts": 0,
+    "steals": 2,
+    "blocks": 1
+   }
+  }
+ ]
+}

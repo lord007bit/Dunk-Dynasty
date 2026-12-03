@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>debug probe</title></head>
+<body><canvas id="c" width="64" height="64" style="width:128px;height:128px"></canvas>
+<script type="module">
+import { Scene, Renderer, Camera, DirectionalLight, makeBox } from '/engine.js';
+const canvas = document.getElementById('c');
+const scene = new Scene(); const camera = new Camera(); const light = new DirectionalLight();
+const renderer = await Renderer.create(canvas, { scene, camera, light });
+renderer.resize(64, 64);
+window.__dbg = { step: 'created' };
+try {
+  const matA = renderer.materials.fromParams('white', { baseColor: [1, 0, 0, 1], hasTexture: false });
+  renderer.attachMaterial(matA);
+  const mesh = renderer.createMesh('box', makeBox(1, 1, 1));
+  const node = scene.node('box');
+  node.setLocal(new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0.2,-2.5,1]));
+  scene.add({ node, mesh, material: matA, castShadow: false });
+  camera.autoOrbit = false; camera.azimuth = 0; camera.elevation = 0.1; camera.radius = 4.5;
+  camera.setTarget(0, 0.2, -2.5);
+  camera.update(0.016, 1);
+  renderer.render(0.016);
+  const px = await renderer.readbackPixels(32, 32);
+  const c = (16 * 32 + 16) * 4;
+  window.__dbg.plainMat = { r: px.rgba[c], g: px.rgba[c+1], b: px.rgba[c+2], step: 'plain-rendered' };
+  // now with texture
+  const cv = document.createElement('canvas'); cv.width = 16; cv.height = 16;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = 'rgb(200,30,30)'; ctx.fillRect(0, 0, 16, 16);
+  const bmp = await createImageBitmap(cv);
+  const matB = renderer.materials.fromBitmap('tex', bmp, { hasTexture: true });
+  renderer.attachMaterial(matB);
+  scene.renderables.pop();
+  const mesh2 = renderer.createMesh('box2', makeBox(1, 1, 1));
+  const node2 = scene.node('box2');
+  node2.setLocal(new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0.2,-2.5,1]));
+  scene.add({ node: node2, mesh: mesh2, material: matB, castShadow: false });
+  renderer.render(0.016);
+  const px2 = await renderer.readbackPixels(32, 32);
+  const c2 = (16 * 32 + 16) * 4;
+  window.__dbg.texMat = { r: px2.rgba[c2], g: px2.rgba[c2+1], b: px2.rgba[c2+2], step: 'tex-rendered' };
+  document.body.setAttribute('data-probe', 'done');
+} catch (e) {
+  window.__dbg.error = String(e) + ' | ' + (e.stack ?? '').slice(0, 300);
+  document.body.setAttribute('data-probe', 'error');
+}
+</script></body></html>
