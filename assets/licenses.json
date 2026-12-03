@@ -1,0 +1,165 @@
+{
+  "assets": [
+    {
+      "path": "models/ual-mannequin.glb",
+      "license": "CC0 1.0 (Universal Animation Library Standard \u2014 License.txt in source zip)",
+      "source": "https://quaternius.itch.io/universal-animation-library",
+      "author": "Quaternius",
+      "note": "game candidate character #1 (bake-off); runtime copy of assets-src/animations/quaternius-ual"
+    },
+    {
+      "path": "models/cesium-man.glb",
+      "license": "CC-BY 4.0 (\u00a9 Cesium \u2014 requires attribution)",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan",
+      "author": "Cesium",
+      "note": "game candidate character #2 (bake-off); runtime copy of .github-resources clone"
+    },
+    {
+      "path": "models/box.glb",
+      "license": "CC-BY 4.0 (\u00a9 2017, Cesium \u2014 requires attribution)",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Box",
+      "author": "Cesium",
+      "note": "engine test fixture (not game content)"
+    },
+    {
+      "path": "models/damaged-helmet.glb",
+      "license": "CC-BY 4.0 (\u00a9 ctxwing)",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DamagedHelmet",
+      "author": "ctxwing",
+      "note": "engine test fixture (not game content)"
+    },
+    {
+      "path": "audio/beep.wav",
+      "license": "generated in-repo by packages/tools/src/gen-audio-fixture.mjs (no third-party rights)",
+      "source": "generated",
+      "author": "Dunk Dynasty tools",
+      "note": "audio pipeline fixture"
+    },
+    {
+      "path": "textures/Asphalt007_Color.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Asphalt007",
+      "author": "ambientCG community",
+      "note": "Asphalt007 1K PBR set (Color/NormalGL/Roughness), court environment material"
+    },
+    {
+      "path": "textures/Asphalt007_NormalGL.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Asphalt007",
+      "author": "ambientCG community",
+      "note": "Asphalt007 NormalGL map"
+    },
+    {
+      "path": "textures/Asphalt007_Roughness.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Asphalt007",
+      "author": "ambientCG community",
+      "note": "Asphalt007 Roughness map"
+    },
+    {
+      "path": "textures/Concrete016_Color.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Concrete016",
+      "author": "ambientCG community",
+      "note": "Concrete016 1K PBR set (Color/NormalGL/Roughness), court environment material"
+    },
+    {
+      "path": "textures/Concrete016_NormalGL.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Concrete016",
+      "author": "ambientCG community",
+      "note": "Concrete016 NormalGL map"
+    },
+    {
+      "path": "textures/Concrete016_Roughness.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Concrete016",
+      "author": "ambientCG community",
+      "note": "Concrete016 Roughness map"
+    },
+    {
+      "path": "textures/WoodFloor053_Color.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=WoodFloor053",
+      "author": "ambientCG community",
+      "note": "WoodFloor053 1K PBR set (Color/NormalGL/Roughness), court environment material"
+    },
+    {
+      "path": "textures/WoodFloor053_NormalGL.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=WoodFloor053",
+      "author": "ambientCG community",
+      "note": "WoodFloor053 NormalGL map"
+    },
+    {
+      "path": "textures/WoodFloor053_Roughness.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=WoodFloor053",
+      "author": "ambientCG community",
+      "note": "WoodFloor053 Roughness map"
+    },
+    {
+      "path": "textures/Metal049B_Color.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Metal049B",
+      "author": "ambientCG community",
+      "note": "Metal049B 1K PBR set (Color/NormalGL/Roughness), court environment material"
+    },
+    {
+      "path": "textures/Metal049B_NormalGL.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Metal049B",
+      "author": "ambientCG community",
+      "note": "Metal049B NormalGL map"
+    },
+    {
+      "path": "textures/Metal049B_Roughness.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Metal049B",
+      "author": "ambientCG community",
+      "note": "Metal049B Roughness map"
+    },
+    {
+      "path": "textures/PaintedMetal005_Color.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=PaintedMetal005",
+      "author": "ambientCG community",
+      "note": "PaintedMetal005 1K PBR set (Color/NormalGL/Roughness), court environment material"
+    },
+    {
+      "path": "textures/PaintedMetal005_NormalGL.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=PaintedMetal005",
+      "author": "ambientCG community",
+      "note": "PaintedMetal005 NormalGL map"
+    },
+    {
+      "path": "textures/PaintedMetal005_Roughness.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=PaintedMetal005",
+      "author": "ambientCG community",
+      "note": "PaintedMetal005 Roughness map"
+    },
+    {
+      "path": "textures/Rubber004_Color.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Rubber004",
+      "author": "ambientCG community",
+      "note": "Rubber004 1K PBR set (Color/NormalGL/Roughness), court environment material"
+    },
+    {
+      "path": "textures/Rubber004_NormalGL.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Rubber004",
+      "author": "ambientCG community",
+      "note": "Rubber004 NormalGL map"
+    },
+    {
+      "path": "textures/Rubber004_Roughness.png",
+      "license": "CC0 1.0 (ambientCG)",
+      "source": "https://ambientcg.com/view?id=Rubber004",
+      "author": "ambientCG community",
+      "note": "Rubber004 Roughness map"
+    }
+  ]
+}

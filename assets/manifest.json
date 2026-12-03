@@ -1,0 +1,148 @@
+{
+  "files": [
+    {
+      "path": "audio/beep.wav",
+      "sha256": "0273e31d4d848d0a731c004f0021474a0b2e03a8c56f2e4feeb4c48dbc60ea3a",
+      "bytes": 30912,
+      "type": "audio"
+    },
+    {
+      "path": "licenses.json",
+      "sha256": "9d873fde24062b7e0fffbbae13c66be2aeda3cf3f8932872b1c0d902e8cb1276",
+      "bytes": 6295,
+      "type": "data"
+    },
+    {
+      "path": "models/box.glb",
+      "sha256": "ed52f7192b8311d700ac0ce80644e3852cd01537e4d62241b9acba023da3d54e",
+      "bytes": 1664,
+      "type": "model"
+    },
+    {
+      "path": "models/cesium-man.glb",
+      "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9",
+      "bytes": 438044,
+      "type": "model"
+    },
+    {
+      "path": "models/damaged-helmet.glb",
+      "sha256": "a1e3b04de97b11de564ce6e53b95f02954a297f0008183ac63a4f5974f6b32d8",
+      "bytes": 3773916,
+      "type": "model"
+    },
+    {
+      "path": "models/ual-mannequin.glb",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "bytes": 7618436,
+      "type": "model"
+    },
+    {
+      "path": "textures/Asphalt007_Color.png",
+      "sha256": "ad77a86332a4416e4339cfc2ad9f7cba8703bfc2e955ffb510719312b6439508",
+      "bytes": 639546,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Asphalt007_NormalGL.png",
+      "sha256": "c3f387fb7cf1ca55140b378caa9ac66fac641104058f88e3bc068a5b53aa7e46",
+      "bytes": 6007758,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Asphalt007_Roughness.png",
+      "sha256": "0213a5fe32a538be193e4250ac287dd068d49ffbb9250c65d8f20bf0846e4013",
+      "bytes": 664543,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Concrete016_Color.png",
+      "sha256": "65ae425de6adb99e1a37cb3c226c9c67d2f693ae88bf79383d0e762603995944",
+      "bytes": 1056987,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Concrete016_NormalGL.png",
+      "sha256": "139c35fdf4240c9df2d913f486617f270eb22339264126bb5b443dc9eaf4522c",
+      "bytes": 5792678,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Concrete016_Roughness.png",
+      "sha256": "4f5dbeebb962cc6b99f2ae20a4807c2f390d8a8920cb78e0b6b4e823536646b6",
+      "bytes": 572756,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Metal049B_Color.png",
+      "sha256": "0d268d26897bff886ab5b970b2d72354e62add88abef0bb5a327a3b81f2d5c72",
+      "bytes": 840266,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Metal049B_NormalGL.png",
+      "sha256": "d22360b07177389ef017b677b16a9dbcab11d63d8108a58f8e5dab28cf03dd90",
+      "bytes": 3160827,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Metal049B_Roughness.png",
+      "sha256": "0da0d2099b5ac6e763a6b9cde64c0bec47ff2b6e70261fb4abc84c9408d31655",
+      "bytes": 307734,
+      "type": "texture"
+    },
+    {
+      "path": "textures/PaintedMetal005_Color.png",
+      "sha256": "e4880334588e37d4ec7c4a3bf2136e71446aa13186fe954e27249d2b52565785",
+      "bytes": 1656610,
+      "type": "texture"
+    },
+    {
+      "path": "textures/PaintedMetal005_NormalGL.png",
+      "sha256": "f2f1fb1c74295a60cea81c7c0a233ec5dcf626cac1b2e209fb9f54f3a9e502fe",
+      "bytes": 4564179,
+      "type": "texture"
+    },
+    {
+      "path": "textures/PaintedMetal005_Roughness.png",
+      "sha256": "10faceab379ec439d7e6210c5496ddd9c94ce8f18e90d23194416766d5029a83",
+      "bytes": 491964,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Rubber004_Color.png",
+      "sha256": "559ddef0d43572ff96015da9a12a218d8fcff3be9fb2a1febf00731d5b31e121",
+      "bytes": 1569886,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Rubber004_NormalGL.png",
+      "sha256": "3a20ce99ec4cb929d96c0f4643c5484bdede6537b3448900d841f94fb20def70",
+      "bytes": 5899900,
+      "type": "texture"
+    },
+    {
+      "path": "textures/Rubber004_Roughness.png",
+      "sha256": "3969d0cd375fa94f849bcbc7fe836ebc619aed4b80673cb59ce823e1423db699",
+      "bytes": 750731,
+      "type": "texture"
+    },
+    {
+      "path": "textures/WoodFloor053_Color.png",
+      "sha256": "f05764bda9226bc8e67b5e424bda3717f6fc5421163e7ddcb23b3962999b4505",
+      "bytes": 1327489,
+      "type": "texture"
+    },
+    {
+      "path": "textures/WoodFloor053_NormalGL.png",
+      "sha256": "cde4fc323c64697bacff7b20b2f332d4db90e806852110d759a6df5f7589be61",
+      "bytes": 4237138,
+      "type": "texture"
+    },
+    {
+      "path": "textures/WoodFloor053_Roughness.png",
+      "sha256": "5c869a8532475130e70fa52548d0123f46260437c0fc7a7b676b12bb7927cc68",
+      "bytes": 397732,
+      "type": "texture"
+    }
+  ]
+}
