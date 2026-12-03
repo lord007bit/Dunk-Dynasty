@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Dunk Dynasty — DD Engine Phase 1</title>
+<style>
+  :root {
+    --bg: #0b0e13; --panel: rgba(13, 17, 26, 0.82); --panel-border: rgba(120, 140, 180, 0.18);
+    --text: #cfd8e6; --dim: #7d8aa0; --accent: #ffb347; --good: #5ad4a0; --bad: #ff6b6b;
+    --mono: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--mono); overflow: hidden; }
+  #app { position: fixed; inset: 0; }
+  #app canvas { width: 100%; height: 100%; display: block; outline: none; }
+  .panel {
+    position: fixed; background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: 10px; padding: 12px 14px; font-size: 12px; line-height: 1.55;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  #hud { top: 16px; left: 16px; min-width: 260px; }
+  #hud h1 { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; }
+  #hud .row { display: flex; justify-content: space-between; gap: 18px; }
+  #hud .row span:first-child { color: var(--dim); }
+  #hud .row span:last-child { color: var(--text); }
+  #hud .good { color: var(--good) !important; }
+  #hud .bad { color: var(--bad) !important; }
+  #controls { bottom: 16px; left: 16px; color: var(--dim); font-size: 11px; }
+  #controls b { color: var(--text); font-weight: 500; }
+  #cap-overlay {
+    position: fixed; inset: 0; display: none; place-items: center; background: var(--bg); z-index: 10;
+  }
+  #cap-overlay.show { display: grid; }
+  #cap-overlay .card { max-width: 560px; padding: 28px 32px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
+  #cap-overlay h2 { margin: 0 0 10px; font-size: 16px; color: var(--accent); }
+  #cap-overlay p { color: var(--dim); font-size: 13px; line-height: 1.6; margin: 8px 0; }
+  #cap-overlay code { background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 4px; }
+  #boot-banner { position: fixed; bottom: 16px; right: 16px; color: var(--dim); font-size: 11px; }
+</style>
+</head>
+<body data-boot="booting">
+  <div id="app"></div>
+  <div id="hud" class="panel"><h1>DD ENGINE · PHASE 1</h1><div id="hud-body">booting…</div></div>
+  <div id="controls" class="panel">
+    <b>drag</b> orbit · <b>W A S D</b> pan · <b>+/−</b> zoom · <b>G</b> debug overlays · <b>F</b> camera mode · <b>B</b> audio beep
+  </div>
+  <div id="boot-banner">DD Engine <span id="engine-version"></span></div>
+  <div id="cap-overlay">
+    <div class="card">
+      <h2>WebGPU unavailable</h2>
+      <p>This build renders with <code>WebGPU</code>, which your browser did not provide
+        (<span id="cap-error">unknown reason</span>).</p>
+      <p>Supported today: Chrome/Edge ≥ 113 · Safari ≥ 26 · Firefox ≥ 141 (Windows) / 147 (macOS Apple Silicon).
+        The engine booted in diagnostics-only mode: menus, input, audio and telemetry are live; rendering is not.</p>
+      <p id="cap-detail" style="color:var(--text)"></p>
+    </div>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

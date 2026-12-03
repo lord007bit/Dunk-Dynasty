@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+  <link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunk Dynasty — Phase 3 sandbox</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0b0f;overflow:hidden}
+  #c{width:100%;height:100%;display:block}
+  .hud{position:absolute;font:600 13px/1.4 system-ui,sans-serif;color:#f2ede4;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
+  #score{top:14px;left:16px;font-size:20px;letter-spacing:1px}
+  #toast{top:64px;left:50%;transform:translateX(-50%);font-size:24px;font-weight:800;opacity:0;transition:opacity .25s}
+  #meterWrap{bottom:26px;left:50%;transform:translateX(-50%);width:300px}
+  #meterBar{height:14px;border:2px solid #f2ede4;border-radius:7px;background:rgba(0,0,0,.5);position:relative;overflow:hidden}
+  #meterFill{height:100%;width:0%;background:#e8862c}
+  #meterSweet{position:absolute;top:-2px;bottom:-2px;left:44.5%;width:11%;border-left:2px solid #fff;border-right:2px solid #fff;background:rgba(255,255,255,.18)}
+  #help{bottom:14px;left:16px;font-size:11.5px;font-weight:500;opacity:.85}
+  #stats{top:14px;right:16px;font-size:11.5px;font-weight:500;text-align:right;opacity:.9}
+  #meterWrap,#score,#help,#stats,#toast{position:absolute}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="score" class="hud">0 — 0</div>
+<div id="toast" class="hud"></div>
+<div id="meterWrap" class="hud"><div id="meterBar"><div id="meterFill"></div><div id="meterSweet"></div></div></div>
+<div id="help" class="hud">WASD move · Shift sprint · LMB hold/release shoot · Q crossover · F fake · C step-back · E steal · R block · drag orbit</div>
+<div id="stats" class="hud">—</div>
+<script type="module" src="/sandbox.js"></script>
+</body></html>

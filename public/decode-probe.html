@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>decode probe</title></head>
+<body><script type="module">
+import { parseGlbAsync } from './engine.js';
+const out = {};
+const log = (m) => console.log('[probe]', m);
+window.addEventListener('unhandledrejection', (e) => { document.body.setAttribute('data-decode-err', String(e.reason).slice(0, 500)); });
+async function timed(name, url, fn) {
+  const t0 = performance.now();
+  const r = await fn();
+  const ms = performance.now() - t0;
+  out[name] = { ms: +ms.toFixed(1), nodes: r?.nodes?.length, clips: r?.clips?.length };
+}
+log('fetching source');
+const src = new Uint8Array(await (await fetch('/assets/models/ual-mannequin.glb')).arrayBuffer());
+log('source fetched ' + src.length);
+log('fetching opt');
+const opt = new Uint8Array(await (await fetch('/assets/models/ual-mannequin-opt.glb')).arrayBuffer());
+log('opt fetched ' + opt.length);
+log('loading decoder');
+await import('./meshopt_decoder.js');
+log('decoder loaded, ready=' + !!self.MeshoptDecoder);
+const MeshoptDecoder = self.MeshoptDecoder;
+await MeshoptDecoder.ready;
+for (let i = 0; i < 3; i++) {
+  log('parse source run' + i);
+  await timed(`source-parseGlbAsync-run${i}`, 'src', () => parseGlbAsync(src, { meshopt: MeshoptDecoder }));
+  log('source run' + i + ' done');
+  log('parse opt run' + i);
+  await timed(`opt-parseGlbAsync-run${i}`, 'opt', () => parseGlbAsync(opt, { meshopt: MeshoptDecoder }));
+  log('opt run' + i + ' done');
+}
+out.bytes = { source: src.length, optimized: opt.length };
+document.body.setAttribute('data-decode', JSON.stringify(out));
+</script></body></html>

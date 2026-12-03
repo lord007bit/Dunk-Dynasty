@@ -1,0 +1,1 @@
+{ "name": "@dd/engine", "private": true, "type": "module", "exports": { ".": "./src/index.ts" }, "dependencies": { "meshoptimizer": "^0.22.0" } }

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DD — Court Kings (Phase 6)</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0e12; --panel: #16202c; --panel-edge: #3b4a5a;
+    --text: #e6edf3; --text-dim: #90a4ae; --text-faint: #78909c;
+    --primary: #2b6cb0; --primary-hover: #3583d0; --primary-text: #ffffff;
+    --accent: #f0c04d; --success: #57e389; --danger: #ff6b6b; --warn: #ffd97a;
+    --focus: #7cc4ff;
+    --motion-fast: 90ms; --motion-base: 180ms; --motion-slow: 260ms;
+    --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; overflow: hidden; }
+  body[data-reduce-motion="1"] * { transition: none !important; animation: none !important; }
+  #wrap { position: relative; width: 100vw; height: 100vh; }
+  #c { width: 100%; height: 100%; display: block; }
+  .hud { position: absolute; top: 12px; left: 16px; right: 16px; display: flex; gap: 18px; align-items: baseline;
+         text-shadow: 0 1px 2px #000c; pointer-events: none; }
+  #score { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+  #clock { font-size: 20px; font-variant-numeric: tabular-nums; }
+  #shotclock { font-size: 16px; }
+  #stats { position: absolute; top: 46px; left: 16px; font-size: 12px; color: var(--text-dim); text-shadow: 0 1px 2px #000c; pointer-events: none; }
+  #banner { position: absolute; top: 18%; left: 0; right: 0; text-align: center; font-size: 34px; font-weight: 800;
+            letter-spacing: 2px; color: #fff; text-shadow: 0 2px 8px #000; display: none; pointer-events: none; }
+  #meter { position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); width: 260px; height: 14px;
+           background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 7px; display: none; }
+  #meterfill { height: 100%; width: 0%; background: var(--accent); border-radius: 6px; }
+  #controls { position: absolute; bottom: 14px; left: 16px; font-size: 12px; color: var(--text-faint); background: #0b0e12cc;
+              padding: 8px 12px; border-radius: 8px; border: 1px solid #263341; }
+  #rematch { display: none; position: absolute; top: 30%; left: 50%; transform: translateX(-50%); z-index: 30; }
+
+  /* while a full-screen overlay (menu/splash/customize/profile/settings/results) is open,
+     the legacy match HUD underneath is hidden — no bleed-through text over the panels */
+  body.p6-screen-open .hud, body.p6-screen-open #stats, body.p6-screen-open #banner,
+  body.p6-screen-open #meter, body.p6-screen-open #controls, body.p6-screen-open #coach,
+  body.p6-screen-open #netStatus, body.p6-screen-open #rematch { visibility: hidden; }
+
+  /* ---------- design system: screens ---------- */
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; background: #0b0e12ee; gap: 12px; z-index: 20;
+            opacity: 0; transform: translateY(10px);
+            transition: opacity var(--motion-slow) var(--motion-ease), transform var(--motion-slow) var(--motion-ease); }
+  .screen.screen-open { opacity: 1; transform: none; }
+  .screen h1 { margin: 0; font-size: 30px; letter-spacing: 2px; }
+  .screen h2 { margin: 6px 0 0; font-size: 17px; color: var(--text-dim); letter-spacing: 1px; }
+  .screen .sub { color: var(--text-dim); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--panel-edge); padding: 10px 22px;
+           font-size: 15px; border-radius: 8px; cursor: pointer;
+           transition: background var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease); }
+  button:hover { background: var(--primary-hover); }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  button.primary { background: var(--primary); border-color: var(--primary-hover); color: var(--primary-text); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  input[type="text"], input[type="search"] { background: var(--panel); border: 1px solid var(--panel-edge); color: var(--text);
+           padding: 8px; border-radius: 8px; }
+  .w-slider { display: grid; grid-template-columns: 110px 220px 48px; gap: 10px; align-items: center; }
+  .w-toggle { display: flex; gap: 10px; align-items: center; }
+  .w-label { color: var(--text-dim); font-size: 13px; }
+  .w-value { color: var(--text); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .w-seg { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .w-seg-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .w-seg-btn { padding: 8px 16px; font-size: 13px; }
+  .w-seg-btn[aria-checked="true"] { background: var(--primary); color: var(--primary-text); border-color: var(--primary-hover); }
+  .w-keybind { display: flex; gap: 12px; align-items: center; }
+  .w-key-btn { min-width: 130px; font-variant-numeric: tabular-nums; }
+  .card { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 10px; padding: 14px 18px;
+          display: flex; flex-direction: column; gap: 10px; min-width: 320px; }
+  .card h3 { margin: 0 0 4px; font-size: 14px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; }
+  .xpbar { height: 10px; background: #1c2530; border: 1px solid var(--panel-edge); border-radius: 6px; overflow: hidden; }
+  .xpbar > div { height: 100%; background: var(--accent); transition: width var(--motion-base) var(--motion-ease); }
+  .hist { max-height: 180px; overflow: auto; font-size: 12px; color: var(--text-dim); }
+  .hist table { border-collapse: collapse; width: 100%; }
+  .hist td, .hist th { padding: 3px 8px; text-align: left; border-bottom: 1px solid #223140; }
+  .unlock-note { font-size: 12px; color: var(--text-faint); }
+  .splash-tap { font-size: 16px; color: var(--warn); animation: pulse 1.6s var(--motion-ease) infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  #p6Splash { z-index: 40; }
+  #netStatus { position: absolute; bottom: 52px; left: 16px; font-size: 12px; color: #7ea0b8; background: #0b0e12cc;
+               padding: 6px 10px; border-radius: 8px; border: 1px solid #263341; display: none; z-index: 25; }
+  #coach { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); font-size: 16px; color: var(--warn);
+           background: #0b0e12dd; padding: 8px 16px; border-radius: 10px; border: 1px solid #4b3b1a;
+           display: none; pointer-events: none; z-index: 25; }
+  #results { display: none; z-index: 30; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <div class="hud">
+    <div id="score">YOU 0 — 0 AI</div>
+    <div id="clock">0:40</div>
+    <div id="shotclock">shot clock 15</div>
+  </div>
+  <div id="stats"></div>
+  <div id="banner" aria-live="polite"></div>
+  <div id="meter"><div id="meterfill"></div></div>
+  <button id="rematch">REMATCH (R)</button>
+  <div id="controls">WASD/arrows move · Shift sprint · hold+release <b>Space</b> shoot meter · J steal · K block · L crossover · U pump fake · I step-back · R rematch</div>
+
+  <!-- ==================== splash (P6 journey: splash → main) ==================== -->
+  <div id="p6Splash" class="screen" role="region" aria-label="splash">
+    <h1>DUNK DYNASTY</h1>
+    <div class="sub">Court Kings — 1v1 half-court basketball</div>
+    <div class="splash-tap">CLICK OR PRESS ANY KEY</div>
+    <div class="unlock-note">(this first interaction also unlocks audio)</div>
+  </div>
+
+  <!-- ==================== main menu (legacy ids intact) ==================== -->
+  <div id="menu" class="screen" role="region" aria-label="main menu">
+    <h1>1v1 HALF-COURT</h1>
+    <div class="sub">first to 11 · 180 s cap · 15 s shot clock · check-ball after every dead ball</div>
+    <div class="row" role="group" aria-label="AI difficulty">
+      <button data-diff="rookie">Rookie</button>
+      <button data-diff="pro" class="primary">Pro</button>
+      <button data-diff="allstar">All-Star</button>
+      <button data-diff="legend">Legend</button>
+    </div>
+    <div class="row">
+      <button id="watch">Watch AI vs AI</button>
+    </div>
+    <div class="row">
+      <button id="online" class="primary">1v1 ONLINE (queue)</button>
+      <button id="race">SHOOTING RACE vs AI</button>
+      <button id="practice">PRACTICE</button>
+    </div>
+    <div class="row">
+      <button id="createRoom">CREATE PRIVATE</button>
+      <input id="codeInput" placeholder="CODE" maxlength="6" size="8"
+             style="background:#16202c;border:1px solid #3b4a5a;color:#cfd8dc;padding:8px;border-radius:8px;text-transform:uppercase"
+             aria-label="private room code">
+      <button id="joinRoom">JOIN</button>
+    </div>
+    <div class="row" role="navigation" aria-label="shell">
+      <button id="openCustomize">CUSTOMIZE</button>
+      <button id="openProfile">PROFILE</button>
+      <button id="openSettings">SETTINGS</button>
+    </div>
+    <div id="p6ProfileBadge" class="unlock-note" aria-live="polite"></div>
+  </div>
+
+  <!-- ==================== customize ==================== -->
+  <div id="screenCustomize" class="screen" role="region" aria-label="customize">
+    <h2>CUSTOMIZE</h2>
+    <div class="card" id="custKits"><h3>KIT</h3></div>
+    <div class="card" id="custCourts"><h3>COURT</h3></div>
+    <div class="card" id="custBalls"><h3>BALL</h3></div>
+    <div class="card" id="custAcc"><h3>ACCESSORIES</h3></div>
+    <div class="unlock-note">locked items unlock as you level up</div>
+    <div class="row"><button id="custBack">BACK (ESC)</button></div>
+  </div>
+
+  <!-- ==================== profile ==================== -->
+  <div id="screenProfile" class="screen" role="region" aria-label="profile">
+    <h2>PROFILE</h2>
+    <div class="card">
+      <div class="row"><span class="w-label">NAME</span>
+        <input type="text" id="profName" maxlength="16" aria-label="player name" style="text-transform:uppercase">
+        <button id="profNameSave">SAVE</button>
+      </div>
+      <div id="profLevel" style="font-size:20px;font-weight:700"></div>
+      <div class="xpbar" aria-label="experience bar"><div id="profXpFill" style="width:0%"></div></div>
+      <div id="profXp" class="unlock-note"></div>
+      <div id="profElo" class="w-label"></div>
+      <div id="profRecord" class="w-label"></div>
+    </div>
+    <div class="card"><h3>MATCH HISTORY</h3><div class="hist" id="profHistory"></div></div>
+    <div class="row"><button id="profBack">BACK (ESC)</button></div>
+  </div>
+
+  <!-- ==================== settings ==================== -->
+  <div id="screenSettings" class="screen" role="region" aria-label="settings">
+    <h2>SETTINGS</h2>
+    <div class="card" id="setAudio"><h3>AUDIO</h3></div>
+    <div class="card" id="setKeybinds"><h3>KEYBINDS</h3></div>
+    <div class="card" id="setVideo"><h3>VIDEO & MOTION</h3></div>
+    <div class="card" id="setHud"><h3>HUD</h3></div>
+    <div class="row">
+      <button id="setReset">RESET ALL</button>
+      <button id="setBack">BACK (ESC)</button>
+    </div>
+  </div>
+
+  <!-- ==================== results (match end; replaces the bare banner when present) -->
+  <div id="results" class="screen" role="region" aria-label="results" aria-live="polite">
+    <h2 id="resTitle">RESULTS</h2>
+    <div class="card" style="min-width:420px">
+      <div id="resScore" style="font-size:24px;font-weight:800"></div>
+      <div id="resStats" class="w-label"></div>
+      <div class="xpbar"><div id="resXpFill" style="width:0%"></div></div>
+      <div id="resXp" class="unlock-note"></div>
+      <div id="resElo" class="w-label"></div>
+    </div>
+    <div class="row">
+      <button id="resRematch" class="primary">REMATCH (R)</button>
+      <button id="resMenu">MAIN MENU</button>
+    </div>
+  </div>
+
+  <div id="netStatus"></div>
+  <div id="coach"></div>
+</div>
+<script type="module" src="/game.js"></script>
+</body>
+</html>
