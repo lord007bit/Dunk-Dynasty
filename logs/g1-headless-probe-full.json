@@ -1,0 +1,41 @@
+[
+  {
+    "attempt": "vulkan-swiftshader-full",
+    "gpuApi": true,
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "features": [
+        "depth32float-stencil8",
+        "rg11b10ufloat-renderable",
+        "bgra8unorm-storage",
+        "texture-compression-bc",
+        "chromium-experimental-sampling-resource-table",
+        "core-features-and-limits",
+        "chromium-experimental-timestamp-query-inside-passes",
+        "float32-filterable"
+      ]
+    },
+    "device": true,
+    "rendered": false,
+    "pixels": {
+      "mean": 0,
+      "sd": 0,
+      "format": "rgba8unorm"
+    },
+    "error": null,
+    "flags": "#vulkan-swiftshader-full",
+    "pageErrors": []
+  },
+  {
+    "attempt": "vulkan-swiftshader",
+    "gpuApi": true,
+    "adapter": null,
+    "device": false,
+    "rendered": false,
+    "pixels": null,
+    "error": "requestAdapter returned null",
+    "flags": "#vulkan-swiftshader",
+    "pageErrors": []
+  }
+]

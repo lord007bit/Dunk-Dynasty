@@ -1,0 +1,81 @@
+
+ RUN  v3.2.7 /home/user
+
+ ✓ tests/unit/p4-game.test.ts (11 tests) 10880ms
+   ✓ P4 AI difficulty differential (seeded, bot-vs-bot) > Legend beats Rookie head-to-head ≥8/10 (seeds 5000-5009)  2797ms
+   ✓ P4 bot-vs-bot balance bands (vitest-scale; ADJUSTABLE per PHASE_PLAN) > 40 pro matches: games finish, zero illegal, scores in band, no shutout epidemic  7737ms
+stdout | tests/unit/p7-balance.test.ts > P7 bot-vs-bot balance distributions (sim untouched by P7) > Legend vs Rookie ×30: legend wins ≥80 %, zero illegal transitions (seeds 7000-7029)
+[p7-balance] legend-vs-rookie: wins 25/30, avg margin 4.9
+
+stdout | tests/unit/p7-balance.test.ts > P7 bot-vs-bot balance distributions (sim untouched by P7) > Pro vs Pro ×20: ≥90 % finish, steals/blocks/style mix recorded (seeds 8000-8019)
+[p7-balance] pro-vs-pro: finish 20/20, score 10.3-10.6, stl/match 1.4, blk/match 1.6, dunks 1, layups 192
+
+ ✓ tests/unit/p7-balance.test.ts (2 tests) 11582ms
+   ✓ P7 bot-vs-bot balance distributions (sim untouched by P7) > Legend vs Rookie ×30: legend wins ≥80 %, zero illegal transitions (seeds 7000-7029)  7265ms
+   ✓ P7 bot-vs-bot balance distributions (sim untouched by P7) > Pro vs Pro ×20: ≥90 % finish, steals/blocks/style mix recorded (seeds 8000-8019)  4312ms
+ ✓ tests/unit/pipeline.test.ts (11 tests) 3010ms
+   ✓ optimize pipeline (gltf-transform meshopt) > is byte-deterministic (same input → same output sha256) and idempotent  2282ms
+   ✓ optimize pipeline (gltf-transform meshopt) > manifest generation is byte-stable for a fixed asset set  445ms
+stdout | tests/unit/golden-physics.test.ts > golden physics suite (220 seeded scenarios) > battery has 220+ scenarios across makes/misses/bounces/handling
+[golden] 220 scenarios: makes=85 misses/bricks=18 steals=40 blocks=21 mismatches=0
+
+ ✓ tests/unit/golden-physics.test.ts (1 test) 3245ms
+   ✓ golden physics suite (220 seeded scenarios) > battery has 220+ scenarios across makes/misses/bounces/handling  3243ms
+ ✓ tests/unit/anim.test.ts (15 tests) 1610ms
+   ✓ skinned fixture: CesiumMan (CC-BY, textured, walk animation) > walk clip samples finite joint matrices across the whole timeline  560ms
+   ✓ skin packing layout (GPU vertex fetch contract) > glbPrimitiveGeometry packs joints+weights per-vertex interleaved (8 words/vertex)  341ms
+ ✓ tests/unit/meshopt.test.ts (2 tests) 717ms
+   ✓ meshopt compression roundtrip > gltf-transform compresses Box.glb → parser decodes identical positions  711ms
+ ✓ tests/unit/sim-match.test.ts (3 tests) 793ms
+   ✓ sim match: 1k-run determinism hash (PHASE_PLAN P3 requirement) > 1000 identical runs → identical state hash (300-tick stream)  707ms
+ ✓ tests/unit/anim-pose.test.ts (11 tests) 575ms
+ ✓ tests/unit/rng.test.ts (7 tests) 430ms
+ ✓ tests/unit/p5-net.test.ts (22 tests) 379ms
+ ✓ tests/unit/sim-shoot.test.ts (5 tests) 161ms
+stdout | tests/unit/p3-experiments.test.ts > EXPERIMENT 1 — sim rate A/B vs 240 Hz reference (D-19 evidence) > measures 120/60 Hz divergence from the 240 Hz reference
+[D-19] per-shot landing divergence vs 240 Hz reference:
+  d120=0.0260 m  d60=0.1391 m  spin=true b120=5 b240=5
+  d120=0.0406 m  d60=0.2901 m  spin=true b120=5 b240=5
+  d120=0.0456 m  d60=0.1653 m  spin=true b120=4 b240=4
+  d120=0.0516 m  d60=1.0695 m  spin=true b120=5 b240=5
+  d120=0.0181 m  d60=1.1948 m  spin=true b120=5 b240=5
+  d120=0.0205 m  d60=0.2080 m  spin=false b120=5 b240=5
+  d120=0.0230 m  d60=0.0831 m  spin=false b120=4 b240=4
+  d120=0.0325 m  d60=0.0882 m  spin=false b120=3 b240=3
+  d120=0.0012 m  d60=0.0228 m  spin=true b120=6 b240=5
+  d120=0.0954 m  d60=0.1687 m  spin=true b120=5 b240=5
+  d120=0.0100 m  d60=0.0137 m  spin=false b120=8 b240=7
+  d120=0.0838 m  d60=0.1636 m  spin=true b120=3 b240=3
+[D-19] MEAN: 120 Hz = 0.0374 m, 60 Hz = 0.3006 m; outcome-flips(>r): 120 Hz = 0, 60 Hz = 8
+
+stdout | tests/unit/p3-experiments.test.ts > EXPERIMENT 2 — rim solver tuning grid (D-4 evidence) > measures the restitution grid
+[D-4] rimRestitution=0.35: rimHits=10 flips=0 ringClear=0.42 s postHitMaxSpeed=7.47 m/s
+[D-4] rimRestitution=0.45: rimHits=10 flips=0 ringClear=0.45 s postHitMaxSpeed=7.47 m/s
+[D-4] rimRestitution=0.55: rimHits=12 flips=1 ringClear=0.49 s postHitMaxSpeed=7.48 m/s
+
+ ✓ tests/unit/p3-experiments.test.ts (4 tests) 90ms
+ ✓ tests/unit/sim-replay.test.ts (3 tests) 100ms
+ ✓ tests/unit/sim-defense.test.ts (6 tests) 72ms
+ ✓ tests/unit/sim-ball.test.ts (9 tests) 78ms
+ ✓ tests/unit/p7-visuals.test.ts (15 tests) 57ms
+ ✓ tests/unit/phys-world.test.ts (9 tests) 62ms
+ ✓ tests/unit/manifest.test.ts (5 tests) 55ms
+ ✓ tests/unit/sim-player.test.ts (6 tests) 41ms
+ ✓ tests/unit/p6-progression.test.ts (21 tests) 46ms
+ ✓ tests/unit/glb.test.ts (6 tests) 49ms
+ ✓ tests/unit/sim-contact.test.ts (8 tests) 41ms
+ ✓ tests/unit/math.test.ts (8 tests) 27ms
+ ✓ tests/unit/p6-settings-audio-ui.test.ts (21 tests) 25ms
+ ✓ tests/unit/sim-possession.test.ts (4 tests) 14ms
+ ✓ tests/unit/p7-netfeel.test.ts (5 tests) 24ms
+ ✓ tests/unit/input.test.ts (4 tests) 8ms
+ ✓ tests/unit/ecs.test.ts (7 tests) 11ms
+ ✓ tests/unit/loop.test.ts (6 tests) 7ms
+ ✓ tests/unit/capability.test.ts (3 tests) 8ms
+ ✓ tests/unit/benchConstants.test.ts (5 tests) 6ms
+
+ Test Files  31 passed (31)
+      Tests  245 passed (245)
+   Start at  13:36:02
+   Duration  47.63s (transform 1.70s, setup 0ms, collect 3.75s, tests 34.20s, environment 9ms, prepare 3.54s)
+

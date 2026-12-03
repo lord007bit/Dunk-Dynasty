@@ -1,0 +1,58 @@
+{
+ "device": {
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "cores": 2,
+  "dpr": 1,
+  "memory": null,
+  "screen": "1280x720"
+ },
+ "results": [
+  {
+   "label": "before (P6-style: static layer cache bypassed, instrumented)",
+   "url": "/game.html?perfOps=1&p7off=1&seed=424242",
+   "frames": 358,
+   "frameMsAvg": 301.2,
+   "frameMsP95": 570.5,
+   "fpsAvg": 3.3,
+   "drawOpsPerFrame": 2479,
+   "heapGrowthMb": 0.25,
+   "simTickMs": 0.011
+  },
+  {
+   "label": "after (P7: cached layer + VFX, high, instrumented)",
+   "url": "/game.html?perfOps=1&seed=424242",
+   "frames": 358,
+   "frameMsAvg": 104.27,
+   "frameMsP95": 193.1,
+   "fpsAvg": 9.6,
+   "drawOpsPerFrame": 211,
+   "heapGrowthMb": -0.04,
+   "simTickMs": 0.508
+  },
+  {
+   "label": "after plain fps (high, no instrumentation)",
+   "url": "/game.html?seed=424242",
+   "frames": 358,
+   "frameMsAvg": 100.04,
+   "frameMsP95": 194.9,
+   "fpsAvg": 10,
+   "drawOpsPerFrame": -1,
+   "heapGrowthMb": 0,
+   "simTickMs": 0.1
+  },
+  {
+   "label": "after plain fps (low preset, no instrumentation)",
+   "url": "/game.html?seed=424242",
+   "frames": 358,
+   "frameMsAvg": 94.17,
+   "frameMsP95": 188.2,
+   "fpsAvg": 10.6,
+   "drawOpsPerFrame": -1,
+   "heapGrowthMb": 1,
+   "simTickMs": 0.436
+  }
+ ],
+ "frames": 360,
+ "gcSteps": 4000,
+ "at": 1795349410915
+}

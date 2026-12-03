@@ -1,0 +1,138 @@
+[
+  {
+    "attempt": "baseline",
+    "gpuApi": true,
+    "adapter": null,
+    "device": false,
+    "rendered": false,
+    "pixels": null,
+    "error": "requestAdapter returned null",
+    "flags": "#baseline",
+    "pageErrors": []
+  },
+  {
+    "attempt": "unsafe-webgpu",
+    "gpuApi": true,
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "description": "",
+      "features": [
+        "depth32float-stencil8",
+        "rg11b10ufloat-renderable",
+        "bgra8unorm-storage",
+        "texture-compression-bc",
+        "core-features-and-limits",
+        "chromium-experimental-sampling-resource-table",
+        "chromium-experimental-timestamp-query-inside-passes",
+        "float32-filterable"
+      ]
+    },
+    "device": true,
+    "rendered": false,
+    "pixels": null,
+    "error": "A valid external Instance reference no longer exists.",
+    "flags": "#unsafe-webgpu",
+    "pageErrors": []
+  },
+  {
+    "attempt": "unsafe+swiftshader-adapter",
+    "gpuApi": true,
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "description": "",
+      "features": [
+        "depth32float-stencil8",
+        "rg11b10ufloat-renderable",
+        "bgra8unorm-storage",
+        "texture-compression-bc",
+        "core-features-and-limits",
+        "chromium-experimental-sampling-resource-table",
+        "chromium-experimental-timestamp-query-inside-passes",
+        "float32-filterable"
+      ]
+    },
+    "device": true,
+    "rendered": false,
+    "pixels": null,
+    "error": "A valid external Instance reference no longer exists.",
+    "flags": "#unsafe+swiftshader-adapter",
+    "pageErrors": []
+  },
+  {
+    "attempt": "unsafe+vulkan",
+    "gpuApi": true,
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "description": "",
+      "features": [
+        "depth32float-stencil8",
+        "rg11b10ufloat-renderable",
+        "bgra8unorm-storage",
+        "texture-compression-bc",
+        "core-features-and-limits",
+        "chromium-experimental-sampling-resource-table",
+        "chromium-experimental-timestamp-query-inside-passes",
+        "float32-filterable"
+      ]
+    },
+    "device": true,
+    "rendered": false,
+    "pixels": null,
+    "error": "A valid external Instance reference no longer exists.",
+    "flags": "#unsafe+vulkan",
+    "pageErrors": []
+  },
+  {
+    "attempt": "unsafe+angle-swiftshader",
+    "gpuApi": true,
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "description": "",
+      "features": [
+        "depth32float-stencil8",
+        "rg11b10ufloat-renderable",
+        "bgra8unorm-storage",
+        "texture-compression-bc",
+        "core-features-and-limits",
+        "chromium-experimental-sampling-resource-table",
+        "chromium-experimental-timestamp-query-inside-passes",
+        "float32-filterable"
+      ]
+    },
+    "device": true,
+    "rendered": false,
+    "pixels": null,
+    "error": "A valid external Instance reference no longer exists.",
+    "flags": "#unsafe+angle-swiftshader",
+    "pageErrors": []
+  },
+  {
+    "attempt": "unsafe+vulkan+swiftshader-fallback",
+    "gpuApi": true,
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "description": "",
+      "features": [
+        "depth32float-stencil8",
+        "rg11b10ufloat-renderable",
+        "bgra8unorm-storage",
+        "texture-compression-bc",
+        "core-features-and-limits",
+        "chromium-experimental-sampling-resource-table",
+        "chromium-experimental-timestamp-query-inside-passes",
+        "float32-filterable"
+      ]
+    },
+    "device": true,
+    "rendered": false,
+    "pixels": null,
+    "error": "A valid external Instance reference no longer exists.",
+    "flags": "#unsafe+vulkan+swiftshader-fallback",
+    "pageErrors": []
+  }
+]

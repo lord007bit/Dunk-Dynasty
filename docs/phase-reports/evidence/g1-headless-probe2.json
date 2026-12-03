@@ -1,0 +1,26 @@
+[
+  {
+    "attempt": "run1",
+    "pageErrors": []
+  },
+  {
+    "attempt": "run1",
+    "error": "TypeError: Cannot read properties of undefined (reading 'rendered')"
+  },
+  {
+    "attempt": "run2",
+    "pageErrors": []
+  },
+  {
+    "attempt": "run2",
+    "error": "TypeError: Cannot read properties of undefined (reading 'rendered')"
+  },
+  {
+    "attempt": "run3",
+    "pageErrors": []
+  },
+  {
+    "attempt": "run3",
+    "error": "TypeError: Cannot read properties of undefined (reading 'rendered')"
+  }
+]

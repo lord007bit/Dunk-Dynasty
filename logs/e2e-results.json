@@ -1,0 +1,1077 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/user/node_modules/.bin/playwright",
+      "test",
+      "tests/e2e/p7.spec.ts",
+      "tests/e2e/game.spec.ts",
+      "tests/e2e/sandbox.spec.ts"
+    ],
+    "configFile": "/home/user/playwright.config.ts",
+    "rootDir": "/home/user/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/user/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/user/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/user/tests/e2e",
+        "snapshotDir": "/home/user/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "screenshot": "off",
+          "channel": "chromium",
+          "launchOptions": {
+            "args": [
+              "--enable-unsafe-webgpu",
+              "--enable-features=Vulkan",
+              "--use-vulkan=swiftshader",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader",
+              "--no-sandbox",
+              "--disable-dev-shm-usage"
+            ]
+          },
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "logs/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node dist/server/index.js",
+      "url": "http://127.0.0.1:4173/health",
+      "reuseExistingServer": true,
+      "timeout": 30000,
+      "env": {
+        "PORT": "4173"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "game.spec.ts",
+      "file": "game.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "game boots clean from the menu: no errors, canvas present",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2718,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:30:56.632Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b1bb1493a64c9fc3ab6-614431d0417978aa48e9",
+          "file": "game.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "menu → Pro → countdown → play; human shot through the meter scores; beat resets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7033,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:30:59.680Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b1bb1493a64c9fc3ab6-87472f33cff5841717ba",
+          "file": "game.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "bot-vs-bot watch mode: full match completes with zero illegal transitions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:31:06.789Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b1bb1493a64c9fc3ab6-73d934036e7b75c82bb4",
+          "file": "game.spec.ts",
+          "line": 73,
+          "column": 1
+        },
+        {
+          "title": "soak: 6000 headless ticks of live play — zero illegal transitions, stats accumulate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6312,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:31:14.438Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b1bb1493a64c9fc3ab6-40809eb3ed19f45f6fc0",
+          "file": "game.spec.ts",
+          "line": 103,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "p7.spec.ts",
+      "file": "p7.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "P7 static layer",
+          "file": "p7.spec.ts",
+          "line": 41,
+          "column": 6,
+          "specs": [
+            {
+              "title": "cached layer: draw ops/frame small and stable; bypassed cache: op explosion",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6951,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:31:20.854Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-d2746eb1181a5a782d58",
+              "file": "p7.spec.ts",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "?p7off bypasses the cache → court op set runs every frame (honest before-path)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11851,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:31:27.870Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-399dbc3599d8f82e08c6",
+              "file": "p7.spec.ts",
+              "line": 56,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "P7 camera beats + vfx feed",
+          "file": "p7.spec.ts",
+          "line": 67,
+          "column": 6,
+          "specs": [
+            {
+              "title": "score → burst + flash + punch + streak; results → zoom holds 0.96",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14203,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:31:39.833Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-f3eb06893ac65a969083",
+              "file": "p7.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "low preset gates the effect density live",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2334,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:31:54.098Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-ff9e847e7021478f0ca0",
+              "file": "p7.spec.ts",
+              "line": 119,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "P7 content expansion",
+          "file": "p7.spec.ts",
+          "line": 136,
+          "column": 6,
+          "specs": [
+            {
+              "title": "royal unlocks at level 8 (locked before, selectable after)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4419,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:31:56.539Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-8d8422faf0b619e8a246",
+              "file": "p7.spec.ts",
+              "line": 145,
+              "column": 5
+            },
+            {
+              "title": "inferno unlocks at level 10 (locked before, selectable after)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4509,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:32:01.014Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-e6b617f9ff44f8765835",
+              "file": "p7.spec.ts",
+              "line": 145,
+              "column": 5
+            },
+            {
+              "title": "arena unlocks at level 8 (locked before, selectable after)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4043,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:32:05.581Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-4d5c42f86e80fe5fbcc3",
+              "file": "p7.spec.ts",
+              "line": 145,
+              "column": 5
+            },
+            {
+              "title": "retro unlocks at level 9 (locked before, selectable after)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4353,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:32:09.690Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-5d68faaae8746c7d3fb7",
+              "file": "p7.spec.ts",
+              "line": 145,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "P7 visual regression (per court)",
+          "file": "p7.spec.ts",
+          "line": 168,
+          "column": 6,
+          "specs": [
+            {
+              "title": "court \"dusk\" renders themed + console-clean (snapshot)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8376,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:32:14.079Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-c2aa4498523c3ba59b8a",
+              "file": "p7.spec.ts",
+              "line": 171,
+              "column": 5
+            },
+            {
+              "title": "court \"urban\" renders themed + console-clean (snapshot)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7760,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:32:22.536Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-3486af6661bf11ecab16",
+              "file": "p7.spec.ts",
+              "line": 171,
+              "column": 5
+            },
+            {
+              "title": "court \"night\" renders themed + console-clean (snapshot)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7646,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:32:30.365Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-5bd0c220116919b54a8b",
+              "file": "p7.spec.ts",
+              "line": 171,
+              "column": 5
+            },
+            {
+              "title": "court \"arena\" renders themed + console-clean (snapshot)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-22T15:32:38.084Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "655b1415c8d2d782ca5d-9639b5461725781bc0d3",
+              "file": "p7.spec.ts",
+              "line": 171,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "sandbox.spec.ts",
+      "file": "sandbox.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sandbox boots clean: sim ticking, skinned player, verlet net alive, no errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8204,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:32:46.432Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "938300ed68fe3b47f7ef-19119e5c8f5c86c16aa7",
+          "file": "sandbox.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "WASD drives the player through the sim (position + facing + locomotion change)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:32:54.725Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "938300ed68fe3b47f7ef-909065df72789643f111",
+          "file": "sandbox.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "shot meter: hold LMB charges, release produces SHOT possession and a flight",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7853,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0.2\u001b[39m\nReceived:   \u001b[31m0.16666666666666666\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0.2\u001b[39m\nReceived:   \u001b[31m0.16666666666666666\u001b[39m\n    at /home/user/tests/e2e/sandbox.spec.ts:75:38",
+                    "location": {
+                      "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                      "column": 38,
+                      "line": 75
+                    },
+                    "snippet": "  73 |   const charging = await s();\n  74 |   expect(charging.players[0].charging).toBe(true);\n> 75 |   expect(charging.players[0].charge).toBeGreaterThan(0.2);\n     |                                      ^\n  76 |   await page.mouse.up();\n  77 |   await page.waitForTimeout(150);\n  78 |   const released = await s();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                        "column": 38,
+                        "line": 75
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0.2\u001b[39m\nReceived:   \u001b[31m0.16666666666666666\u001b[39m\n\n  73 |   const charging = await s();\n  74 |   expect(charging.players[0].charging).toBe(true);\n> 75 |   expect(charging.players[0].charge).toBeGreaterThan(0.2);\n     |                                      ^\n  76 |   await page.mouse.up();\n  77 |   await page.waitForTimeout(150);\n  78 |   const released = await s();\n    at /home/user/tests/e2e/sandbox.spec.ts:75:38"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:33:04.269Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/test-results/sandbox-shot-meter-hold-LM-c10dd-HOT-possession-and-a-flight-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                    "column": 38,
+                    "line": 75
+                  }
+                },
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9074,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0.2\u001b[39m\nReceived:   \u001b[31m0.16666666666666666\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0.2\u001b[39m\nReceived:   \u001b[31m0.16666666666666666\u001b[39m\n    at /home/user/tests/e2e/sandbox.spec.ts:75:38",
+                    "location": {
+                      "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                      "column": 38,
+                      "line": 75
+                    },
+                    "snippet": "  73 |   const charging = await s();\n  74 |   expect(charging.players[0].charging).toBe(true);\n> 75 |   expect(charging.players[0].charge).toBeGreaterThan(0.2);\n     |                                      ^\n  76 |   await page.mouse.up();\n  77 |   await page.waitForTimeout(150);\n  78 |   const released = await s();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                        "column": 38,
+                        "line": 75
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0.2\u001b[39m\nReceived:   \u001b[31m0.16666666666666666\u001b[39m\n\n  73 |   const charging = await s();\n  74 |   expect(charging.players[0].charging).toBe(true);\n> 75 |   expect(charging.players[0].charge).toBeGreaterThan(0.2);\n     |                                      ^\n  76 |   await page.mouse.up();\n  77 |   await page.waitForTimeout(150);\n  78 |   const released = await s();\n    at /home/user/tests/e2e/sandbox.spec.ts:75:38"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-22T15:33:13.396Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/test-results/sandbox-shot-meter-hold-LM-c10dd-HOT-possession-and-a-flight-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                    "column": 38,
+                    "line": 75
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "938300ed68fe3b47f7ef-ff1a1f93b0c9d2251dca",
+          "file": "sandbox.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "verlet net reacts to a made basket (net points displaced after ball passes through)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8747,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:33:24.752Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "938300ed68fe3b47f7ef-e48705190c3f9be8340f",
+          "file": "sandbox.spec.ts",
+          "line": 88,
+          "column": 1
+        },
+        {
+          "title": "steal window: in-reach defender steals the HELD ball via real ball state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:33:34.091Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "938300ed68fe3b47f7ef-a3b413419d26e1b1f090",
+          "file": "sandbox.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "input→photon (D-12): movement keypress to on-screen movement is measured and < 100 ms",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9184,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m250\u001b[39m\nReceived:   \u001b[31m304.40000000596046\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m250\u001b[39m\nReceived:   \u001b[31m304.40000000596046\u001b[39m\n    at /home/user/tests/e2e/sandbox.spec.ts:153:25",
+                    "location": {
+                      "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                      "column": 25,
+                      "line": 153
+                    },
+                    "snippet": "  151 |   // D-12 provisional target <100 ms is validated on real GPU; headless SwiftShader renders at\n  152 |   // ~20 fps so the harness bound here is the CI-hardware ceiling (250 ms)\n> 153 |   expect(ph.max ?? 999).toBeLessThan(250);\n      |                         ^\n  154 |   void s;\n  155 | });\n  156 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                        "column": 25,
+                        "line": 153
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m250\u001b[39m\nReceived:   \u001b[31m304.40000000596046\u001b[39m\n\n  151 |   // D-12 provisional target <100 ms is validated on real GPU; headless SwiftShader renders at\n  152 |   // ~20 fps so the harness bound here is the CI-hardware ceiling (250 ms)\n> 153 |   expect(ph.max ?? 999).toBeLessThan(250);\n      |                         ^\n  154 |   void s;\n  155 | });\n  156 |\n    at /home/user/tests/e2e/sandbox.spec.ts:153:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T15:33:43.933Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/test-results/sandbox-input→photon-D-12--e80a4-ment-is-measured-and-100-ms-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                    "column": 25,
+                    "line": 153
+                  }
+                },
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10187,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m250\u001b[39m\nReceived:   \u001b[31m504.09999999403954\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m250\u001b[39m\nReceived:   \u001b[31m504.09999999403954\u001b[39m\n    at /home/user/tests/e2e/sandbox.spec.ts:153:25",
+                    "location": {
+                      "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                      "column": 25,
+                      "line": 153
+                    },
+                    "snippet": "  151 |   // D-12 provisional target <100 ms is validated on real GPU; headless SwiftShader renders at\n  152 |   // ~20 fps so the harness bound here is the CI-hardware ceiling (250 ms)\n> 153 |   expect(ph.max ?? 999).toBeLessThan(250);\n      |                         ^\n  154 |   void s;\n  155 | });\n  156 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                        "column": 25,
+                        "line": 153
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m250\u001b[39m\nReceived:   \u001b[31m504.09999999403954\u001b[39m\n\n  151 |   // D-12 provisional target <100 ms is validated on real GPU; headless SwiftShader renders at\n  152 |   // ~20 fps so the harness bound here is the CI-hardware ceiling (250 ms)\n> 153 |   expect(ph.max ?? 999).toBeLessThan(250);\n      |                         ^\n  154 |   void s;\n  155 | });\n  156 |\n    at /home/user/tests/e2e/sandbox.spec.ts:153:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-22T15:33:54.838Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/test-results/sandbox-input→photon-D-12--e80a4-ment-is-measured-and-100-ms-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/tests/e2e/sandbox.spec.ts",
+                    "column": 25,
+                    "line": 153
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "938300ed68fe3b47f7ef-4cf7c95e57724b5174f5",
+          "file": "sandbox.spec.ts",
+          "line": 139,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-22T15:30:55.102Z",
+    "duration": 190682.832,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

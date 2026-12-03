@@ -1,0 +1,2 @@
+    [chromium] › tests/e2e/sandbox.spec.ts:139:1 › input→photon (D-12): movement keypress to on-screen movement is measured and < 100 ms 
+  20 passed (3.2m)

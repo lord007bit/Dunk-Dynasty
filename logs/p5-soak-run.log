@@ -1,0 +1,4 @@
+=== soak: 80 ms ±20 cell, consecutive matches for 1800 s ===
+  [soak-reconnect] reconnect: {"ok":true,"snapsBefore":4078,"snapsAfter":4081,"hashOkBefore":4078,"hashOkAfter":4081,"hashMissTotal":0,"resumedWithinMs":200}
+soak-80ms          conv A 100.0% B 100.0% | snaps 36064 (~20.0/s) | rtt 147ms | drift≤21 | matches 27/26 | viol -1 | 1800.8s
+soak appended to logs/p5-netmatrix.json

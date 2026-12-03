@@ -1,0 +1,535 @@
+{
+  "targetTicks": 72000,
+  "finalTick": 73778,
+  "wallMinutes": 13.6,
+  "nanCount": 0,
+  "gcStalls": 0,
+  "longFrames": 0,
+  "frames": 16171,
+  "monotonicTick": true,
+  "ballFinite": true,
+  "ballBounded": true,
+  "playersFinite": true,
+  "pageErrors": [],
+  "finalHash": "18cf99af",
+  "score": [
+    0,
+    0
+  ],
+  "samples": [
+    {
+      "wallMin": 0.5,
+      "tick": 2695,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 616,
+      "netMaxDisplace": 0.006,
+      "ball": [
+        1.68,
+        0.23,
+        0.06
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 1,
+      "tick": 5526,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 1261,
+      "netMaxDisplace": 0.006,
+      "ball": [
+        2.49,
+        0.28,
+        -0.33
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 1.5,
+      "tick": 8329,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 1873,
+      "netMaxDisplace": 0.006,
+      "ball": [
+        -3.8,
+        0.12,
+        0.71
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 2,
+      "tick": 11098,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 2476,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 2.5,
+      "tick": 13968,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 3113,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 3,
+      "tick": 16839,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 3738,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 3.5,
+      "tick": 19516,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 4323,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 4,
+      "tick": 21984,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 4857,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 4.5,
+      "tick": 24558,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 5412,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 5,
+      "tick": 27180,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 5988,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 5.5,
+      "tick": 29934,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 6597,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 6,
+      "tick": 32716,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 7215,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 6.5,
+      "tick": 35247,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 7763,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 7,
+      "tick": 37893,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 8359,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 7.5,
+      "tick": 40689,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 9005,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 8,
+      "tick": 43416,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 9598,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 8.5,
+      "tick": 46119,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 10184,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 9,
+      "tick": 48773,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 10740,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 9.6,
+      "tick": 51596,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 11355,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 10.1,
+      "tick": 54432,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 11986,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 10.6,
+      "tick": 57211,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 12603,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 11.1,
+      "tick": 59955,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 13201,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 11.6,
+      "tick": 62763,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 13803,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 12.1,
+      "tick": 65532,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 14390,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 12.6,
+      "tick": 68209,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 14970,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 13.1,
+      "tick": 71021,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 15578,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "wallMin": 13.6,
+      "tick": 73778,
+      "nanCount": 0,
+      "gcStalls": 0,
+      "longFrames": 0,
+      "frames": 16171,
+      "netMaxDisplace": 0.237,
+      "ball": [
+        -2.92,
+        0.12,
+        0
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "error": null
+    }
+  ],
+  "pass": true
+}
