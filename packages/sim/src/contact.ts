@@ -63,7 +63,7 @@ export function findContact(ball: BallState, hoop: HoopConfig, out: ContactHit):
       } else {
         tmpN[0] = hoop.boardNormalX; tmpN[1] = 0; tmpN[2] = 0;
       }
-      const depth = r - d;
+      const depth = d > 1e-9 ? r - d : r + (hoop.boardNormalX > 0 ? cx + hx - ball.x : ball.x - (cx - hx));
       if (depth > bestDepth) {
         bestDepth = depth;
         out.nx = tmpN[0]; out.ny = tmpN[1]; out.nz = tmpN[2];
@@ -91,7 +91,8 @@ export function findContact(ball: BallState, hoop: HoopConfig, out: ContactHit):
     const d = len3(dx, dy, dz);
     const hitR = COURT.rimTubeRadius + r;
     if (d < hitR) {
-      norm3(tmpN, dx, dy, dz);
+      if (d > 1e-9) norm3(tmpN, dx, dy, dz);
+      else { tmpN[0] = ux; tmpN[1] = 0; tmpN[2] = uz; }
       const depth = hitR - d;
       if (depth > bestDepth) {
         bestDepth = depth;
@@ -113,7 +114,8 @@ export function findContact(ball: BallState, hoop: HoopConfig, out: ContactHit):
     const d = len3(dx, dy, dz);
     const hitR = 0.09 + r;
     if (d < hitR) {
-      norm3(tmpN, dx, dy, dz);
+      if (d > 1e-9) norm3(tmpN, dx, dy, dz);
+      else { tmpN[0] = 1; tmpN[1] = 0; tmpN[2] = 0; }
       const depth = hitR - d;
       if (depth > bestDepth) {
         bestDepth = depth;

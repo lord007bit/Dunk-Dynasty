@@ -290,6 +290,7 @@ The original development history uses **Phase 1–Phase 8**; the new renovation 
 - **Deliverables / outcome:** hardened server and lifecycle regression evidence; owner reviews and separately authorizes R3.
 
 ### R3 — Gameplay Foundation & Playable Experience
+- **Status:** implementation in progress; browser acceptance blocked and R3 not complete or approved. See `docs/renovation/R3_REPORT.md` for changes, 90 passing focused tests, unchanged known full-suite failures, and the failed attempt to provision pinned Chromium. Do not begin R4 without separate authorization.
 - **Objective / findings:** F03/F04/F13/F14/F15; establish a playable control and match-flow foundation using the existing simulation, not a final 2D product.
 - **Likely files:** `public/{index,game}.html`, `packages/client/src/game/game.ts`, `packages/sim/src/{match,player,defense,shoot,rules,ai}.ts`, related tests.
 - **Proposed changes:** make the game entry, basic screen state, input and local result/rematch/practice flow usable; fix seat-aware labels and event-driven drill progress; correct ghost inputs, investigate zero-distance physics and make dunk behavior coherent with the approved arcade simulation. A 2D diagnostic may remain temporarily, clearly labeled; full Phase 6 profile/settings/customization shell belongs to R6.

@@ -87,7 +87,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   // Source maps and diagnostic demos are development-only.
-  if (PRODUCTION && (p.endsWith('.map') || ['/bench.html', '/sandbox.html', '/decode-probe.html'].includes(p))) {
+  if (PRODUCTION && (p.endsWith('.map') || ['/dev-engine.html', '/bench.html', '/sandbox.html', '/decode-probe.html'].includes(p))) {
     res.writeHead(404); res.end('not found'); return;
   }
   // static

@@ -166,7 +166,7 @@ export class MatchFlow {
 
     // stats: possession/player tracking (runs in all phases so pickups during beats resolve)
     const heldPlayer = s.possession.kind === 'HELD' ? s.possession.player : -1;
-    if (heldPlayer >= 0 && heldPlayer !== this.observedHeld) {
+    if (heldPlayer >= 0 && (heldPlayer !== this.observedHeld || this.pendingRebound)) {
       // new possession assignment (pickup, steal, or check reset)
       if (this.pendingRebound) {
         this.stats[heldPlayer].rebs++;
