@@ -5,9 +5,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
+import { MAX_FRAME } from '@dd/net';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT ?? 4173);
+const PRODUCTION = process.env.NODE_ENV === 'production';
+const BIND_HOST = process.env.DD_BIND_HOST ?? (PRODUCTION ? '127.0.0.1' : '0.0.0.0');
+const ALLOWED_HOSTS = (process.env.DD_ALLOWED_HOSTS ?? '').split(',').map((v) => v.trim().toLowerCase()).filter(Boolean);
+const ALLOWED_ORIGINS = (process.env.DD_NET_ALLOW_ORIGIN ?? '').split(',').map((v) => v.trim()).filter(Boolean);
+if (PRODUCTION && (!ALLOWED_HOSTS.length || !ALLOWED_ORIGINS.length || ALLOWED_ORIGINS.some((v) => {
+  try { const url = new URL(v); return url.protocol !== 'https:' || url.origin !== v; } catch { return true; }
+}))) throw new Error('production requires DD_ALLOWED_HOSTS and explicit HTTPS DD_NET_ALLOW_ORIGIN');
+function hostOk(host: string | undefined): boolean { return !PRODUCTION || (!!host && ALLOWED_HOSTS.includes(host.toLowerCase())); }
 const ROOT = path.resolve(__dirname, '..', '..');
 const CLIENT_DIR = path.join(ROOT, 'dist', 'client');
 const ASSETS_DIR = path.join(ROOT, 'assets');
@@ -23,7 +32,7 @@ const MIME: Record<string, string> = {
 
 function safeJoin(base: string, urlPath: string): string | null {
   const resolved = path.resolve(base, '.' + urlPath);
-  if (!resolved.startsWith(path.resolve(base))) return null;
+  if (resolved !== path.resolve(base) && !resolved.startsWith(path.resolve(base) + path.sep)) return null;
   return resolved;
 }
 
@@ -32,8 +41,11 @@ function serveFile(res: http.ServerResponse, file: string): void {
   res.writeHead(200, {
     'content-type': MIME[ext] ?? 'application/octet-stream',
     'cache-control': 'no-store', // dev server: always fresh
+    'x-content-type-options': 'nosniff',
   });
-  fs.createReadStream(file).pipe(res);
+  const stream = fs.createReadStream(file);
+  stream.on('error', () => res.destroy());
+  stream.pipe(res);
 }
 
 const startedAt = Date.now();
@@ -41,19 +53,20 @@ let wsClients = 0;
 let heartbeatsSent = 0;
 
 const server = http.createServer((req, res) => {
+  if (!hostOk(req.headers.host)) { res.writeHead(403); res.end('host rejected'); return; }
   const url = new URL(req.url ?? '/', 'http://localhost');
   const p = url.pathname;
   if (p === '/health') {
     res.writeHead(200, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ ok: true, uptimeMs: Date.now() - startedAt, wsClients, heartbeatsSent, net: net.tickStats() }));
+    res.end(JSON.stringify(PRODUCTION ? { ok: true } : { ok: true, uptimeMs: Date.now() - startedAt, wsClients, heartbeatsSent, net: net.tickStats() }));
     return;
   }
-  if (p === '/net/stats') {
+  if (!PRODUCTION && p === '/net/stats') {
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ ...net.tickStats(), ...net.stats }));
     return;
   }
-  if (p === '/api/client-log' && req.method === 'POST') {
+  if (!PRODUCTION && p === '/api/client-log' && req.method === 'POST') {
     let body = '';
     let tooBig = false;
     req.on('data', (chunk: Buffer) => { body += chunk.toString(); if (body.length > 64 * 1024) { tooBig = true; req.destroy(); } });
@@ -73,6 +86,10 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  // Source maps and diagnostic demos are development-only.
+  if (PRODUCTION && (p.endsWith('.map') || ['/bench.html', '/sandbox.html', '/decode-probe.html'].includes(p))) {
+    res.writeHead(404); res.end('not found'); return;
+  }
   // static
   let file: string | null = null;
   if (p === '/' || p === '/index.html') file = path.join(CLIENT_DIR, 'index.html');
@@ -86,17 +103,18 @@ const server = http.createServer((req, res) => {
 // ---- Phase 5: authoritative multiplayer endpoint (/net) ----
 import { NetManager } from './net/manager';
 const net = new NetManager();
-const wss = new WebSocketServer({ noServer: true });
-const wssNet = new WebSocketServer({ noServer: true });
+const wss = new WebSocketServer({ noServer: true, maxPayload: 1024, perMessageDeflate: false });
+const wssNet = new WebSocketServer({ noServer: true, maxPayload: MAX_FRAME, perMessageDeflate: false });
 // explicit path routing: two WSS on one HTTP server — the legacy per-server upgrade
 // handler 400-rejects foreign paths, so BOTH endpoints route through this handler
 server.on('upgrade', (req, socket, head) => {
+  if (!hostOk(req.headers.host)) { socket.destroy(); return; }
   const url = new URL(req.url ?? '/', 'http://localhost');
-  if (url.pathname === '/ws') {
+  if (!PRODUCTION && url.pathname === '/ws' && wss.clients.size < 50 && net.originOk(req.headers.origin, req.headers.host)) {
     wss.handleUpgrade(req, socket as never, head, (ws) => wss.emit('connection', ws, req));
   } else if (url.pathname === '/net') {
     wssNet.handleUpgrade(req, socket as never, head, (ws) => {
-      net.addSocket(ws as never, req.headers.origin, req.headers.host);
+      net.addSocket(ws as never, req.headers.origin, req.headers.host, req.socket.remoteAddress ?? 'unknown');
     });
   } else {
     socket.destroy();
@@ -104,10 +122,15 @@ server.on('upgrade', (req, socket, head) => {
 });
 let tick = 0;
 wss.on('connection', (ws: WebSocket) => {
+  ws.on('error', () => { /* close handles cleanup */ });
   wsClients++;
   ws.send(JSON.stringify({ type: 'hello', t: Date.now(), tick }));
   let lastPing = 0;
+  let messageCount = 0;
+  let windowStart = Date.now();
   ws.on('message', (data) => {
+    if (Date.now() - windowStart >= 1000) { windowStart = Date.now(); messageCount = 0; }
+    if (++messageCount > 120) { ws.close(1008, 'frame rate'); return; }
     try {
       const msg = JSON.parse(String(data)) as { type: string; t?: number };
       if (msg.type === 'ping' && msg.t) { ws.send(JSON.stringify({ type: 'ping-ack', t: msg.t })); lastPing = Date.now() - msg.t; }
@@ -122,6 +145,6 @@ wss.on('connection', (ws: WebSocket) => {
   }, 1000);
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`[dd-server] listening on http://0.0.0.0:${PORT} (client: dist/client, assets: assets/)`);
+server.listen(PORT, BIND_HOST, () => {
+  console.log(`[dd-server] listening on http://${BIND_HOST}:${PORT} (client: dist/client, assets: assets/)`);
 });

@@ -11,6 +11,7 @@
  *
  * Clients NEVER report outcomes: there is no protocol op that can mutate score/winner.
  */
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import {
   createGame, createAI, NEUTRAL_INPUT, TICK, RULES, DEFAULT_HOOP, RACE_SPOTS,
   serializeMatchSnapshot,
@@ -62,8 +63,15 @@ export interface RaceProgress {
   pts: number;
 }
 
+export type MatchFinalized = Readonly<{
+  roomId: string; mode: RoomMode; winner: number | null; score: readonly [number, number];
+  names: readonly [string, string]; aiSeats: readonly [boolean, boolean];
+  stats: readonly [Readonly<Game['stats'][number]>, Readonly<Game['stats'][number]>];
+  racePoints: readonly [number, number] | null; reason: string;
+}>;
 export type RoomHooks = {
   onClosed: (roomId: string) => void;
+  onFinalized?: (result: MatchFinalized) => void;
 };
 
 let nextRoomId = 1;
@@ -85,6 +93,9 @@ export class Room {
   private started = false;
   private overAt: number | null = null;
   private hooks: RoomHooks;
+  private finalized = false;
+  private closed = false;
+  private lastResultSnapshot = 0;
   /** server tick-cost telemetry (D-13 experiment) */
   tickMsSamples = 0;
   tickMsCount = 0;
@@ -101,11 +112,7 @@ export class Room {
     ];
     this.quick = opts.quick ?? {};
     this.game = createGame({ difficulty: opts.difficulty, seed: opts.seed, humanSlot: 'both', quick: this.quick });
-    const token = (): Uint8Array => {
-      const t = new Uint8Array(16);
-      for (let i = 0; i < 16; i++) t[i] = (Math.random() * 256) | 0;
-      return t;
-    };
+    const token = (): Uint8Array => randomBytes(16);
     const mkSeat = (seat: 0 | 1, name: string): RoomSeat => ({
       seat, name, token: token(), socket: null, connected: false, disconnectAt: 0,
       lastInput: { seq: 0, clientTick: 0, mx: 0, mz: 0, flags: 0 },
@@ -125,7 +132,7 @@ export class Room {
   /** attach a human to a free (or reconnecting) seat; returns the seat or null */
   attach(seat: 0 | 1, socket: RoomSeat['socket'], name: string): RoomSeat | null {
     const s = this.seats[seat];
-    if (!s) return null;
+    if (!s || !socket || s.isAi || s.connected || this.finalized) return null;
     s.socket = socket;
     s.connected = true;
     s.name = name || s.name;
@@ -138,7 +145,7 @@ export class Room {
 
   humanCount(): number {
     let n = 0;
-    for (const s of this.seats) if (s && !s.isAi) n++;
+    for (const s of this.seats) if (s && !s.isAi && s.connected) n++;
     return n;
   }
 
@@ -146,17 +153,29 @@ export class Room {
     for (const seat of [0, 1] as const) {
       const s = this.seats[seat];
       if (s && s.isAi) continue;
-      if (s && s.socket === null && s.disconnectAt === 0) return seat;
+      if (!this.started && !this.finalized && s && s.socket === null && s.disconnectAt === 0) return seat;
     }
     return null;
   }
 
   hasSeatToken(tokenHex: string): 0 | 1 | null {
+    if (!/^[0-9a-f]{32}$/.test(tokenHex)) return null;
+    const candidate = Buffer.from(tokenHex, 'hex');
     for (const seat of [0, 1] as const) {
       const s = this.seats[seat];
-      if (s && bufHex(s.token) === tokenHex) return seat;
+      if (s && timingSafeEqual(Buffer.from(s.token), candidate)) return seat;
     }
     return null;
+  }
+
+  /** A bearer token may only reclaim its disconnected seat during the rejoin window. */
+  reconnect(tokenHex: string, socket: RoomSeat['socket'], now = Date.now()): 0 | 1 | null {
+    const seat = this.hasSeatToken(tokenHex);
+    if (seat === null || this.finalized) return null;
+    const s = this.seats[seat]!;
+    if (s.isAi || s.connected || s.disconnectAt === 0 || now - s.disconnectAt >= REJOIN_WINDOW_MS) return null;
+    s.token = randomBytes(16); // invalidate the old token before sending the new one
+    return this.attach(seat, socket, s.name) ? seat : null;
   }
 
   private sendWelcome(s: RoomSeat): void {
@@ -167,7 +186,7 @@ export class Room {
       targetScore: this.quick.targetScore ?? (this.mode === 'race' ? 21 : RULES.targetScore),
       capS: this.quick.matchCapS ?? RULES.matchCapS, mode: this.mode === 'race' ? 1 : 0, code: this.code ?? '',
     });
-    s.socket.send(toBuffer(encodeFrame(OP.WELCOME, payload)));
+    this.sendToSeat(s, encodeFrame(OP.WELCOME, payload));
   }
 
   /** the room's match seed — set by the manager at spawn; WELCOME carries it to clients */
@@ -179,13 +198,13 @@ export class Room {
     this.started = true;
     this.game.start();
     for (const s of this.seats) {
-      if (s && !s.isAi) s.socket?.send(toBuffer(encodeFrame(OP.GO)));
+      if (s && !s.isAi) this.sendToSeat(s, encodeFrame(OP.GO));
     }
   }
 
   handleFrame(seat: 0 | 1, frame: DecodedFrame): void {
     const s = this.seats[seat];
-    if (!s) return;
+    if (!s || !s.connected || this.finalized) return;
     const now = Date.now();
     switch (frame.op) {
       case OP.INPUT: {
@@ -217,10 +236,11 @@ export class Room {
       }
       case OP.PING: {
         // server-reflect for symmetric RTT (client also self-probes via PONG)
+        if (frame.len !== 4) { this.violate(seat, 'invalid ping'); return; }
         const t = frame.dv.getUint32(frame.off, true);
         const payload = new Uint8Array(4);
         new DataView(payload.buffer).setUint32(0, t, true);
-        s.socket?.send(toBuffer(encodeFrame(OP.PONG, payload)));
+        this.sendToSeat(s, encodeFrame(OP.PONG, payload));
         break;
       }
       default:
@@ -237,7 +257,7 @@ export class Room {
     s.violations.push(now);
     while (s.violations.length && now - s.violations[0] > VIOLATION_WINDOW_MS) s.violations.shift();
     if (s.violations.length >= VIOLATION_KICK) {
-      s.socket?.send(toBuffer(encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.VIOLATIONS]))));
+      this.sendToSeat(s, encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.VIOLATIONS])));
       this.dropSeat(seat, 'violations');
     }
   }
@@ -245,28 +265,45 @@ export class Room {
   dropSeat(seat: 0 | 1, _why: string): void {
     const s = this.seats[seat];
     if (!s || s.isAi) return;
+    const socket = s.socket;
     s.socket = null;
     s.connected = false;
+    s.lastInput = { seq: s.ackSeq, clientTick: 0, mx: 0, mz: 0, flags: 0 };
+    s.pendingEdges = null;
+    if (_why === 'violations') { try { socket?.close(1008); } catch { /* already closed */ } }
     s.disconnectAt = Date.now();
     this.broadcastEvent(EVENT_KIND.OPPONENT_LEFT, seat, 0, `${s.name} disconnected`);
   }
 
   forfeit(seat: 0 | 1, why: string): void {
-    const f = this.game.flowState;
-    if (f.phase === 'results') return;
-    const winner = 1 - seat;
-    f.winner = winner;
+    if (this.finalized || this.game.flowState.phase === 'results') return;
+    this.game.flowState.winner = 1 - seat;
     this.forceResults();
-    this.broadcastEvent(EVENT_KIND.FORFEIT, seat, winner, `${this.seats[seat]?.name ?? 'P' + seat} ${why}`);
-    this.overAt = Date.now() + 8_000;
+    this.broadcastEvent(EVENT_KIND.FORFEIT, seat, 1 - seat, `${this.seats[seat]?.name ?? 'P' + seat} ${why}`);
+    this.finalize(why);
   }
 
-  /** drive the FSM to results along legal edges from any phase (forfeit/race win may land
-   *  during countdown/beat — results is only legal FROM play, so walk there first) */
+  /** Walk only legal edges from intro, countdown, beat or play to results. */
   private forceResults(): void {
     const f = this.game.flowState;
-    if (f.phase === 'intro' || f.phase === 'countdown') this.game.flow.transition('play');
+    if (f.phase === 'intro') this.game.flow.transition('countdown');
+    if (f.phase === 'countdown' || f.phase === 'beat') this.game.flow.transition('play');
     if (f.phase === 'play') this.game.flow.transition('results');
+  }
+
+  private finalize(reason: string): void {
+    if (this.finalized || this.game.flowState.phase !== 'results') return;
+    this.finalized = true;
+    this.overAt = Date.now() + 8000;
+    const score = Object.freeze([...this.game.match.state.score]) as readonly [number, number];
+    const names = Object.freeze(this.seats.map((s) => s?.name ?? '')) as unknown as readonly [string, string];
+    const aiSeats = Object.freeze(this.seats.map((s) => s?.isAi ?? false)) as unknown as readonly [boolean, boolean];
+    const stats = Object.freeze([Object.freeze({ ...this.game.stats[0] }), Object.freeze({ ...this.game.stats[1] })]) as MatchFinalized['stats'];
+    const racePoints = this.mode === 'race' ? Object.freeze([this.race[0].pts, this.race[1].pts]) as readonly [number, number] : null;
+    try { this.hooks.onFinalized?.(Object.freeze({ roomId: this.id, mode: this.mode, winner: this.game.flowState.winner, score, names, aiSeats, stats, racePoints, reason })); }
+    catch { console.error('[dd-server] finalization hook failed'); }
+    this.sendSnapshots(Date.now());
+    this.lastResultSnapshot = Date.now();
   }
 
   disconnectLater(seat: 0 | 1, socket: unknown): void {
@@ -279,21 +316,21 @@ export class Room {
     // disconnect timeouts → forfeit (G.3: 30 s rejoin window)
     for (const seat of [0, 1] as const) {
       const s = this.seats[seat];
-      if (s && !s.isAi && !s.connected && s.disconnectAt > 0 && now - s.disconnectAt > REJOIN_WINDOW_MS) {
+      if (s && !s.isAi && !s.connected && s.disconnectAt > 0 && now - s.disconnectAt >= REJOIN_WINDOW_MS) {
         this.forfeit(seat, 'timeout forfeit');
         s.disconnectAt = 0;
       }
     }
     if (this.overAt !== null && now > this.overAt) {
-      this.hooks.onClosed(this.id);
+      if (!this.closed) { this.closed = true; this.hooks.onClosed(this.id); }
+      return;
+    }
+    if (this.game.flowState.phase === 'results') {
+      this.finalize('completed');
+      if (now - this.lastResultSnapshot >= 1000) { this.sendSnapshots(now); this.lastResultSnapshot = now; }
       return;
     }
     if (!this.started) return;
-    if (this.game.flowState.phase === 'results') {
-      if (this.overAt === null) this.overAt = now + 10_000;
-      this.sendSnapshots(now); // keep results screens fed
-      return;
-    }
     this.acc += now - this.lastUpdate;
     this.lastUpdate = now;
     if (this.acc > 100) this.acc = 100; // server hitch clamp (no catch-up cascades)
@@ -305,6 +342,7 @@ export class Room {
       this.tickMsSamples += dt;
       this.tickMsCount++;
       this.tickCount++;
+      if ((this.game.flowState.phase as string) === 'results') { this.finalize('completed'); break; }
       if (this.tickCount % SNAP_EVERY === 0) this.sendSnapshots(now);
     }
   }
@@ -375,7 +413,7 @@ export class Room {
         this.game.flowState.winner = p;
         this.broadcastEvent(EVENT_KIND.RACE_WIN, p, rp.pts, `race won ${this.race[0].pts}-${this.race[1].pts}`);
         this.forceResults();
-        this.overAt = Date.now() + 8_000;
+        this.finalize('race win');
       }
     } else if (ev.type === 'rimout' || ev.type === 'block') {
       const shooter = ev.type === 'rimout' ? (ev.player ?? -1) : ev.shooter;
@@ -403,7 +441,7 @@ export class Room {
     for (const seat of [0, 1] as const) {
       const s = this.seats[seat];
       if (!s || s.isAi || !s.connected || !s.socket) continue;
-      s.socket.send(toBuffer(encodeFrame(OP.SNAPSHOT, seat === 0 ? frame0 : frame1)));
+      this.sendToSeat(s, encodeFrame(OP.SNAPSHOT, seat === 0 ? frame0 : frame1));
     }
     this.prevFull = full;
     this.snapCount++;
@@ -416,14 +454,25 @@ export class Room {
     const ext = this.mode === 'race' ? raceExt(this.race) : undefined;
     const full = serializeMatchSnapshot({ match: this.game.match, flow: this.game.flowState, stats: this.game.stats }, ext);
     const frame = encodeSnapshot(this.game.match.state.tick, s.ackSeq, full, null, ext, this.game.hash());
-    s.socket.send(toBuffer(encodeFrame(OP.SNAPSHOT, frame)));
+    this.sendToSeat(s, encodeFrame(OP.SNAPSHOT, frame));
     this.prevFull = full;
   }
 
   private broadcastEvent(kind: number, a: number, b: number, text: string): void {
     const payload = encodeEvent(kind, a, b, text);
     for (const s of this.seats) {
-      if (s && !s.isAi && s.connected) s.socket?.send(toBuffer(encodeFrame(OP.EVENT, payload)));
+      if (s && !s.isAi && s.connected) this.sendToSeat(s, encodeFrame(OP.EVENT, payload));
+    }
+  }
+
+  private sendToSeat(s: RoomSeat, bytes: Uint8Array): void {
+    const socket = s.socket;
+    if (!socket || !s.connected) return;
+    if (socket.readyState !== 1) { this.dropSeat(s.seat, 'socket unavailable'); return; }
+    try { socket.send(toBuffer(bytes)); }
+    catch {
+      this.dropSeat(s.seat, 'send failure');
+      try { socket.close(1011); } catch { /* already closed */ }
     }
   }
 
@@ -459,10 +508,6 @@ function rateOk(times: number[], now: number, cap: number, record = true): boole
   if (times.length >= cap) return false;
   if (record) times.push(now);
   return true;
-}
-
-function bufHex(b: Uint8Array): string {
-  return Array.from(b).map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
 function toBuffer(bytes: Uint8Array): Uint8Array {
