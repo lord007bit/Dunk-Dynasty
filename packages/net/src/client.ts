@@ -141,12 +141,14 @@ export class NetClient {
         break;
       }
       case OP.PONG: {
+        if (len !== 4) break;
         const t = dv.getUint32(off, true);
         this.rttMs = Math.max(0, performanceNow() - t);
         this.cb.onRtt?.(this.rttMs);
         break;
       }
       case OP.DISCONNECT: {
+        if (len !== 1) break;
         const reason = dv.getUint8(off);
         this.stopPing();
         this.phase = 'closed';

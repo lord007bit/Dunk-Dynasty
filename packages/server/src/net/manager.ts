@@ -12,6 +12,7 @@
  * Clients can never report scores: no such op exists (negative-test asserted).
  */
 import type { WebSocket } from 'ws';
+import { randomInt } from 'node:crypto';
 import {
   OP, HELLO_MODE, DISCONNECT_REASON, PROTO_VERSION, MAX_FRAME,
   encodeFrame, decodeFrame, decodeHelloPayload, encodeEvent,
@@ -27,7 +28,7 @@ const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 /** dev/e2e override: DD_NET_QUICK="targetScore,capS" shortens ALL rooms (documented in
  *  SPEC_NETCODE; production leaves it unset → RULES defaults + race 21) */
 function quickFromEnv(): { targetScore?: number; matchCapS?: number } | undefined {
-  const raw = process.env.DD_NET_QUICK;
+  const raw = process.env.NODE_ENV === 'production' ? undefined : process.env.DD_NET_QUICK;
   if (!raw) return undefined;
   const [t, c] = raw.split(',').map((x) => parseInt(x, 10));
   return { targetScore: Number.isFinite(t) ? t : undefined, matchCapS: Number.isFinite(c) ? c : undefined };
@@ -39,7 +40,11 @@ interface ConnState {
   seat: 0 | 1 | null;
   framesThisSecond: number;
   windowStart: number;
-  helloed: boolean;
+  phase: 'new' | 'queued' | 'room' | 'closing';
+  name: string;
+  ip: string;
+  openedAt: number;
+  lastMessageAt: number;
 }
 
 export class NetManager {
@@ -50,95 +55,114 @@ export class NetManager {
   private loopTimer: ReturnType<typeof setInterval> | null = null;
   stats = { roomsSpawned: 0, matchesPaired: 0, rejectedOrigin: 0, violationsTotal: 0 };
 
-  /** origin check (server hardening step 1): browser origins must match the served host or
-   *  the preview domain; non-browser clients (no Origin header) are allowed for the
-   *  net-sim harness. Override with DD_NET_ALLOW_ORIGIN=a.b.c (comma-separated). */
+  /** Production requires an explicit origin allowlist; no-Origin clients are dev-only. */
   originOk(origin: string | undefined, host: string | undefined): boolean {
-    if (!origin) return true; // headless harness / same-process clients
-    let originHost: string;
+    const production = process.env.NODE_ENV === 'production';
+    if (!origin) return !production;
     try {
-      originHost = new URL(origin).host;
-    } catch {
-      return false;
-    }
-    if (!originHost) return false;
-    const extra = (process.env.DD_NET_ALLOW_ORIGIN ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-    for (const allowed of [host ?? '', 'localhost', '127.0.0.1', ...extra]) {
-      if (allowed && originHost === allowed) return true;
-      // preview hosts: 4173-<sandbox>.e2b.app and siblings (any port prefix)
-      if (allowed && originHost.endsWith('.e2b.app') && host?.endsWith('.e2b.app')) return true;
-    }
-    return false;
+      const parsed = new URL(origin);
+      if (!['http:', 'https:'].includes(parsed.protocol) || parsed.origin !== origin) return false;
+      const extra = (process.env.DD_NET_ALLOW_ORIGIN ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+      if (production) return extra.includes(parsed.origin);
+      return parsed.host === host || extra.includes(parsed.origin) || extra.includes(parsed.host);
+    } catch { return false; }
   }
 
-  addSocket(ws: WebSocket, origin: string | undefined, host: string | undefined): ConnState | null {
+  addSocket(ws: WebSocket, origin: string | undefined, host: string | undefined, ip = 'unknown'): ConnState | null {
+    // Always consume socket errors, including transport payload-limit failures.
+    ws.on('error', () => { /* close event performs cleanup */ });
     if (!this.originOk(origin, host)) {
       this.stats.rejectedOrigin++;
       ws.close(1008, 'origin rejected');
       return null;
     }
-    if (this.conns.size >= MAX_SOCKETS) {
+    if (this.conns.size >= MAX_SOCKETS || [...this.conns].filter((c) => c.ip === ip).length >= 30) {
       ws.close(1013, 'server full');
       return null;
     }
-    const st: ConnState = { ws, room: null, seat: null, framesThisSecond: 0, windowStart: Date.now(), helloed: false };
+    const st: ConnState = { ws, room: null, seat: null, framesThisSecond: 0, windowStart: Date.now(), phase: 'new', name: '', ip, openedAt: Date.now(), lastMessageAt: Date.now() };
     this.conns.add(st);
-    ws.on('message', (data: Buffer) => this.onMessage(st, new Uint8Array(data)));
+    ws.on('message', (data, isBinary) => {
+      try {
+        if (!isBinary || Array.isArray(data)) { this.kick(st, 'binary frame required'); return; }
+        this.onMessage(st, new Uint8Array(data as Buffer));
+      } catch {
+        if (st.phase === 'closing') st.ws.terminate();
+        else this.kick(st, 'invalid message');
+      }
+    });
     ws.on('close', () => this.onClose(st));
     this.startLoop();
     return st;
   }
 
   private onMessage(st: ConnState, bytes: Uint8Array): void {
+    if (st.phase === 'closing') return;
     const now = Date.now();
-    if (now - st.windowStart > 1000) { st.windowStart = now; st.framesThisSecond = 0; }
-    st.framesThisSecond++;
-    if (st.framesThisSecond > 400) { this.kick(st, 'frame rate'); return; }
+    st.lastMessageAt = now;
+    if (now - st.windowStart >= 1000) { st.windowStart = now; st.framesThisSecond = 0; }
+    if (++st.framesThisSecond > 240) { this.kick(st, 'frame rate'); return; }
     if (bytes.length > MAX_FRAME) { this.kick(st, 'oversized frame'); return; }
     const frame = decodeFrame(bytes);
     if (!frame) { this.kick(st, 'malformed frame'); return; }
-
-    // reconnect path (no HELLO required)
+    const lengths: Record<number, number> = { [OP.INPUT]: 11, [OP.FORFEIT]: 0, [OP.RECONNECT]: 16, [OP.PING]: 4, [OP.PONG]: 4, [OP.DISCONNECT]: 0 };
+    if (frame.op !== OP.HELLO && (lengths[frame.op] === undefined || lengths[frame.op] !== frame.len)) {
+      this.kick(st, 'invalid opcode or length'); return;
+    }
+    if (frame.op === OP.DISCONNECT) {
+      st.phase = 'closing'; this.removeFromQueues(st); st.ws.close(1000, 'left'); return;
+    }
     if (frame.op === OP.RECONNECT) {
-      const token = Array.from(bytes.subarray(frame.off, frame.off + 16)).map((x) => x.toString(16).padStart(2, '0')).join('');
+      if (st.phase !== 'new') { this.kick(st, 'invalid reconnect state'); return; }
+      const token = Buffer.from(bytes.subarray(frame.off, frame.off + 16)).toString('hex');
       const found = this.findByToken(token);
-      if (found) {
-        this.removeFromQueues(st); // never leave a stale queue entry behind a reattached socket
-        st.room = found.room;
-        st.seat = found.seat;
-        found.room.attach(found.seat, st.ws, found.room.seats[found.seat]?.name ?? 'player');
+      const seat = found?.room.reconnect(token, st.ws, now);
+      if (found && seat !== null && seat !== undefined) {
+        st.room = found.room; st.seat = seat; st.phase = 'room';
       } else {
+        st.phase = 'closing';
         st.ws.send(toBuf(encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.ROOM_GONE]))));
+        st.ws.close(1008, 'reconnect rejected');
       }
       return;
     }
-
     if (frame.op === OP.HELLO) {
+      if (st.phase !== 'new') { this.kick(st, 'repeated hello'); return; }
       const h = decodeHelloPayload(frame.dv, frame.off, frame.len);
-      if (!h || h.ver !== PROTO_VERSION) { this.kick(st, 'bad hello'); return; }
-      st.helloed = true;
-      this.dispatchHello(st, h.mode, h.code, DIFFS[h.difficulty] ?? 'pro', h.name);
+      // The original encoder pads up to six zero bytes; accept only that legacy padding.
+      const codeLen = frame.len >= 3 ? frame.dv.getUint8(frame.off + 2) : 255;
+      const nameLenOffset = frame.off + 4 + codeLen;
+      const nameLen = nameLenOffset < frame.off + frame.len ? frame.dv.getUint8(nameLenOffset) : 255;
+      const end = nameLenOffset + 1 + nameLen;
+      const padding = frame.off + frame.len - end;
+      const validPadding = padding >= 0 && padding <= 6 && bytes.subarray(end, frame.off + frame.len).every((v) => v === 0);
+      if (!h || h.ver !== PROTO_VERSION || h.mode > HELLO_MODE.PRACTICE || h.difficulty >= DIFFS.length || codeLen > 6 || nameLen > 96 || h.name.length > 24 || !validPadding || Array.from(h.name).some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127) || (h.mode === HELLO_MODE.JOIN_ROOM ? !/^[A-HJ-NP-Z2-9]{6}$/i.test(h.code) : h.code !== '')) {
+        this.kick(st, 'bad hello'); return;
+      }
+      st.name = h.name || 'player';
+      this.dispatchHello(st, h.mode, h.code, DIFFS[h.difficulty], st.name);
       return;
     }
-
-    if (st.room && st.seat !== null) {
+    if (st.phase === 'room' && st.room && st.seat !== null) {
+      if (frame.op === OP.INPUT && (Math.abs(frame.dv.getInt16(frame.off + 6, true)) > 1000 || Math.abs(frame.dv.getInt16(frame.off + 8, true)) > 1000)) { this.kick(st, 'invalid input axes'); return; }
+      if (frame.op === OP.PONG) return; // reserved for future server-driven RTT probes
       st.room.handleFrame(st.seat, frame);
       return;
     }
-    this.kick(st, 'frame before hello/room');
+    this.kick(st, 'frame before room');
   }
 
   private dispatchHello(st: ConnState, mode: number, code: string, diff: DifficultyName, name: string): void {
-    if (this.rooms.size >= MAX_ROOMS) { this.kick(st, 'server full'); return; }
+    if (this.rooms.size >= MAX_ROOMS && mode !== HELLO_MODE.JOIN_ROOM) { this.kick(st, 'server full'); return; }
     switch (mode) {
       case HELLO_MODE.QUEUE_1V1:
       case HELLO_MODE.QUEUE_RACE: {
         const q = mode === HELLO_MODE.QUEUE_1V1 ? this.queue1v1 : this.queueRace;
+        st.phase = 'queued';
         st.ws.send(toBuf(encodeFrame(OP.EVENT, encodeEvent(0, 0, 0, 'queued'))));
         const partnerIdx = q.findIndex((c) => c !== st && c.room === null && c.ws.readyState === 1);
         if (partnerIdx >= 0) {
           const partner = q.splice(partnerIdx, 1)[0];
-          q.splice(q.indexOf(st), 1);
           this.spawnMatch(mode === HELLO_MODE.QUEUE_1V1 ? '1v1' : 'race', diff, st, partner, name);
         } else if (!q.includes(st)) {
           q.push(st);
@@ -147,28 +171,34 @@ export class NetManager {
       }
       case HELLO_MODE.CREATE_ROOM: {
         const seed = (Math.random() * 0xffffffff) >>> 0;
-        const room = new Room({ mode: '1v1', difficulty: diff, seed, code: makeCode(), seat0Name: name, hooks: { onClosed: (id) => this.closeRoom(id) }, quick: quickFromEnv() });
+        const room = new Room({ mode: '1v1', difficulty: diff, seed, code: this.makeUniqueCode(), seat0Name: name, hooks: { onClosed: (id) => this.closeRoom(id) }, quick: quickFromEnv() });
         room.recordedSeed = seed;
         this.rooms.set(room.id, room);
         this.stats.roomsSpawned++;
         st.room = room;
         st.seat = 0;
+        st.phase = 'room';
         room.attach(0, st.ws, name);
         break;
       }
       case HELLO_MODE.JOIN_ROOM: {
         const room = [...this.rooms.values()].find((r) => r.code === code.toUpperCase() && r.overAtNull());
         if (!room) {
+          st.phase = 'closing';
           st.ws.send(toBuf(encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.ROOM_GONE]))));
+          st.ws.close(1008, 'room unavailable');
           return;
         }
         const seat = room.freeSeat();
         if (seat === null) {
+          st.phase = 'closing';
           st.ws.send(toBuf(encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.ROOM_GONE]))));
+          st.ws.close(1008, 'room unavailable');
           return;
         }
         st.room = room;
         st.seat = seat;
+        st.phase = 'room';
         room.attach(seat, st.ws, name);
         if (room.humanCount() === 2) room.start();
         break;
@@ -183,6 +213,7 @@ export class NetManager {
         this.stats.roomsSpawned++;
         st.room = room;
         st.seat = 0;
+        st.phase = 'room';
         room.attach(0, st.ws, name);
         room.start();
         break;
@@ -195,12 +226,21 @@ export class NetManager {
         this.rooms.set(room.id, room);
         st.room = room;
         st.seat = 0;
+        st.phase = 'room';
         room.attach(0, st.ws, name);
         break;
       }
       default:
         this.kick(st, 'bad hello mode');
     }
+  }
+
+  private makeUniqueCode(): string {
+    for (let i = 0; i < 16; i++) {
+      const code = makeCode();
+      if (![...this.rooms.values()].some((room) => room.code === code)) return code;
+    }
+    throw new Error('room code unavailable');
   }
 
   private spawnMatch(mode: '1v1' | 'race', diff: DifficultyName, a: ConnState, b: ConnState, nameA: string): void {
@@ -210,10 +250,10 @@ export class NetManager {
     this.rooms.set(room.id, room);
     this.stats.roomsSpawned++;
     this.stats.matchesPaired++;
-    a.room = room; a.seat = 0;
-    b.room = room; b.seat = 1;
+    a.room = room; a.seat = 0; a.phase = 'room';
+    b.room = room; b.seat = 1; b.phase = 'room';
     room.attach(0, a.ws, nameA);
-    room.attach(1, b.ws, 'player 2');
+    room.attach(1, b.ws, b.name || 'player 2');
     room.start();
   }
 
@@ -226,12 +266,14 @@ export class NetManager {
   }
 
   private kick(st: ConnState, why: string): void {
+    if (st.phase === 'closing') return;
+    st.phase = 'closing';
     this.stats.violationsTotal++;
-    if (st.room && st.seat !== null) st.room.violate(st.seat, why);
-    st.ws.send(toBuf(encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.VIOLATIONS]))));
-    st.ws.close(1008, why);
-    this.conns.delete(st);
     this.removeFromQueues(st);
+    try {
+      if (st.ws.readyState === 1) st.ws.send(toBuf(encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.VIOLATIONS]))));
+      st.ws.close(1008, why.slice(0, 100));
+    } catch { st.ws.terminate(); }
   }
 
   private removeFromQueues(st: ConnState): void {
@@ -262,14 +304,23 @@ export class NetManager {
     if (this.loopTimer) return;
     this.loopTimer = setInterval(() => {
       const now = Date.now();
-      for (const room of [...this.rooms.values()]) room.update(now);
+      for (const st of this.conns) {
+        if ((st.phase === 'new' && now - st.openedAt >= 10_000) || (st.phase === 'queued' && now - st.openedAt >= 120_000) || (st.phase === 'room' && now - st.lastMessageAt >= 60_000)) this.kick(st, 'connection timeout');
+        if (st.ws.bufferedAmount > 256 * 1024) this.kick(st, 'slow consumer');
+      }
+      for (const room of [...this.rooms.values()]) {
+        try { room.update(now); } catch { console.error('[dd-server] room update failed'); this.closeRoom(room.id); }
+      }
       // pair queues that grew since last pass (single-queue fallback after 5 s — G.3 band)
       for (const [q, mode] of [[this.queue1v1, '1v1'], [this.queueRace, 'race']] as Array<[ConnState[], '1v1' | 'race']>) {
-        while (q.length >= 2) {
+        for (let i = q.length - 1; i >= 0; i--) {
+          if (q[i].phase !== 'queued' || q[i].ws.readyState !== 1) q.splice(i, 1);
+        }
+        while (q.length >= 2 && this.rooms.size < MAX_ROOMS) {
           const a = q.shift()!;
           const b = q.shift()!;
-          if (a.ws.readyState === 1 && b.ws.readyState === 1) {
-            this.spawnMatch(mode, 'pro', a, b, 'player');
+          if (a.phase === 'queued' && b.phase === 'queued' && a.ws.readyState === 1 && b.ws.readyState === 1) {
+            this.spawnMatch(mode, 'pro', a, b, a.name || 'player');
           }
         }
       }
@@ -279,7 +330,7 @@ export class NetManager {
   stop(): void {
     if (this.loopTimer) { clearInterval(this.loopTimer); this.loopTimer = null; }
     for (const st of this.conns) {
-      try { st.ws.send(toBuf(encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.SHUTDOWN])))); } catch { /* gone */ }
+      try { st.ws.send(toBuf(encodeFrame(OP.DISCONNECT, new Uint8Array([DISCONNECT_REASON.SHUTDOWN])))); st.ws.close(1001); } catch { /* gone */ }
     }
   }
 
@@ -300,7 +351,7 @@ export class NetManager {
 
 function makeCode(): string {
   let code = '';
-  for (let i = 0; i < 6; i++) code += CODE_ALPHABET[(Math.random() * CODE_ALPHABET.length) | 0];
+  for (let i = 0; i < 6; i++) code += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
   return code;
 }
 

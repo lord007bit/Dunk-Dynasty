@@ -116,7 +116,7 @@ export function decodeInputPayload(dv: DataView, off: number, len?: number): Qua
 
 export function encodeFrame(op: number, payload?: Uint8Array): Uint8Array {
   const len = payload?.length ?? 0;
-  if (4 + len > MAX_FRAME) throw new Error(`frame too large (${len} B payload)`);
+  if (3 + len > MAX_FRAME) throw new Error(`frame too large (${len} B payload)`);
   const out = new Uint8Array(3 + len);
   out[0] = op;
   out[1] = len & 0xff;
@@ -139,7 +139,7 @@ export function decodeFrame(bytes: Uint8Array): DecodedFrame | null {
   if (!bytes || bytes.length < 3) return null;
   const op = bytes[0];
   const len = bytes[1] | (bytes[2] << 8);
-  if (3 + len > bytes.length) return null; // truncated
+  if (3 + len !== bytes.length) return null; // exactly one frame per message
   if (3 + len > MAX_FRAME) return null; // oversized framing
   if (op === OP.JUNK) return null;
   return { op, dv: new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), off: 3, len };
@@ -332,11 +332,12 @@ export function decodeHelloPayload(dv: DataView, off: number, len: number): Hell
     const mode = dv.getUint8(o); o += 1;
     const codeLen = dv.getUint8(o); o += 1;
     if (o + codeLen > off + len) return null;
-    const code = new TextDecoder().decode(bytesSlice(dv, o, o + codeLen)); o += codeLen;
+    const decoder = new TextDecoder('utf-8', { fatal: true });
+    const code = decoder.decode(bytesSlice(dv, o, o + codeLen)); o += codeLen;
     const difficulty = dv.getUint8(o); o += 1;
     const nameLen = dv.getUint8(o); o += 1;
     if (o + nameLen > off + len) return null;
-    const name = new TextDecoder().decode(bytesSlice(dv, o, o + nameLen));
+    const name = decoder.decode(bytesSlice(dv, o, o + nameLen));
     return { ver, mode, code, difficulty, name };
   } catch {
     return null;
