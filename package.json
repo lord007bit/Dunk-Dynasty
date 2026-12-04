@@ -13,10 +13,10 @@
     "server": "node dist/server/index.js",
     "dev": "npm run build && node dist/server/index.js",
     "typecheck": "tsc -p packages/engine/tsconfig.json && tsc -p packages/client/tsconfig.json && tsc -p packages/server/tsconfig.json && tsc -p packages/sim/tsconfig.json && tsc -p packages/net/tsconfig.json && tsc -p packages/tools/tsconfig.json && tsc -p tsconfig.tests.json",
-    "net:sim": "esbuild --bundle packages/tools/src/net-sim.ts --platform=node --format=esm --external:ws --outfile=scripts/.net-sim.mjs && node scripts/.net-sim.mjs",
-    "net:soak": "esbuild --bundle packages/tools/src/net-sim.ts --platform=node --format=esm --external:ws --outfile=scripts/.net-sim.mjs && node scripts/.net-sim.mjs --soak",
+    "net:sim": "esbuild --bundle packages/tools/src/net-sim.ts --platform=node --format=esm --external:ws --outfile=.r1-output/net-sim.mjs && node .r1-output/net-sim.mjs",
+    "net:soak": "esbuild --bundle packages/tools/src/net-sim.ts --platform=node --format=esm --external:ws --outfile=.r1-output/net-sim.mjs && node .r1-output/net-sim.mjs --soak",
     "lint": "eslint packages tests --max-warnings=0",
-    "test": "node packages/tools/src/copy-fixtures.mjs && node packages/tools/src/gen-audio-fixture.mjs && node packages/tools/src/manifest-gen.mjs && vitest run",
+    "test": "vitest run",
     "e2e": "playwright test",
     "ci": "npm run lint && npm run typecheck && npm run test && npm run build && npm run e2e"
   },

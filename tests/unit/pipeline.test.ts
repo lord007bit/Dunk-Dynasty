@@ -1,7 +1,8 @@
 /** Phase-2 asset pipeline: QC gate, optimize idempotency, license ledger completeness. */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { qcGlb, optimizeGlb, checkLicenseLedger, glbStats, sha256, ALLOWED_EXTENSIONS } from '../../packages/tools/src/asset-pipeline.mjs';
 import { parseGlb } from '../../packages/engine/src/assets/glb';
@@ -10,7 +11,8 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const UAL = path.join(ROOT, 'assets', 'models', 'ual-mannequin.glb');
 const CESIUM = path.join(ROOT, 'assets', 'models', 'cesium-man.glb');
 const BOX = path.join(ROOT, 'assets', 'models', 'box.glb');
-const TMP = path.join(ROOT, 'logs');
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'dd-pipeline-'));
+afterAll(() => fs.rmSync(TMP, { recursive: true, force: true }));
 
 function bytes(p: string): Uint8Array {
   const b = fs.readFileSync(p);
@@ -87,10 +89,11 @@ describe('optimize pipeline (gltf-transform meshopt)', () => {
   });
 
   it('manifest generation is byte-stable for a fixed asset set', () => {
-    const manifestPath = path.join(ROOT, 'assets', 'manifest.json');
-    execFileSync('node', [path.join(ROOT, 'packages', 'tools', 'src', 'manifest-gen.mjs')], { cwd: ROOT, stdio: 'pipe' });
+    const manifestPath = path.join(TMP, 'manifest.json');
+    const env = { ...process.env, DD_MANIFEST_OUTPUT: manifestPath };
+    execFileSync('node', [path.join(ROOT, 'packages', 'tools', 'src', 'manifest-gen.mjs')], { cwd: ROOT, stdio: 'pipe', env });
     const before = fs.readFileSync(manifestPath);
-    execFileSync('node', [path.join(ROOT, 'packages', 'tools', 'src', 'manifest-gen.mjs')], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync('node', [path.join(ROOT, 'packages', 'tools', 'src', 'manifest-gen.mjs')], { cwd: ROOT, stdio: 'pipe', env });
     const after = fs.readFileSync(manifestPath);
     expect(sha256(after)).toBe(sha256(before));
     const parsed = JSON.parse(after.toString('utf8'));

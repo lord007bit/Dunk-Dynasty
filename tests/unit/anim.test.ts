@@ -1,14 +1,15 @@
 /** GLB v2 skinned/animated fixtures: Quaternius UAL (CC0) + CesiumMan (CC-BY). Real rigs, real clips. */
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import path from 'node:path';
 import { parseGlb } from '../../packages/engine/src/assets/glb';
 import { Animator } from '../../packages/engine/src/anim/animator';
 import { computeGlobalMatrices, computeJointMatrices, skinPrimitive } from '../../packages/engine/src/anim/skin';
 import { sampleSampler, wrapTime } from '../../packages/engine/src/anim/clip';
 import { glbPrimitiveGeometry } from '../../packages/engine/src/assets/glbGeometry';
 
-const UAL = '/home/user/assets-src/animations/quaternius-ual/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb';
-const CESIUM = '/home/user/.github-resources/gltf-sample-assets/Models/CesiumMan/glTF-Binary/CesiumMan.glb';
+const UAL = path.resolve(__dirname, '../../assets-src/animations/quaternius-ual/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb');
+const CESIUM = path.resolve(__dirname, '../../assets/models/cesium-man.glb');
 
 function load(p: string) {
   const b = fs.readFileSync(p);

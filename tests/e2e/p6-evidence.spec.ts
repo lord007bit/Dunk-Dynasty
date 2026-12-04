@@ -1,7 +1,5 @@
-/** Phase 6 evidence capture: journey screenshots + a11y/console assertions → evidence/ + logs/. */
+/** Phase 6 journey screenshots + a11y/console assertions → isolated Playwright output. */
 import { test, expect } from '@playwright/test';
-
-const EV = 'docs/phase-reports/evidence';
 
 test('p6 evidence: journey shots', async ({ page }) => {
   const errors: string[] = [];
@@ -16,24 +14,24 @@ test('p6 evidence: journey shots', async ({ page }) => {
   // 1) splash
   await expect(page.locator('#p6Splash')).toBeVisible();
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `${EV}/p6-splash.png` });
+  await page.screenshot({ path: test.info().outputPath('p6-splash.png') });
   // 2) menu
   await page.click('#p6Splash');
   await expect(page.locator('#menu')).toBeVisible();
   await page.waitForTimeout(300);
-  await page.screenshot({ path: `${EV}/p6-menu.png` });
+  await page.screenshot({ path: test.info().outputPath('p6-menu.png') });
   // 3) customize
   await page.click('#openCustomize');
   await expect(page.locator('#screenCustomize')).toBeVisible();
   await page.waitForTimeout(300);
-  await page.screenshot({ path: `${EV}/p6-customize.png` });
+  await page.screenshot({ path: test.info().outputPath('p6-customize.png') });
   await page.click('#custBack');
   // 4) settings (deuteranopia palette applied for the shot)
   await page.click('#openSettings');
   await expect(page.locator('#screenSettings')).toBeVisible();
   await page.locator('#setHud .w-seg button').nth(2).click();
   await page.waitForTimeout(300);
-  await page.screenshot({ path: `${EV}/p6-settings-deuteranopia.png` });
+  await page.screenshot({ path: test.info().outputPath('p6-settings-deuteranopia.png') });
   await page.locator('#setHud .w-seg button').nth(0).click();
   await page.click('#setBack');
   // 5) in-match theming: start pro, drive ~10 s of play, shot
@@ -49,7 +47,7 @@ test('p6 evidence: journey shots', async ({ page }) => {
     g.step(500);
   });
   await page.waitForTimeout(500);
-  await page.screenshot({ path: `${EV}/p6-match-themed.png` });
+  await page.screenshot({ path: test.info().outputPath('p6-match-themed.png') });
   // 6) results (run out the clock)
   await page.evaluate(() => {
     (window as unknown as { __game: { step: (n: number) => void } }).__game.step(40000);
@@ -57,7 +55,7 @@ test('p6 evidence: journey shots', async ({ page }) => {
   await page.waitForFunction(() => (window as unknown as { __game: { summary: () => { phase: string } } }).__game.summary().phase === 'results', null, { timeout: 20000 });
   await expect(page.locator('#results')).toBeVisible();
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `${EV}/p6-results.png` });
+  await page.screenshot({ path: test.info().outputPath('p6-results.png') });
   // console must be clean across the whole journey
   expect(errors).toEqual([]);
 });

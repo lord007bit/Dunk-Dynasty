@@ -2,7 +2,7 @@
  * Golden physics suite (PHASE_PLAN P3: "200+ seeded trajectories" hash-stable in CI).
  * Scenarios regenerate deterministically from seeds (Rng); trajectory + final-state hashes
  * are compared against tests/fixtures/golden-physics.json.
- * Regenerate with:  GOLDEN_REGEN=1 npx vitest run tests/unit/golden-physics.test.ts
+ * Regenerate to a reviewable disposable file: GOLDEN_REGEN=1 DD_GOLDEN_OUTPUT=/tmp/dd-golden.json npx vitest run tests/unit/golden-physics.test.ts
  * ANY solver change reruns the full suite (skill guardrail) — hashes change → review + regen.
  */
 import { describe, it, expect } from 'vitest';
@@ -163,18 +163,23 @@ describe('golden physics suite (220 seeded scenarios)', () => {
   it('battery has 220+ scenarios across makes/misses/bounces/handling', () => {
     expect(scenarios.length).toBeGreaterThanOrEqual(220);
     const regen = process.env.GOLDEN_REGEN === '1';
+    const generated = process.env.DD_GOLDEN_OUTPUT;
+    if (regen && (!generated || path.resolve(generated) === FIXTURE)) {
+      throw new Error('GOLDEN_REGEN=1 requires DD_GOLDEN_OUTPUT outside the checked-in fixture');
+    }
+    const fixture = regen ? path.resolve(generated!) : FIXTURE;
     if (regen) {
       const file: GoldenFile = {
         version: 8,
         count: scenarios.length,
         scenarios: scenarios.map((s) => ({ s, e: runScenario(s) })),
       };
-      fs.mkdirSync(path.dirname(FIXTURE), { recursive: true });
-      fs.writeFileSync(FIXTURE, JSON.stringify(file, null, 1));
-      console.log(`[golden] regenerated ${file.count} scenarios → ${FIXTURE}`);
+      fs.mkdirSync(path.dirname(fixture), { recursive: true });
+      fs.writeFileSync(fixture, JSON.stringify(file, null, 1));
+      console.log(`[golden] regenerated ${file.count} scenarios → ${fixture}`);
     }
-    expect(fs.existsSync(FIXTURE)).toBe(true);
-    const file = JSON.parse(fs.readFileSync(FIXTURE, 'utf8')) as GoldenFile;
+    expect(fs.existsSync(fixture)).toBe(true);
+    const file = JSON.parse(fs.readFileSync(fixture, 'utf8')) as GoldenFile;
     expect(file.count).toBe(scenarios.length);
     let mismatches = 0;
     let makes = 0, bricks = 0, stealsTotal = 0, blocksTotal = 0;

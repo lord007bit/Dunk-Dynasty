@@ -1,6 +1,10 @@
 // Two-step itch.io free download: game page → Download Now → downloads page → upload button.
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const OUT = path.join(ROOT, '.r1-output', 'downloads');
 const URL = 'https://quaternius.itch.io/universal-animation-library';
 const browser = await chromium.launch({ channel: 'chromium', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const ctx = await browser.newContext({ acceptDownloads: true });
@@ -38,11 +42,12 @@ try {
   ]);
   console.log('suggested:', download.suggestedFilename());
   const p = await download.path();
-  fs.mkdirSync('/home/user/assets-src/animations/quaternius-ual', { recursive: true });
-  fs.copyFileSync(p, '/home/user/assets-src/animations/quaternius-ual/' + download.suggestedFilename());
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.copyFileSync(p, path.join(OUT, download.suggestedFilename()));
   console.log('SAVED');
 } catch (e) {
   console.error('ITCH-DOWNLOAD-FAILED:', String(e).slice(0, 300));
-  await page.screenshot({ path: 'logs/itch-debug.png' }).catch(() => {});
+  fs.mkdirSync(OUT, { recursive: true });
+  await page.screenshot({ path: path.join(OUT, 'itch-debug.png') }).catch(() => {});
 }
 await browser.close();

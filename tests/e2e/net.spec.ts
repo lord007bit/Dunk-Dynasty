@@ -9,6 +9,7 @@
  */
 import { test, expect, type Page } from '@playwright/test';
 import { spawn, type ChildProcess } from 'node:child_process';
+import path from 'node:path';
 
 type NetSummary = {
   phase: string;
@@ -41,7 +42,7 @@ const PORT = 4199;
 test.beforeAll(async () => {
   server = spawn('node', ['dist/server/index.js'], {
     cwd: process.cwd(),
-    env: { ...process.env, PORT: String(PORT), DD_NET_QUICK: '11,120' },
+    env: { ...process.env, PORT: String(PORT), DD_NET_QUICK: '11,120', DD_LOG_DIR: path.resolve(process.env.DD_TEST_OUTPUT ?? '.r1-output', 'net-server-logs') },
     stdio: ['ignore', 'ignore', 'pipe'],
   });
   server.stderr?.on('data', (d: Buffer) => process.stderr.write(`[net-server] ${d}`));
@@ -145,8 +146,8 @@ test('G.4: two independent browser clients complete a full 1v1 match on the live
   expect(sa.score).toEqual(sb.score);
   expect(errors.join(' | ') || '(none)').toBe('(none)'); // surface the page error text
 
-  await pageA.screenshot({ path: 'evidence/p5-net-match-a.png' });
-  await pageB.screenshot({ path: 'evidence/p5-net-match-b.png' });
+  await pageA.screenshot({ path: test.info().outputPath('p5-net-match-a.png') });
+  await pageB.screenshot({ path: test.info().outputPath('p5-net-match-b.png') });
   await ctxA.close();
   await ctxB.close();
 });
@@ -192,7 +193,7 @@ test('practice mode: coach release feedback on the release edge + drill progress
     return { visible: !!c && c.style.display === 'block', text: c?.textContent ?? '' };
   });
   expect(coachShown.text.length > 0).toBe(true);
-  await page.screenshot({ path: 'evidence/p5-practice.png' });
+  await page.screenshot({ path: test.info().outputPath('p5-practice.png') });
 });
 
 test('shooting race vs AI: racks score through the race rules', async ({ page }) => {
@@ -212,7 +213,7 @@ test('shooting race vs AI: racks score through the race rules', async ({ page })
   }, null, { timeout: 90_000 });
   const s = await S(page);
   expect(s.illegalTransitions).toBe(0);
-  await page.screenshot({ path: 'evidence/p5-race.png' });
+  await page.screenshot({ path: test.info().outputPath('p5-race.png') });
 });
 
 test('private room: create → join by code → paired seats; forfeit decides the match', async ({ browser }) => {
@@ -250,7 +251,7 @@ test('private room: create → join by code → paired seats; forfeit decides th
   console.log('[private] forfeit result: winner', sa.winner, 'phase', sa.phase, 'seatA', sa.net.seat);
   // B (seat 1) forfeits → winner = 1 - 1 = seat 0 = A's own seat
   expect(sa.winner).toBe(sa.net.seat);
-  await pageA.screenshot({ path: 'evidence/p5-forfeit.png' });
+  await pageA.screenshot({ path: test.info().outputPath('p5-forfeit.png') });
   await ctxA.close();
   await ctxB.close();
 });

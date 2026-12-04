@@ -1,6 +1,9 @@
 import { defineConfig } from '@playwright/test';
+import path from 'node:path';
+const outputRoot = path.resolve(process.env.DD_TEST_OUTPUT ?? '.r1-output');
 export default defineConfig({
   testDir: 'tests/e2e',
+  outputDir: path.join(outputRoot, 'playwright'),
   timeout: 60000,
   // sandbox RAF-timing assertions flake under full-suite parallel load (SwiftShader CPU
   // contention — every failure passes in isolation ×3); one retry absorbs scheduler noise
@@ -28,10 +31,10 @@ export default defineConfig({
   webServer: {
     command: 'node dist/server/index.js',
     url: 'http://127.0.0.1:4173/health',
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 30000,
-    env: { PORT: '4173' },
+    env: { PORT: '4173', DD_LOG_DIR: path.join(outputRoot, 'server-logs') },
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
-  reporter: [['list'], ['json', { outputFile: 'logs/e2e-results.json' }]],
+  reporter: [['list'], ['json', { outputFile: path.join(outputRoot, 'e2e-results.json') }]],
 });

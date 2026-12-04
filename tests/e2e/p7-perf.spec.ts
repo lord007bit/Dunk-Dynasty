@@ -11,7 +11,7 @@
  *
  * Measures: RAF frame deltas (avg/p95 → fps), instrumented draw ops/frame,
  * heap growth over 4000 headless sim steps (GC-free hot loop, budget ≤ 2 MB),
- * per-tick sim wall time (budget ≤ 8.33 ms @ 120 Hz). Writes logs/p7-perf.json.
+ * per-tick sim wall time (budget ≤ 8.33 ms @ 120 Hz). Writes p7-perf.json to isolated Playwright output.
  */
 import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
@@ -105,7 +105,7 @@ async function measure(page: Page, label: string, url: string, quality?: string)
   return result;
 }
 
-test('P7 perf harness: before/after/low → logs/p7-perf.json', async ({ page }) => {
+test('P7 perf harness: before/after/low → isolated p7-perf.json', async ({ page }) => {
   test.setTimeout(900000); // 4 configs × measure cycles on the slow SwiftShader baseline
   test.skip(!process.env.P7_PERF, 'evidence run only: P7_PERF=1');
   const results: Result[] = [];
@@ -121,8 +121,7 @@ test('P7 perf harness: before/after/low → logs/p7-perf.json', async ({ page })
     screen: `${screen.width}x${screen.height}`,
   }));
   const out = { device, results, frames: FRAMES, gcSteps: STEPS, at: Date.now() };
-  fs.mkdirSync('logs', { recursive: true });
-  fs.writeFileSync('logs/p7-perf.json', JSON.stringify(out, null, 1));
+  fs.writeFileSync(test.info().outputPath('p7-perf.json'), JSON.stringify(out, null, 1));
 
   // gate: the shipping path must beat the bypassed path on DRAW OPS (main ctx + layer ctx)
   const before = results[0].drawOpsPerFrame ?? 0;

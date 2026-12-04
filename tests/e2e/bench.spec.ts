@@ -63,7 +63,7 @@ test('follow camera tracks character; intro replays deterministically', async ({
   expect(f).toBe(1);
   // let the camera settle on the jogging character and capture two frames
   await page.waitForTimeout(1200);
-  await page.screenshot({ path: 'logs/e2e-bench-follow.png' });
+  await page.screenshot({ path: test.info().outputPath('e2e-bench-follow.png') });
   const nodes = await page.evaluate(() => (window as unknown as { __bench: { nodes: () => Array<{ name: string; pos: number[] }> } }).__bench.nodes());
   const runner = nodes.find((n) => n.name === 'c1m0')!;
   expect(Number.isFinite(runner.pos[0])).toBe(true);
@@ -75,5 +75,5 @@ test('follow camera tracks character; intro replays deterministically', async ({
     b.cam(0.8, 0.05, 5.0, -1.7, 0.9, -0.4);
   });
   await page.waitForTimeout(300);
-  await page.screenshot({ path: 'logs/e2e-bench-frontal.png' });
+  await page.screenshot({ path: test.info().outputPath('e2e-bench-frontal.png') });
 });
