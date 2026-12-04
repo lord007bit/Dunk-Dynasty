@@ -14,18 +14,22 @@
  * Modes:
  *   node net-sim.mjs                → 3×3 matrix (latency 30/80/150 ms ±20 jitter × loss 0/2/5%)
  *   node net-sim.mjs --soak 1800    → 80 ms cell running consecutive matches for 30 minutes
- * Results: logs/p5-netmatrix.json.
+ * Results: .r1-output/net/p5-netmatrix.json (or DD_TEST_OUTPUT/net).
  *
  * Run via `npm run net:sim` (esbuild bundle → node), `npm run net:soak -- 1800`.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
 import WebSocket from 'ws';
 import {
   NetClient, FLAG,
   type ISocketLike, type WelcomeInfo, type SnapshotFrame,
 } from '@dd/net';
 import { createGame, applyMatchSnapshot, NEUTRAL_INPUT, type Game, type PlayerInput } from '@dd/sim';
+
+const OUTPUT_DIR = path.resolve(process.env.DD_TEST_OUTPUT ?? '.r1-output', 'net');
+const RESULT_FILE = path.join(OUTPUT_DIR, 'p5-netmatrix.json');
 
 // ---------------------------------------------------------------- impairment shim
 
@@ -249,7 +253,7 @@ class SimClient {
 
 async function spawnServer(port: number, quick: string): Promise<ChildProcess> {
   const child = spawn('node', ['dist/server/index.js'], {
-    cwd: '/home/user',
+    cwd: process.cwd(),
     env: { ...process.env, PORT: String(port), DD_NET_QUICK: quick },
     stdio: ['ignore', 'ignore', 'pipe'],
   });
@@ -361,7 +365,7 @@ async function main(): Promise<void> {
   const soakArg = process.argv.indexOf('--soak');
   const soakS = soakArg > 0 ? Number(process.argv[soakArg + 1]) : null;
   const reconnectOnly = process.argv.includes('--reconnect');
-  mkdirSync('logs', { recursive: true });
+  mkdirSync(OUTPUT_DIR, { recursive: true });
 
   if (reconnectOnly) {
     console.log('=== reconnect scenario: 80 ms ±20 cell, hard cut at ~snap 60, token rejoin < 30 s ===');
@@ -379,7 +383,7 @@ async function main(): Promise<void> {
     const info = { hashMissA: a.stats.hashMiss, hashMissB: a.stats.hashMiss, convA: a.stats.hashOk / Math.max(1, a.stats.hashOk + a.stats.hashMiss),
       convB: b.stats.hashOk / Math.max(1, b.stats.hashOk + b.stats.hashMiss), snaps: a.stats.snaps, finished: (a.finished || roomClosed) };
     console.log('reconnect scenario result:', JSON.stringify(info));
-    const path = 'logs/p5-netmatrix.json';
+    const path = RESULT_FILE;
     const prev = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
     prev.reconnect = { ranAt: new Date().toISOString(), ...info };
     writeFileSync(path, JSON.stringify(prev, null, 2));
@@ -418,7 +422,7 @@ async function main(): Promise<void> {
     }
     const violations = -1; // server process killed per run; matrix cells capture per-run stats
     const s = summarize('soak-80ms', a, b, Math.round((a.net.rttMs + b.net.rttMs) / 2), violations, (Date.now() - t0) / 1000);
-    const path = 'logs/p5-netmatrix.json';
+    const path = RESULT_FILE;
     const prev = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
     prev.soak = {
       ranAt: new Date().toISOString(), seconds: soakS, latencyMs: 80, jitterMs: JITTER, lossPct: 0,
@@ -426,7 +430,7 @@ async function main(): Promise<void> {
       convA: s.convA, convB: s.convB, events: a.stats.events + b.stats.events, reconnect,
     };
     writeFileSync(path, JSON.stringify(prev, null, 2));
-    console.log('soak appended to logs/p5-netmatrix.json');
+    console.log(`soak appended to ${RESULT_FILE}`);
     process.exit(a.stats.hashMiss === 0 && b.stats.hashMiss === 0 && s.convA === 1 && s.convB === 1 ? 0 : 2);
   }
 
@@ -481,8 +485,8 @@ async function main(): Promise<void> {
     && r.snaps > 300,
   );
   const out = { ranAt: new Date().toISOString(), jitterMs: JITTER, matrix: flat, allGreen };
-  writeFileSync('logs/p5-netmatrix.json', JSON.stringify(out, null, 2));
-  console.log(`\nmatrix ${allGreen ? 'ALL GREEN' : 'HAS FAILURES'} → logs/p5-netmatrix.json`);
+  writeFileSync(RESULT_FILE, JSON.stringify(out, null, 2));
+  console.log(`\nmatrix ${allGreen ? 'ALL GREEN' : 'HAS FAILURES'} → ${RESULT_FILE}`);
   process.exit(allGreen ? 0 : 2);
 }
 

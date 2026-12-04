@@ -34,5 +34,6 @@ for (const rel of walk(ASSETS)) {
 // NOTE: no timestamp — the manifest must be byte-stable for a given asset set (pipeline
 // idempotency contract; assets/manifest.json hashes are verified in tests).
 const manifest = { files };
-fs.writeFileSync(path.join(ASSETS, 'manifest.json'), JSON.stringify(manifest, null, 2));
+const output = process.env.DD_MANIFEST_OUTPUT ? path.resolve(process.env.DD_MANIFEST_OUTPUT) : path.join(ASSETS, 'manifest.json');
+fs.writeFileSync(output, JSON.stringify(manifest, null, 2));
 console.log(`manifest: ${files.length} files, ${files.reduce((a, f) => a + f.bytes, 0)} bytes total`);

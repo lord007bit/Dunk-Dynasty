@@ -194,7 +194,7 @@ test.describe('P7 visual regression (per court)', () => {
         g.step(140);
       });
       await page.waitForTimeout(220);
-      await page.screenshot({ path: `docs/phase-reports/evidence/p7-court-${court}.png` });
+      await page.screenshot({ path: test.info().outputPath(`p7-court-${court}.png`) });
       expect(errors).toEqual([]);
       const probe = await P7(page);
       expect(probe.streaks[0] + probe.streaks[1]).toBeGreaterThanOrEqual(1);

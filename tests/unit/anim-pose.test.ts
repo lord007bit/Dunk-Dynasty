@@ -1,6 +1,7 @@
 /** engine/anim: two-bone IK + PoseRuntime (1D blend, derived footfalls, foot locking). */
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import path from 'node:path';
 import { parseGlb } from '../../packages/engine/src/assets/glb';
 import type { GlbDocument } from '../../packages/engine/src/assets/glb';
 import { computeGlobalMatrices } from '../../packages/engine/src/anim/skin';
@@ -8,7 +9,7 @@ import { solveTwoBone, type TwoBoneChain } from '../../packages/engine/src/anim/
 import { PoseRuntime, paramFromSpeed } from '../../packages/engine/src/anim/pose';
 import { v3, v3Len, v3Sub } from '../../packages/engine/src/math';
 
-const UAL = '/home/user/assets-src/animations/quaternius-ual/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb';
+const UAL = path.resolve(__dirname, '../../assets-src/animations/quaternius-ual/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb');
 
 function load(): GlbDocument {
   const b = fs.readFileSync(UAL);

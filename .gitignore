@@ -1,0 +1,4 @@
+# Reproducible local dependency, build and test outputs (historical evidence remains tracked).
+node_modules/
+dist/
+.r1-output/

@@ -11,7 +11,7 @@ test('engine boots with no console errors', async ({ page }) => {
   const boot = await page.getAttribute('body', 'data-boot');
   console.log(`[smoke] boot mode: ${boot}`);
   expect(errors).toEqual([]);
-  await page.screenshot({ path: 'logs/e2e-boot.png', fullPage: false });
+  await page.screenshot({ path: test.info().outputPath('e2e-boot.png'), fullPage: false });
 });
 
 test('HUD shows live diagnostics', async ({ page }) => {
@@ -47,7 +47,7 @@ test('WebGPU renders real pixels (offscreen readback) when available', async ({ 
   const rb = await page.evaluate(() => (window as unknown as { __dd: { readback: () => Promise<{ mean: number; sd: number }> } }).__dd.readback());
   console.log(`[smoke] offscreen readback: ${JSON.stringify(rb)}`);
   expect(rb.sd).toBeGreaterThan(2); // non-blank, structured image
-  await page.screenshot({ path: 'logs/e2e-webgpu-render.png' });
+  await page.screenshot({ path: test.info().outputPath('e2e-webgpu-render.png') });
 });
 
 test('manifest loaded with fixture integrity', async ({ page }) => {

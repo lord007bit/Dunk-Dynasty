@@ -1,14 +1,17 @@
 /** Meshopt roundtrip: compress Box.glb with gltf-transform → decode with parseGlbAsync → same geometry. */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { parseGlb, parseGlbAsync } from '../../packages/engine/src/assets/glb';
 import { MeshoptDecoder } from 'meshoptimizer';
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const BOX = path.join(ROOT, 'assets', 'models', 'box.glb');
-const TMP = path.join(ROOT, 'logs', 'box-meshopt.glb');
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dd-meshopt-'));
+const TMP = path.join(tmpDir, 'box-meshopt.glb');
+afterAll(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
 
 describe('meshopt compression roundtrip', () => {
   it('gltf-transform compresses Box.glb → parser decodes identical positions', async () => {

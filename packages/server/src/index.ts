@@ -11,7 +11,7 @@ const PORT = Number(process.env.PORT ?? 4173);
 const ROOT = path.resolve(__dirname, '..', '..');
 const CLIENT_DIR = path.join(ROOT, 'dist', 'client');
 const ASSETS_DIR = path.join(ROOT, 'assets');
-const LOGS_DIR = path.join(ROOT, 'logs');
+const LOGS_DIR = process.env.DD_LOG_DIR ? path.resolve(process.env.DD_LOG_DIR) : path.join(ROOT, '.r1-output', 'server-logs');
 const CLIENT_LOG = path.join(LOGS_DIR, 'client-log.jsonl');
 
 const MIME: Record<string, string> = {
