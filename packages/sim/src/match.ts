@@ -126,7 +126,7 @@ export function createMatch(config: MatchConfig): Match {
               const dDist = Math.sqrt(ddx * ddx + ddz * ddz);
               let contestErr = 0;
               if (dDist < CONTEST.radius) {
-                const ux = ddx / dDist, uz = ddz / dDist;         // toward defender
+                const ux = dDist > 1e-9 ? ddx / dDist : dx / dl, uz = dDist > 1e-9 ? ddz / dDist : dz / dl;         // toward defender
                 const front = (dx / dl) * ux + (dz / dl) * uz;    // defender between → hoop side
                 if (front > CONTEST.frontConeDot) {
                   contestErr = CONTEST.maxSpeedErr * (1 - dDist / CONTEST.radius) * Math.min(1, front);
@@ -143,13 +143,11 @@ export function createMatch(config: MatchConfig): Match {
               match.shotStyle = isDunk ? 'dunk' : isLayup ? 'layup' : 'jump';
               state.ball.x = socket.x; state.ball.y = socket.y; state.ball.z = socket.z;
               if (isDunk) {
-                // slam: ball at the rim plane moving down through the center — blockable only
-                // via the pre-jump window (shotReleaseTick armed below)
-                state.ball.x = rc[0] + (dx / dl) * 0.05;
-                state.ball.z = rc[2] + (dz / dl) * 0.05;
-                state.ball.y = rc[1] + 0.15;
-                state.ball.vx = (dx / dl) * 0.4; state.ball.vz = (dz / dl) * 0.4;
-                state.ball.vy = -FINISH.dunkDropSpeed;
+                // The 2D foundation has no dunk animation/hand path. Launch from the actual
+                // hand using the existing close-range arc instead of teleporting past a defender.
+                const sol = solveLaunch(hoop, socket.x, socket.y, socket.z, dx, dz, dl, FINISH.layupArc2Sin, FINISH.layupArc2Cos);
+                const launch = erroredLaunch(sol.idealSpeed, dx, dz, dl, p.charge, contestErr, FINISH.layupArc2Sin, FINISH.layupArc2Cos);
+                state.ball.vx = launch.vx; state.ball.vy = launch.vy; state.ball.vz = launch.vz;
                 applyShotSpin(state.ball);
               } else if (isLayup) {
                 let aS: number = FINISH.layupArcSin, aC: number = FINISH.layupArcCos;

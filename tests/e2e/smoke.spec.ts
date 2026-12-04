@@ -6,7 +6,7 @@ test('engine boots with no console errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto('/');
+  await page.goto('/dev-engine.html');
   await page.waitForSelector('body[data-boot="ok-webgpu"], body[data-boot="ok-no-webgpu"]', { timeout: 30000 });
   const boot = await page.getAttribute('body', 'data-boot');
   console.log(`[smoke] boot mode: ${boot}`);
@@ -15,7 +15,7 @@ test('engine boots with no console errors', async ({ page }) => {
 });
 
 test('HUD shows live diagnostics', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/dev-engine.html');
   await page.waitForSelector('body[data-boot="ok-webgpu"], body[data-boot="ok-no-webgpu"]', { timeout: 30000 });
   await page.waitForFunction(() => {
     const el = document.getElementById('hud-body');
@@ -27,7 +27,7 @@ test('HUD shows live diagnostics', async ({ page }) => {
 });
 
 test('websocket heartbeat + rtt measured', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/dev-engine.html');
   await page.waitForFunction(() => (window as { __dd?: { net?: { rtt: number | null; status: string } } }).__dd?.net !== undefined, null, { timeout: 15000 });
   await page.waitForFunction(() => {
     const dd = (window as { __dd?: { net?: { rtt: number | null; status: string } } }).__dd!;
@@ -38,7 +38,7 @@ test('websocket heartbeat + rtt measured', async ({ page }) => {
 });
 
 test('WebGPU renders real pixels (offscreen readback) when available', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/dev-engine.html');
   await page.waitForSelector('body[data-boot="ok-webgpu"], body[data-boot="ok-no-webgpu"]', { timeout: 30000 });
   const boot = await page.getAttribute('body', 'data-boot');
   test.skip(boot !== 'ok-webgpu', 'headless WebGPU unavailable in this environment — documented limitation');
@@ -51,7 +51,7 @@ test('WebGPU renders real pixels (offscreen readback) when available', async ({ 
 });
 
 test('manifest loaded with fixture integrity', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/dev-engine.html');
   await page.waitForSelector('body[data-boot="ok-webgpu"], body[data-boot="ok-no-webgpu"]', { timeout: 30000 });
   const missing = await page.evaluate(() => {
     const logs = (window as { __dd?: { logs?: () => Array<{ level: string; msg: string }> } }).__dd?.logs?.() ?? [];

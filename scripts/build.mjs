@@ -33,7 +33,9 @@ await build({
   logLevel: 'info',
 });
 
-fs.copyFileSync(path.join(ROOT, 'public/index.html'), path.join(ROOT, 'dist/client/index.html'));
+// The game is the main entry; keep the original engine demo at a development route.
+fs.copyFileSync(path.join(ROOT, 'public/index.html'), path.join(ROOT, 'dist/client/dev-engine.html'));
+fs.copyFileSync(path.join(ROOT, 'public/game.html'), path.join(ROOT, 'dist/client/index.html'));
 
 // Phase-2 bench + Phase-3 sandbox bundles (esbuild resolves @dd/* via tsconfig paths)
 const bundles = [

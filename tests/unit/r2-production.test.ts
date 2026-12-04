@@ -51,7 +51,7 @@ describe('R2 actual production server boundaries', () => {
     });
     expect(badHost).toBe(403);
     expect((await fetch(`${base}/net/stats`)).status).toBe(404);
-    for (const url of ['/bench.html', '/sandbox.html', '/decode-probe.html', '/game.js.map']) expect((await fetch(base + url)).status).toBe(404);
+    for (const url of ['/dev-engine.html', '/bench.html', '/sandbox.html', '/decode-probe.html', '/game.js.map']) expect((await fetch(base + url)).status).toBe(404);
     expect((await fetch(`${base}/api/client-log`, { method: 'POST', body: '{}' })).status).toBe(404);
     const legacy = await open('/ws', allowedOrigin); expect(await legacy.closed).toBe(1006);
     const wrongHost = await open('/net', allowedOrigin, 'evil.test'); expect(await wrongHost.closed).toBe(1006);

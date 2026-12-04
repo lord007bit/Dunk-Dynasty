@@ -361,9 +361,10 @@ export class Room {
         continue;
       }
       // human seat: newest input drives this tick; edges apply exactly once
-      let flags = s.lastInput.flags;
+      const edgeMask = FLAG.SHOOT_RELEASE | FLAG.STEAL | FLAG.BLOCK | FLAG.CROSSOVER | FLAG.FAKE | FLAG.STEP_BACK;
+      let flags = s.lastInput.flags & ~edgeMask;
       if (s.pendingEdges !== null) {
-        flags = (flags & ~(FLAG.SHOOT_RELEASE | FLAG.STEAL | FLAG.BLOCK | FLAG.CROSSOVER | FLAG.FAKE | FLAG.STEP_BACK)) | s.pendingEdges;
+        flags |= s.pendingEdges;
         s.pendingEdges = null;
         if (flags & (FLAG.STEAL | FLAG.BLOCK)) {
           lag[seat] = Math.max(0, Math.min(40, Math.round((rtt / 2) / TICK.dt)));

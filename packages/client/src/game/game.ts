@@ -16,8 +16,11 @@ import {
   createGame, createAI, NEUTRAL_INPUT, COURT, DEFAULT_HOOP, SHOOT, TICK,
   applyMatchSnapshot, RACE_SPOTS,
   type Game, type GameConfig, type DifficultyName, type PlayerInput, type AIController,
-  type MatchState, type FlowState,
+  type MatchState, type FlowState, type PlayerStats,
 } from '@dd/sim';
+import { GameKeyboard } from './keyboard';
+import { PracticeTracker } from './practice';
+import { resultLabel, scoreLabel } from './presentation';
 import {
   NetClient, FLAG, HELLO_MODE, EVENT_KIND, PROTO_VERSION,
   type WelcomeInfo, type SnapshotFrame,
@@ -56,51 +59,37 @@ let lastEventText = '';
 let lastEventT = 0;
 let autopilot: AIController | null = null;
 let practice = false;
+let watching = false;
+let localReason = '';
 let coachToast = '';
 let coachToastT = 0;
 
 function newGame(diff: DifficultyName, humanSlot: 0 | 1 | null, seed?: number): void {
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  const old = netCtl; netCtl = null; old?.close(); cancelQueueBtn.hidden = true; setNetStatus('');
   currentDiff = diff;
   const config: GameConfig = { difficulty: diff, seed: seed ?? (Math.random() * 0xffffffff) >>> 0, humanSlot };
   game = createGame(config);
   game.start();
   lastEventText = '';
+  resetSession();
 }
 
 // ---------- input ----------
-const keys = new Set<string>();
-const EDGE_MAP: Record<string, keyof PlayerInput> = {
-  KeyJ: 'steal', KeyK: 'block', KeyL: 'crossover', KeyU: 'fake', KeyI: 'stepBack',
-};
+const keyboard = new GameKeyboard();
+const gameKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'Space', 'KeyJ', 'KeyK', 'KeyL', 'KeyU', 'KeyI']);
+function clearInput(): void { keyboard.clear(); Object.assign(humanInput, NEUTRAL_INPUT); }
 window.addEventListener('keydown', (e) => {
-  if (EDGE_MAP[e.code]) {
-    const k = EDGE_MAP[e.code];
-    if (!keys.has(e.code)) (humanInput[k] as boolean) = true; // one-shot edge
-    e.preventDefault();
+  if (e.code === 'KeyR' && game && (mode === 'local' || mode === 'practice') && game.flowState.phase === 'results') {
+    e.preventDefault(); startRematch(); return;
   }
-  if (e.code === 'Space') e.preventDefault();
-  keys.add(e.code);
+  const active = mode !== 'menu' && (mode === 'net' ? netCtl?.sim : game);
+  if (!active || active.flowState.phase !== 'play' || e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement) return;
+  if (gameKeys.has(e.code)) { e.preventDefault(); keyboard.down(e.code); }
 });
-window.addEventListener('keyup', (e) => {
-  keys.delete(e.code);
-  if (EDGE_MAP[e.code]) (humanInput[EDGE_MAP[e.code]] as boolean) = false;
-  if (e.code === 'Space' && (game || netCtl)) humanInput.shootRelease = true;
-  if (e.code === 'KeyR' && game && game.flowState.phase === 'results') game.rematch();
-});
-
-function buildInput(): void {
-  let mx = 0, mz = 0;
-  if (keys.has('KeyA') || keys.has('ArrowLeft')) mx -= 1;
-  if (keys.has('KeyD') || keys.has('ArrowRight')) mx += 1;
-  if (keys.has('KeyW') || keys.has('ArrowUp')) mz -= 1;
-  if (keys.has('KeyS') || keys.has('ArrowDown')) mz += 1;
-  const l = Math.hypot(mx, mz);
-  if (l > 1) { mx /= l; mz /= l; }
-  humanInput.mx = mx;
-  humanInput.mz = mz;
-  humanInput.sprint = keys.has('ShiftLeft') || keys.has('ShiftRight');
-  humanInput.shootHeld = keys.has('Space');
-}
+window.addEventListener('keyup', (e) => { keyboard.up(e.code); });
+window.addEventListener('blur', clearInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearInput(); });
 
 // ---------- net controller ----------
 interface SnapRecord { tick: number; remoteX: number; remoteZ: number; remoteFx: number; remoteFz: number; ballX: number; ballY: number; ballZ: number }
@@ -121,6 +110,12 @@ class NetGame {
   autopilotOn = false;
   private ai: AIController | null = null;
   private sendFlip = false;
+  private pendingFlags = 0;
+  authoritativeResult = false;
+  authoritativeScore: [number, number] = [0, 0];
+  authoritativeStats: [PlayerStats, PlayerStats] | null = null;
+  resultReason = '';
+  private ws: WebSocket | null = null;
   private lastEvent = '';
 
   constructor() {
@@ -131,7 +126,9 @@ class NetGame {
       onEvent: (kind, a, b, text) => this.onEvent(kind, a, b, text),
       onDisconnect: (reason) => {
         setNetStatus(`disconnected (${reason})`);
-        if (mode === 'net' && !this.practiceOnly) { netCtl = null; mode = 'menu'; showMenu(); }
+        if (netCtl !== this) return;
+        cancelQueueBtn.hidden = true;
+        if (mode === 'net' && !this.authoritativeResult) { mode = 'menu'; game = null; showMenu(); } else if (mode === 'menu') { netCtl = null; }
       },
       onRtt: (ms) => setNetStatus(`live · seat ${this.seat === 0 ? 'A' : 'B'} · ${this.code ? `room ${this.code}` : 'queued'} · rtt ${ms | 0} ms`),
       onPhase: () => {},
@@ -140,6 +137,7 @@ class NetGame {
 
   connect(helloMode: number, code?: string): void {
     const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/net`);
+    this.ws = ws;
     this.client.attach({
       send: (d: Uint8Array) => ws.send(d),
       close: (c?: number) => ws.close(c),
@@ -175,9 +173,11 @@ class NetGame {
 
   private onGo(): void {
     if (!this.sim) return;
-    mode = 'net';
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    mode = 'net'; practice = false; watching = false; game = null; resetSession();
+    cancelQueueBtn.hidden = true;
     menuEl.style.display = 'none';
-    controlsEl.style.display = 'none';
+    controlsEl.style.display = 'block';
     this.sim.start();
   }
 
@@ -198,6 +198,9 @@ class NetGame {
     // the restored state must equal the server's own hash at this tick (convergence proof)
     applyMatchSnapshot({ match: this.sim.match, flow: this.sim.flowState, stats: this.sim.stats }, snap.full);
     this.raceExt = snap.ext;
+    this.authoritativeScore = [...this.sim.match.state.score];
+    this.authoritativeStats = [{ ...this.sim.stats[0] }, { ...this.sim.stats[1] }];
+    this.authoritativeResult = this.sim.flowState.phase === 'results';
     if (snap.serverHash) {
       if (this.sim.hash() === snap.serverHash) this.hashOk++;
       else {
@@ -212,7 +215,7 @@ class NetGame {
     const pending = this.pending;
     this.pending = [];
     for (const rec of pending) {
-      if (rec.tick <= snap.tick) continue;
+      if (rec.tick <= snap.tick || this.authoritativeResult) continue;
       this.pending.push(rec);
       const pair = own === 0
         ? [rec.input, NEUTRAL_INPUT]
@@ -225,13 +228,14 @@ class NetGame {
     if (kind === EVENT_KIND.RACK_ADVANCE) this.lastEvent = text;
     if (kind === EVENT_KIND.STREAK) this.lastEvent = text;
     if (kind === EVENT_KIND.RACE_WIN) this.lastEvent = text;
-    if (kind === EVENT_KIND.FORFEIT) this.lastEvent = text;
+    if (kind === EVENT_KIND.FORFEIT) { this.lastEvent = text; this.resultReason = text; }
+    if (kind === EVENT_KIND.OPPONENT_LEFT) this.lastEvent = text;
     if (text) { coachToast = text; coachToastT = 1500; }
   }
 
   /** per-sim-tick driver (120 Hz): own input → prediction sim; every 2nd tick → send (60 Hz) */
   step(): void {
-    if (!this.sim || !this.client.welcome) return;
+    if (!this.sim || !this.client.welcome || this.authoritativeResult) return;
     const own = this.seat;
     let input: PlayerInput;
     if (this.autopilotOn && this.ai) {
@@ -253,8 +257,12 @@ class NetGame {
     if (input.stepBack) flags |= FLAG.STEP_BACK;
     if (input.steal) flags |= FLAG.STEAL;
     if (input.block) flags |= FLAG.BLOCK;
+    const edges = FLAG.SHOOT_RELEASE | FLAG.CROSSOVER | FLAG.FAKE | FLAG.STEP_BACK | FLAG.STEAL | FLAG.BLOCK;
+    this.pendingFlags |= flags & edges;
     this.sendFlip = !this.sendFlip;
     if (this.sendFlip) { // 60 Hz input pace (G.1)
+      flags |= this.pendingFlags;
+      this.pendingFlags = 0;
       const seq = this.client.serverAckSeq + this.pending.length + 1;
       this.client.sendInput({ mx: input.mx, mz: input.mz, flags, clientTick: tick & 0xffff });
       this.pending.push({ tick, input: { ...input }, flags, seq });
@@ -293,6 +301,8 @@ class NetGame {
 
   close(): void {
     this.client.leave();
+    this.ws?.close();
+    this.ws = null;
   }
 }
 
@@ -305,8 +315,14 @@ function setNetStatus(text: string): void {
 }
 
 function showMenu(): void {
+  clearInput();
   menuEl.style.display = 'flex';
   controlsEl.style.display = 'block';
+  resultsEl.classList.remove('screen-open');
+  actionsEl.style.display = 'none';
+  drillEl.style.display = 'none';
+  bannerEl.style.display = 'none';
+  scoreEl.textContent = ''; clockEl.textContent = ''; shotClockEl.textContent = ''; statsEl.textContent = '';
 }
 
 // ---------- practice mode (drills + coach overlay; offline, localStorage progress) ----------
@@ -347,17 +363,16 @@ function coachFeedback(): void {
 let prevPossHeld0 = false;
 let prevCharge = 0;
 
+const practiceTracker = new PracticeTracker();
+function resetSession(): void {
+  clearInput(); practiceTracker.reset(); prevPossHeld0 = false; prevCharge = 0;
+  coachToast = ''; coachToastT = 0; autopilot = null; localReason = '';
+}
 function practiceCheck(): void {
   if (!game || !practice) return;
-  const s0 = game.stats[0];
-  if (s0.fgm >= 1 && s0.fgm - lastFgm >= 1) {
-    // consecutive-makes drill: reset counter on non-jump or miss handled via events below
-  }
-  void s0;
+  const done = practiceProgress();
+  drillEl.textContent = DRILLS.map(d => `${done[d.id] ? '✓' : '○'} ${d.label}`).join(' | ');
 }
-
-const lastFgm = 0;
-let meterRun = 0;
 
 // ---------- HUD DOM refs ----------
 const scoreEl = document.getElementById('score') as HTMLDivElement;
@@ -371,13 +386,48 @@ const meterEl = document.getElementById('meter') as HTMLDivElement;
 const meterFillEl = document.getElementById('meterfill') as HTMLDivElement;
 const coachEl = document.getElementById('coach') as HTMLDivElement;
 const rematchBtn = document.getElementById('rematch') as HTMLButtonElement;
+const resultsEl = document.getElementById('results') as HTMLDivElement;
+const actionsEl = document.getElementById('gameActions') as HTMLDivElement;
+const drillEl = document.getElementById('drillProgress') as HTMLDivElement;
+const cancelQueueBtn = document.getElementById('cancelQueue') as HTMLButtonElement;
+function returnToMenu(): void {
+  const old = netCtl; netCtl = null; old?.close();
+  game = null; mode = 'menu'; practice = false; watching = false;
+  resetSession(); setNetStatus(''); cancelQueueBtn.hidden = true; showMenu();
+}
+function startRematch(): void {
+  if (game?.rematch()) { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); resetSession(); resultsEl.classList.remove('screen-open'); }
+}
+document.getElementById('returnMenu')?.addEventListener('click', returnToMenu);
+document.getElementById('resMenu')?.addEventListener('click', returnToMenu);
+document.getElementById('resRematch')?.addEventListener('click', startRematch);
+document.getElementById('forfeit')?.addEventListener('click', () => {
+  if (mode === 'net') netCtl?.client.forfeit();
+  else if (game && game.flowState.phase !== 'results') {
+    const f = game.flowState;
+    if (f.phase === 'intro') game.flow.transition('countdown');
+    if (f.phase === 'countdown' || f.phase === 'beat') game.flow.transition('play');
+    if (f.phase === 'play') { f.winner = 1; localReason = 'You forfeited.'; game.flow.transition('results'); }
+  }
+  clearInput();
+});
+cancelQueueBtn.addEventListener('click', returnToMenu);
+document.getElementById('resetPractice')?.addEventListener('click', () => {
+  localStorage.removeItem(PRACTICE_KEY); practiceTracker.reset(); setNetStatus('Practice milestones reset.');
+});
+function connectNet(helloMode: number, status: string, code?: string): void {
+  const old = netCtl; netCtl = null; old?.close();
+  netCtl = new NetGame(); cancelQueueBtn.hidden = false;
+  netCtl.connect(helloMode, code); setNetStatus(status);
+}
+
 
 // menu buttons (local modes)
 for (const b of Array.from(document.querySelectorAll('[data-diff]'))) {
   b.addEventListener('click', () => {
     menuEl.style.display = 'none';
-    controlsEl.style.display = 'none';
-    practice = false;
+    controlsEl.style.display = 'block';
+    practice = false; watching = false;
     mode = 'local';
     newGame((b as HTMLElement).dataset.diff as DifficultyName, 0);
   });
@@ -385,40 +435,32 @@ for (const b of Array.from(document.querySelectorAll('[data-diff]'))) {
 const vsAiBtn = document.getElementById('watch') as HTMLButtonElement;
 vsAiBtn.addEventListener('click', () => {
   menuEl.style.display = 'none';
-  controlsEl.style.display = 'none';
-  practice = false;
+  controlsEl.style.display = 'block';
+  practice = false; watching = true;
   mode = 'local';
   newGame(currentDiff, null);
 });
-rematchBtn.addEventListener('click', () => { if (game) game.rematch(); });
+rematchBtn.addEventListener('click', startRematch);
 
 // net + practice menu
 document.getElementById('online')?.addEventListener('click', () => {
-  netCtl = new NetGame();
-  netCtl.connect(HELLO_MODE.QUEUE_1V1);
-  setNetStatus('queueing 1v1…');
+  connectNet(HELLO_MODE.QUEUE_1V1, 'queueing 1v1…');
 });
 document.getElementById('race')?.addEventListener('click', () => {
-  netCtl = new NetGame();
-  netCtl.connect(HELLO_MODE.VS_AI_RACE);
-  setNetStatus('starting shooting race vs AI…');
+  connectNet(HELLO_MODE.VS_AI_RACE, 'starting shooting race vs AI…');
 });
 document.getElementById('createRoom')?.addEventListener('click', () => {
-  netCtl = new NetGame();
-  netCtl.connect(HELLO_MODE.CREATE_ROOM);
-  setNetStatus('creating private room…');
+  connectNet(HELLO_MODE.CREATE_ROOM, 'creating private room…');
 });
 document.getElementById('joinRoom')?.addEventListener('click', () => {
   const code = ((document.getElementById('codeInput') as HTMLInputElement).value || '').toUpperCase().trim();
   if (!/^[A-Z0-9]{4,6}$/.test(code)) { setNetStatus('enter a valid room code first'); return; }
-  netCtl = new NetGame();
-  netCtl.connect(HELLO_MODE.JOIN_ROOM, code);
-  setNetStatus(`joining room ${code}…`);
+  connectNet(HELLO_MODE.JOIN_ROOM, `joining room ${code}…`, code);
 });
 document.getElementById('practice')?.addEventListener('click', () => {
   menuEl.style.display = 'none';
-  controlsEl.style.display = 'none';
-  practice = true;
+  controlsEl.style.display = 'block';
+  practice = true; watching = false;
   mode = 'practice';
   newGame(currentDiff, 0);
   const done = practiceProgress();
@@ -542,19 +584,24 @@ function renderHud(): void {
   const active = mode === 'net' ? netCtl?.sim : game;
   if (!active) return;
   const f = active.flowState;
-  const sc = active.match.state.score;
+  const sc = mode === 'net' && netCtl ? netCtl.authoritativeScore : active.match.state.score;
   const race = mode === 'net' && netCtl?.raceMode ? netCtl.raceInfo() : null;
   if (race && race.length === 2) {
     const own = netCtl!.seat;
-    scoreEl.textContent = `YOU ${race[own].pts} — ${race[1 - own].pts} OPP  ·  racks ${race[own].rack + 1}/5 · streak ${race[own].streak}`;
+    scoreEl.textContent = `YOU ${race[own].pts} — ${race[1 - own].pts} AI  ·  racks ${race[own].rack + 1}/5 · streak ${race[own].streak}`;
   } else {
-    scoreEl.textContent = `YOU ${sc[0]} — ${sc[1]} AI`;
+    const own = mode === 'net' ? netCtl?.seat ?? 0 : 0;
+    scoreEl.textContent = scoreLabel(sc, own, mode === 'net' && !netCtl?.raceMode ? 'OPP' : 'AI', watching);
   }
   clockEl.textContent = f.suddenDeath ? 'SUDDEN DEATH' : fmtClock(f.matchClock);
   const sclock = Math.max(0, Math.ceil(f.shotClock));
   shotClockEl.textContent = `shot clock ${sclock}`;
   shotClockEl.style.color = f.shotClock < 5 ? '#ff6b6b' : '#cfd8dc';
-  if (f.beat && f.beat.text) {
+  if (f.phase === 'results') {
+    const w = f.winner;
+    bannerEl.textContent = mode === 'net' && !netCtl?.authoritativeResult ? 'WAITING FOR SERVER' : resultLabel(w, mode === 'net' ? netCtl?.seat ?? 0 : 0, mode === 'net' && !netCtl?.raceMode ? 'OPP' : 'AI', watching);
+    bannerEl.style.display = 'block';
+  } else if (f.beat && f.beat.text) {
     bannerEl.textContent = f.beat.text;
     bannerEl.style.display = 'block';
   } else if (f.beat) {
@@ -563,17 +610,25 @@ function renderHud(): void {
   } else if (f.phase === 'countdown') {
     bannerEl.textContent = `GET READY — ${Math.ceil(f.phaseT)}`;
     bannerEl.style.display = 'block';
-  } else if (f.phase === 'results') {
-    const w = f.winner;
-    bannerEl.textContent = mode === 'net' ? (w === netCtl?.seat ? 'YOU WIN' : 'OPPONENT WINS') : w === 0 ? 'YOU WIN' : w === 1 ? 'AI WINS' : 'DRAW';
-    bannerEl.style.display = 'block';
-    rematchBtn.style.display = mode === 'local' ? 'inline-block' : 'none';
   } else {
     bannerEl.style.display = 'none';
     rematchBtn.style.display = 'none';
   }
-  const s0 = active.stats[0], s1 = active.stats[1];
+  const own = mode === 'net' ? netCtl?.seat ?? 0 : 0;
+  const stats = mode === 'net' && netCtl?.authoritativeStats ? netCtl.authoritativeStats : active.stats;
+  const s0 = stats[own], s1 = stats[1 - own];
   statsEl.textContent = `pts ${s0.fgm * 2 + s0.tpm}/${s1.fgm * 2 + s1.tpm} · fga ${s0.fga}/${s1.fga} · stl ${s0.stl}/${s1.stl} · blk ${s0.blk}/${s1.blk}`;
+  const isResults = f.phase === 'results' && (mode !== 'net' || !!netCtl?.authoritativeResult);
+  resultsEl.classList.toggle('screen-open', isResults);
+  actionsEl.style.display = isResults ? 'none' : 'flex';
+  (document.getElementById('forfeit') as HTMLButtonElement).hidden = watching;
+  drillEl.style.display = practice && !isResults ? 'block' : 'none';
+  (document.getElementById('resTitle') as HTMLElement).textContent = isResults ? bannerEl.textContent : '';
+  (document.getElementById('resScore') as HTMLElement).textContent = scoreEl.textContent;
+  (document.getElementById('resStats') as HTMLElement).textContent = statsEl.textContent;
+  (document.getElementById('resXp') as HTMLElement).textContent = mode === 'net' ? netCtl?.resultReason ?? '' : localReason;
+  (document.getElementById('resRematch') as HTMLButtonElement).hidden = mode === 'net';
+  rematchBtn.style.display = 'none';
   const meterSeat = mode === 'net' ? netCtl?.seat ?? 0 : 0;
   const p = active.match.state.players[meterSeat];
   if (p.charging) {
@@ -608,9 +663,11 @@ function frame(now: number): void {
   last = now;
   if (!paused) {
     acc += dt;
-    buildInput();
     while (acc >= TICK.dt) {
       acc -= TICK.dt;
+      const active = mode === 'net' ? netCtl?.sim : game;
+      if (active?.flowState.phase === 'play') Object.assign(humanInput, keyboard.next());
+      else clearInput();
       if (mode === 'net' && netCtl) {
         netCtl.step();
       } else if (game && (mode === 'local' || mode === 'practice')) {
@@ -622,20 +679,12 @@ function frame(now: number): void {
         if (ev.type !== 'none' && ev.type !== 'bounce') {
           lastEventText = ev.type;
           lastEventT = performance.now();
-          // practice drills on real events
-          if (practice) {
-            if (ev.type === 'score') {
-              if (game.match.shotStyle === 'jump') meterRun++;
-              if (meterRun >= 3) markDrill('meter3');
-              if (game.stats[0].tpm >= 3) markDrill('threes3');
-              if (game.stats[0].stl >= 2) markDrill('steals2');
-              if (game.stats[0].rebs >= 3) markDrill('rebs3');
-            } else if (ev.type === 'rimout') {
-              meterRun = 0;
-            }
-          }
+
         }
-        if (practice) coachFeedback();
+        if (practice) {
+          for (const id of practiceTracker.update(ev, game.match.shotStyle, game.stats[0])) markDrill(id);
+          coachFeedback();
+        }
         humanInput.shootRelease = false;
       }
       practiceCheck();
@@ -657,7 +706,7 @@ function frame(now: number): void {
       flow: game.flowState,
       remoteOverride: null,
       race: null,
-      humanSeat: mode === 'local' && !practice ? 0 : null,
+      humanSeat: watching ? null : 0,
       raceMode: false,
     });
   }
@@ -710,14 +759,14 @@ hooks.summary = () => {
     poss: { kind: game.match.state.possession.kind, player: game.match.state.possession.kind === 'FREE' ? -1 : game.match.state.possession.kind === 'HELD' ? game.match.state.possession.player : game.match.state.possession.shooter },
     meter: { charging: game.match.state.players[0].charging, charge: +game.match.state.players[0].charge.toFixed(3), releaseCooldownT: +game.match.state.players[0].releaseCooldownT.toFixed(3) },
     difficulty: currentDiff, humanSlot: practice ? 0 : 0,
-    mode, practice: { drills: practiceProgress(), meterRun },
+    mode, practice: { drills: practiceProgress(), meterRun: practiceTracker.meterRun },
   };
 };
 hooks.start = (diff, seed) => { menuEl.style.display = 'none'; controlsEl.style.display = 'none'; practice = false; mode = 'local'; newGame(diff, 0, seed); return true; };
 hooks.step = (n) => { if (game) for (let i = 0; i < n; i++) game.step(humanInput); };
 hooks.queue = (edges) => { Object.assign(humanInput, edges); return true; };
 hooks.setPaused = (b) => { paused = b; return true; };
-hooks.debug = () => ({ keys: Array.from(keys), humanInput: { ...humanInput }, paused, mode });
+hooks.debug = () => ({ keys: keyboard.pressed(), humanInput: { ...humanInput }, paused, mode });
 hooks.autopilot = (on) => {
   if (mode === 'net' && netCtl) { netCtl.autopilotOn = on; return true; }
   if (game) {
@@ -747,4 +796,4 @@ try {
   hooks.error = String(e);
   document.body.setAttribute('data-game', 'error');
 }
-void PROTO_VERSION; void lastFgm;
+void PROTO_VERSION;
