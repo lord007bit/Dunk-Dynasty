@@ -2,11 +2,11 @@
 
 **Review date:** 2026-12-11
 
-**Checkout:** `arena/b97876c3-dunk-dynasty` at `a5a81b5c4b1529bf1324ffed65ab89522b1eefe6` (shallow checkout)
+**Checkout under review:** `arena/b97876c3-dunk-dynasty` (shallow checkout; Stage 1 began at `a5a81b5c4b1529bf1324ffed65ab89522b1eefe6`)
 
-**Review status:** source/resource audit completed; test and runtime verification blocked by missing local dependencies.
+**Review status:** source/resource audit completed; Stage 1 baseline run on 2026-12-11. Lint/build pass; current-tree typecheck/unit failures and the missing-browser E2E blocker are documented below.
 
-**Scope:** planning only. This plan is not authorization to implement, install dependencies, acquire assets, delete files, or start original Phase 8.
+**Scope:** the owner authorized proceeding stage-by-stage. Stage 1 verification was performed; no gameplay/engine implementation, asset acquisition, data cleanup, database migration or original Phase 8 work has started. Follow the dependency gates and unresolved owner decisions in this plan.
 
 This revision is grounded in the current checkout. The previous root `plan.md` header and progress narrative refer to a different branch/base and include claims that do not match the current source (for example, the current build maps the 2D game to `/`, not the engine demo). Treat that material as stale for this checkout; this file replaces it with current-source findings. The local clone is shallow, so this review does not claim that inaccessible or unreceived source never existed. Historical reports and logs remain historical evidence, not current test results.
 
@@ -20,7 +20,7 @@ The second major concern is source/report divergence. Phase 6/7 reports describe
 
 The authoritative multiplayer implementation is real at source level, but several unverified correctness gaps conflict with its own netcode contract: remote interpolation records pre-restore predicted state, pending inputs are discarded by tick rather than the snapshot `ackSeq`, the server still uses fixed 80 ms RTT and ignores client PONG for server-side measurement, and the client returns to the menu rather than reconnecting through its available reconnect primitive. Defense lag compensation also appears to rewind steals but not block reach. These are high-value targeted tests before any stronger multiplayer claim.
 
-No urgent live exploit or runtime crash was reproduced in this review. In particular, the current server has opcode-length checks and cryptographic reconnect tokens; stale claims in the previous plan about an empty PING crash and `Math.random()` tokens are not carried forward. The most urgent blocker is verification/release confidence: no dependencies are installed, the current Phase 6/7 modules are absent, and no build, tests, browser, GPU, multiplayer session or deployment was verified.
+No urgent live exploit or runtime crash was reproduced. The current server has opcode-length checks and cryptographic reconnect tokens; stale claims in the previous plan about an empty PING crash and `Math.random()` tokens are not carried forward. Stage 1 now has fresh evidence: lint/build and many unit/network-simulation checks pass, while the test typecheck and unit suite expose missing Phase 6–7 source and the browser E2E gate is blocked by the absent Chromium binary. No integrated 3D match, GPU presentation, human playtest, full multiplayer correctness or deployment has been verified.
 
 ## 2. Evidence policy and review boundaries
 
@@ -32,7 +32,7 @@ Use these labels throughout the plan:
 - **Unverified lead:** source indicates a likely defect or limit whose runtime effect, scene reachability or severity was not tested.
 - **Recommendation:** proposed work, not a statement that a defect has already occurred.
 
-The current checkout is shallow (`git rev-parse --is-shallow-repository` returned `true`). No remote project-history recovery investigation was performed in this review; read-only GitHub API work was limited to research-resource metadata/tree inspection. No implementation, dependency install, asset download, repository clone, data mutation, cleanup, test fixture regeneration or source edit occurred during the audit. The only planned project-file update is this root `plan.md`.
+The current checkout is shallow (`git rev-parse --is-shallow-repository` returned `true`). No remote project-history recovery investigation was performed; read-only GitHub API work was limited to research-resource metadata/tree inspection. The initial source/resource audit was read-only. After the owner authorized continuation, Stage 1 installed dependencies in ignored `node_modules/`, built ignored bundles in `dist/`, and ran lint/typecheck/unit/E2E-smoke/network-simulation/dependency-audit checks. No game source, assets, package manifests/lockfile, tracked database, historical log or evidence file was changed; no asset was downloaded, test fixture regenerated or cleanup performed. The only tracked change in this continuation is the audit-plan update itself.
 
 The audit inspected the master brief, architecture, technical decisions, gameplay/netcode specifications, phase plans/reports, current client/server/simulation/engine/asset code, tests, output paths, license records and pinned research resources. It was not a line-by-line audit of every vendored file, a complete browser QA pass, a security penetration test, or a human playtest.
 
@@ -44,8 +44,8 @@ The product target remains the original brief: an original-identity, custom-engi
 |---|---|---|
 | Custom game engine and 3D rendering | `packages/engine/src/render/{device,renderer,scene,material}.ts`, GLB parser, animation, input and physics modules; `packages/client/src/main.ts` is an engine demo. | **Partial / source-confirmed:** meaningful custom runtime exists, but not the game’s integrated match path. No preview/device render was verified here. |
 | 3D basketball match with player, ball, court and animation | `packages/client/src/game/sandbox.ts` combines engine + simulation with a practice-dummy defender; `packages/client/src/bench.ts` is an animation/asset bench. `game.ts` uses Canvas 2D. | **Missing as an integrated product path.** A local sandbox is not a networked match, and the 2D match is not the requested 3D game. |
-| Basketball simulation and AI | `packages/sim/src/{match,player,ball,contact,defense,possession,shoot,rules,ai,game}.ts`; `packages/client/src/game/game.ts`. | **Substantial source foundation; behavior, feel, balance and determinism were not rerun.** Preserve and verify before changing constants. |
-| 1v1 online authority | `packages/server/src/net/{manager,room}.ts`, `packages/net/src/{protocol,client}.ts`; server owns a `Game`, accepts player intent and emits snapshots. | **Implemented in source; runtime status unverified.** No current two-client run or deployment claim is licensed by this review. |
+| Basketball simulation and AI | `packages/sim/src/{match,player,ball,contact,defense,possession,shoot,rules,ai,game}.ts`; `packages/client/src/game/game.ts`. | **Substantial source foundation; Stage 1 unit/golden/balance tests ran (see §8), but human feel and target-browser behavior remain unverified.** Preserve and verify before changing constants. |
+| 1v1 online authority | `packages/server/src/net/{manager,room}.ts`, `packages/net/src/{protocol,client}.ts`; server owns a `Game`, accepts player intent and emits snapshots. | **Source and headless network simulation exercised:** 9 impairment cells had 100% snapshot-hash convergence. The test harness omits key gates (F12); no browser/human match, full multiplayer acceptance or deployment is established. |
 | Prediction, reconciliation, interpolation and reconnect | `NetClient` supports sequence/ack fields, PING/PONG and a reconnect method; `NetGame` in `game.ts` applies snapshots. | **Source/spec mismatch leads remain** (F04–F05). The reconnect primitive is not wired into the game’s disconnect flow. |
 | Distinct shooting-race requirement | Public menu offers “SHOOTING RACE vs AI” (`public/game.html:137–140`). Server protocol/manager include `QUEUE_RACE`; `Room` applies rack/streak points over the shared `Game` (`room.ts:103–114,388–421`). | **Partial / needs product acceptance:** the current route exposes vs-AI, while the original requirement is a dedicated timed competition with multiple shot positions, retrieval and live opponent scoring. Confirm the intended format; do not assume the existing rack overlay satisfies it. |
 | Practice and AI | `game.ts` includes local practice/drill tracking; `packages/sim/src/ai.ts` implements AI; server supports AI modes. | **Source present; actual journeys and drill correctness not rerun.** |
@@ -135,6 +135,13 @@ Priority meanings: **P0** blocks an honest completion/release claim; **P1** is r
 - **Impact:** the source contains race scoring and a server queue path, but the current visible journey and shared match model do not establish the requested dedicated timed race with shot-position progression, smooth ball retrieval and live opponent feedback. This is a scope/acceptance gap, not a claim that race code is broken.
 - **Disposition:** owner-confirm the race format and acceptance criteria, then implement and test it with two independent clients. Preserve reusable rack/score logic if it fits; do not label the existing overlay as full completion without demonstrating the required journey.
 
+### F12 — Network-matrix “ALL GREEN” omits important gates
+
+- **Type:** verification/harness gap for a core multiplayer requirement; **P1**; **M**.
+- **Evidence:** the Stage 1 run of `npm run net:sim` completed nine impairment cells (30/80/150 ms × 0/2/5% loss, ±20 ms jitter) and wrote ignored output to `.r1-output/stage1-baseline/net/p5-netmatrix.json`. All cells report 100% snapshot hash convergence, zero hash misses and `finished: true`; the script exits 0 with `allGreen: true`. However, `packages/tools/src/net-sim.ts:455–470` hard-codes the summary's `violations` argument to `0`, does not store a measured violation count, and `allGreen` checks neither actual server violations nor `driftWorst`. The JSON records up to **454 pending inputs** in the 150 ms / 5% cell. The `finished` flag can also be inferred from room closure after more than 600 snapshots rather than an observed results snapshot. Per-client match accounting then double-adds its room-close fallback in at least two cells (`matchesB: 2` at 30 ms / 5% and 150 ms / 2%), even though this run exercised one room per cell.
+- **Impact:** this is a useful deterministic-client/WebSocket impairment smoke test, but its “ALL GREEN” label does not prove zero server violations or a bounded correction backlog; the inflated match count is misleading. This narrows the evidentiary value of the historical Phase 5/7 matrix claims; it does not establish a live-player failure.
+- **Disposition:** under Stage 4, make the harness sample actual server-side per-room violations, define and assert a meaningful backlog/drift budget, correct result accounting, and rerun. Preserve the raw matrix output and distinguish hash convergence from end-user playability.
+
 ## 5. Gameplay, UI, engine and network quality priorities
 
 ### Gameplay and simulation
@@ -193,7 +200,7 @@ No new repository was cloned, installed, downloaded or integrated. `.github-reso
 | [donmccurdy/glTF-Transform](https://github.com/donmccurdy/glTF-Transform) | Pinned `8e2a94a2616d293c4b503d0fb6a4b42e6ec7c62f`; MIT in local provenance; tooling is already declared. | Existing asset optimization/QC workflow. Validate output on the project’s skinned/quantized GLB fixtures before adopting any new transform. |
 | [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) | Pinned `f0a684f11ead064e176775c9b796f82a55910e92`; MIT in local provenance; decoder/tooling already represented in the project. | Meshopt encode/decode and size/performance research; do not remove decoder/fixture dependencies without a supported-format audit. |
 | [websockets/ws](https://github.com/websockets/ws) | Pinned `0cc9185755faa9b92b9efd566a8ee9f65fffd923`; MIT in local provenance; server dependency. | Existing transport. Use its official guidance for payload/backpressure/connection hardening; no replacement is justified without measurements. |
-| [microsoft/playwright](https://github.com/microsoft/playwright) / [vitest-dev/vitest](https://github.com/vitest-dev/vitest) | Already declared; upstream metadata reported Apache-2.0 / MIT and not archived at review time. | Appropriate existing E2E/unit infrastructure; absence from `node_modules` prevented use here. A passing historical report is not a current run. |
+| [microsoft/playwright](https://github.com/microsoft/playwright) / [vitest-dev/vitest](https://github.com/vitest-dev/vitest) | Already declared; upstream metadata reported Apache-2.0 / MIT and not archived at review time. Stage 1 installed the lockfile versions. | Vitest ran with current-tree failures; Playwright smoke was blocked by a missing Chromium binary. Historical reports remain historical, not current green runs. |
 | [KhronosGroup/glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) | Pinned `e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea`; per-model terms, no blanket license. The Box and DamagedHelmet fixture README/ledger record CC-BY 4.0. | Retain as conformance fixtures with attribution. Do not treat generic samples as basketball production assets. |
 | [dimforge/rapier](https://github.com/dimforge/rapier) | Apache-2.0 metadata; evaluated but not cloned per provenance. | Optional evaluation only if the project’s recorded physics stability trigger is actually met. Do not add a physics dependency pre-emptively. |
 | [guillaumeblanc/ozz-animation](https://github.com/guillaumeblanc/ozz-animation) | Pinned reference; local provenance records MIT license/header notice. GitHub top-level API metadata returned `NOASSERTION`. | Read-only animation/blending/IK reference. Review source/header notices before copying any implementation; it is not a drop-in TypeScript runtime. |
@@ -202,23 +209,25 @@ No new repository was cloned, installed, downloaded or integrated. `.github-reso
 
 ## 8. Verification performed and limitations
 
-Environment at review: Node `v22.22.3`, npm `10.9.8`; `node_modules/` absent; `tsc`, `eslint`, `vitest` and Playwright executables unavailable. No installation was performed.
+**Stage 1 execution update (2026-12-11):** the owner authorized proceeding with the plan. The declared toolchain was installed locally; lint, package typechecks, unit tests, build and a network simulation were attempted individually. The generated dependency/build/test artifacts are ignored (`node_modules/`, `dist/`, `.r1-output/`); no dependency manifest or lockfile was changed.
 
 | Command/check | Outcome | Interpretation |
 |---|---|---|
-| `git status --short --branch`, `git rev-parse HEAD`, `git rev-parse --is-shallow-repository`, `git ls-files` | Initial worktree clean on `arena/b97876c3-dunk-dynasty`; HEAD `a5a81b5c4b1529bf1324ffed65ab89522b1eefe6`; shallow=true; 2,331 tracked paths. | Current checkout identity, not a claim about remote history. |
-| `npm test` | Exit 127: `vitest: not found`. | No unit tests executed. |
-| `npm run typecheck` | Exit 127: `tsc: not found`. | No TypeScript diagnostics obtained. |
-| `npm run lint` | Exit 127: `eslint: not found`. | No lint results obtained. |
-| `npm run build` | Exit 1: Node `ERR_MODULE_NOT_FOUND`, package `esbuild` missing from `scripts/build.mjs`. `dist/` remained absent. | Build did not start; no bundle was created. |
-| `npm run e2e` | Exit 127: `playwright: not found`. | No browser tests executed. |
-| `npm run ci`, `npm run net:sim`, `npm run net:soak` | Not run. | They require missing tooling; net simulation/soak also writes results. No real server/client/network test was performed. |
-| Source path/reference checks | Confirmed missing P6/P7 modules, route separation, current fixed-RTT/PONG behavior, cleanup output paths and cited dependencies. | Static evidence only; see F01–F11. |
-| SHA-256 census | Completed read-only; counts and path examples recorded in §6. | Exact duplicate bytes only; not a deletion plan. |
-| GitHub resource/API checks | Read-only metadata/search/tree requests only; no asset/repository download. | License/search conclusions are limited; per-asset licenses must be checked at acquisition time. |
-| Browser, GPU, visual, accessibility, playtest, persistence, security, deployment | Not run. | No presentation, performance, gameplay feel, profile DB, exploitability or public deployment claim is made. |
+| Checkout identity | Branch `arena/b97876c3-dunk-dynasty`; starting HEAD `a5a81b5c4b1529bf1324ffed65ab89522b1eefe6`; shallow=true; 2,331 tracked paths; worktree clean before this Stage 1 documentation update. | Does not establish remote-history completeness. |
+| `npm ci` | Successful with `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm_config_nodedir=/usr/local npm_config_build_from_source=true npm ci`; installed 364 packages from the lockfile and compiled `better-sqlite3` using local Node headers. A default attempt first failed certificate verification for the prebuild and then tried to fetch Node headers from `nodejs.org`. | Browser download was intentionally skipped; no `package.json`/`package-lock.json` edits. This sandbox’s local-header build path is reproducible only where `/usr/local/include/node` exists. |
+| `npm run lint` | **PASS**, exit 0 (`eslint packages tests --max-warnings=0`). | Static lint only. |
+| `npm run typecheck` | **FAIL**, exit 2 in the final `tsconfig.tests.json` project; engine, client, server, sim, net and tools package typechecks completed before it. The test project reports absent `progression`, `profiles`, `settings-store`, `ui`, `theme`, `sfx` and `p7` modules; missing `duckEnvelope`, `panFor` and `distanceGain` audio exports; absent `Room.rttProbe()`; plus downstream implicit/unknown-type errors. | Confirms F01/F03 and the Phase 7 net-feel gap; do not “fix” this by removing tests. |
+| `npm test` | **PARTIAL/FAIL**, exit 1: 30/34 test files pass; 227/231 tests pass. Three suites fail to load missing P6/P7 modules; `p7-netfeel.test.ts` has 4/5 tests fail (`Room.rttProbe`/server probe absent). Core simulation, golden trajectories, asset pipeline, animation, production-boundary and protocol/security tests passed in this run. | Fresh current-tree evidence, not a full green suite. The test totals are from Vitest 3.2.7. |
+| `npm run build` | **PASS**, exit 0. Built `app.js`, `server/index.js`, `game.js`, `bench.js` and `sandbox.js` (plus source maps) under ignored `dist/`. | Bundling succeeds; it does not typecheck the test project or prove browser/runtime behavior. The main game remains the 2D path. |
+| Playwright smoke (`tests/e2e/smoke.spec.ts`, one test, retries disabled) | **BLOCKED**, exit 1 before test code: expected Chromium binary `/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome` is absent. Output was isolated under `.r1-output/stage1-baseline/`. | The browser download was skipped; this is an environment blocker, not a product test failure. The full E2E suite, browser/GPU preview and visual playtest were not run. |
+| `DD_TEST_OUTPUT="$PWD/.r1-output/stage1-baseline" npm run net:sim` | Script exits 0 and reports `matrix ALL GREEN`; nine impairment cells completed. Each reports 100% hash convergence, zero hash misses and `finished: true`; measured RTT 39–311 ms; `driftWorst` ranges 7–454 pending inputs. The 150 ms / 5% loss cell has `driftWorst: 454`; two cells report `matchesB: 2` for a one-room test. Raw JSON: `.r1-output/stage1-baseline/net/p5-netmatrix.json`. | Useful two-client simulated WebSocket evidence, **not** a browser/human test and not a full Stage 4 gate. The “0 violations” summary is hard-coded and the ALL GREEN predicate omits backlog limits; see F12. |
+| `npm audit` / `npm audit --omit=dev` | Full tree: 8 findings (5 moderate, 3 critical), in dev tooling including Vitest/Tinypool and transitive CLI/glob/cross-spawn dependencies. Production-only audit: **0** findings. | No automatic fix applied; suggested changes include semver-major toolchain changes and need compatibility review. This is not a claim of zero risk in a development environment. |
+| `npm run ci`, `npm run net:soak`, profile smoke, database migration | Not run. | CI would stop at the known typecheck failure; the 30-minute soak remains a later Stage 4 task. The Phase 6 smoke script deletes tracked `data/dd-smoke.sqlite*`; it was deliberately not run. |
+| Source/path checks and SHA-256 census | Confirmed current route separation, missing P6/P7 modules, fixed server RTT/PONG handling, cleanup dependencies and duplicate counts in §§3–6. | Static evidence; no deletion or data migration. |
+| GitHub resource/API checks | Read-only metadata/search/tree inspection; no asset/repository download. | Per-asset licensing must be checked at acquisition time. |
+| Browser/GPU visuals, accessibility, human gameplay feel, persistent profile behavior, security penetration and deployment | Not verified. | No performance, fun, user-experience, account, exploitability or deployed-service claim is made. |
 
-Historical `logs/*`, `evidence/*`, `docs/phase-reports/*` and completion reports are preserved as context but are not counted as current passes. `playwright.config.ts` directs default E2E output to ignored `.r1-output/`; several older scripts write into tracked `logs/`, and the golden-physics suite has an explicit regeneration mode. Future verification must use disposable output paths and must not run the destructive Phase 6 smoke script against retained data.
+Historical `logs/*`, `evidence/*`, `docs/phase-reports/*` and completion reports are context, not current passes. `playwright.config.ts` directs default E2E output to ignored `.r1-output/`; older scripts can write into tracked `logs/`, and the golden-physics suite has an explicit regeneration mode. This Stage 1 run kept new generated output in ignored directories and did not modify tracked databases, logs, evidence, assets or package manifests.
 
 ## 9. Priority and effort summary
 
@@ -228,6 +237,7 @@ Historical `logs/*`, `evidence/*`, `docs/phase-reports/*` and completion reports
 | **P1** | Integrate the custom 3D renderer with the simulation/multiplayer match (F02). | XL | Core vision is a 3D basketball game, not a 2D canvas match plus separate demos. |
 | **P1** | Rebuild missing profile/progression/customization/settings/audio/UI behavior (F03). | XL | Phase 6 requirements are not implemented in the inspected client/server paths. |
 | **P1** | Correct and verify snapshot/ack/interpolation/reconnect/lag-compensation contracts (F04–F06). | L | Multiplayer is a core feature; source-level concurrency/timing paths need authoritative tests. |
+| **P1** | Repair the network-matrix evidence gates and investigate the measured 454-input backlog (F12). | M | The current matrix exits green without measuring server violations or gating backlog. |
 | **P1** | Validate the renderer fallback texture before relying on the 3D path (F07). | S/M | Likely validation error when the renderer fallback is used; not runtime verified. |
 | **P1** | Define and implement the required distinct timed Shooting Race (F11). | L | Current server scoring overlay and visible vs-AI entry do not establish the requested race journey. |
 | **P2** | Capacity/culling/allocation/device-loss/resource lifecycle and runtime integrity improvements (F08–F09). | M/L | Address based on actual scene counts and device profiles, not guesses. |
@@ -240,7 +250,7 @@ Optional unless separately approved: accounts/OAuth, seasons/large social system
 
 **Sequence:** `Stage 1 → (Stage 2 || Stage 3) → Stage 4 (after Stage 3) → Stage 5 (after Stages 2–4) → Stage 6 (after Stages 4–5) → Stage 7 (after Stages 5–6) → Stage 8 (after Stages 1–7 and owner review).`
 
-Stages 2 and 3 can proceed in parallel after Stage 1 if separately authorized; Stage 5 is the first gate that requires both the engine/content path and stable simulation/network contracts.
+Stages 2 and 3 can proceed in parallel from the Stage 1 baseline. The owner has authorized continuing; Stage 2 still awaits the supported browser/device and WebGPU/fallback decision in §11. Stage 5 is the first gate requiring both the engine/content path and stable simulation/network contracts.
 
 | Stage | Maps to original phases | Priority / effort | Dependencies |
 |---|---|---|---|
@@ -256,9 +266,10 @@ Stages 2 and 3 can proceed in parallel after Stage 1 if separately authorized; S
 ### Stage 1 — Current-tree baseline and requirement reconciliation
 
 - **Objective:** create an honest, repeatable baseline from this branch; reconcile the current code, tests, reports and source paths before changing behavior.
-- **Work proposal:** once implementation is explicitly authorized, provision the declared toolchain in an isolated environment, record exact versions and commands, run typecheck/lint/unit/build/E2E individually, capture all failures, and map each failing P6/P7 import to a real requirement. Keep fixtures/reports/data protected; direct generated output to ignored disposable directories; do not run scripts that overwrite tracked logs, regenerate golden fixtures or delete `data/dd-smoke.sqlite*` without a separate plan.
+- **Work proposal:** provision the declared toolchain in an isolated environment, record exact versions and commands, run typecheck/lint/unit/build/E2E individually, capture all failures, and map each failing P6/P7 import to a real requirement. Keep fixtures/reports/data protected; direct generated output to ignored disposable directories; do not run scripts that overwrite tracked logs, regenerate golden fixtures or delete `data/dd-smoke.sqlite*` without a separate plan.
 - **Acceptance gate:** exact current failures are reproducible from a clean checkout; missing tests are neither deleted nor represented as passing; no historical evidence/database changes; Phase 6/7 claims are marked VERIFIED/PARTIAL/NOT-VERIFIED based on current source and actual runs.
-- **Deliverable:** baseline matrix, dependency/output plan and owner-approved prioritized implementation scope. This plan itself does not authorize dependency installation.
+- **Deliverable:** baseline matrix, dependency/output plan and owner-approved prioritized implementation scope. The owner authorized proceeding with the plan; target-browser, race-format and identity decisions in §11 remain due before their dependent stages.
+- **Execution status (2026-12-11): PARTIAL.** Dependencies, lint, typecheck, unit, build and a nine-cell network simulation were run; E2E is blocked by the missing Chromium binary. Results and the required follow-up on the network harness are recorded in §8 and F12. No implementation work has started.
 
 ### Stage 2 — WebGPU runtime and licensed 3D asset-pipeline gate
 
@@ -277,7 +288,7 @@ Stages 2 and 3 can proceed in parallel after Stage 1 if separately authorized; S
 ### Stage 4 — Authoritative multiplayer correctness and recovery
 
 - **Objective:** make online 1v1 predictable, fair and recoverable before binding it to production 3D presentation.
-- **Work proposal:** resolve F04–F06: authoritative remote interpolation samples, ACK/sequence reconciliation, exactly-once input edges, measured per-seat RTT, unit-correct bounded rewind, block/steal history contract, reconnect client UX, queue/private room lifecycle and protocol compatibility. Preserve server-owned outcomes and source-level origin/frame/rate/token controls; add privacy-safe tick/correction/RTT telemetry. Determine whether a dedicated race queue shares infrastructure but not 1v1 possession/rules.
+- **Work proposal:** resolve F04–F06 and F12: authoritative remote interpolation samples, ACK/sequence reconciliation, exactly-once input edges, measured per-seat RTT, unit-correct bounded rewind, block/steal history contract, reconnect client UX, queue/private room lifecycle and protocol compatibility. Repair the network-simulation harness to measure actual room violations, gate reconciliation backlog and avoid double-counting match completion. Preserve server-owned outcomes and source-level origin/frame/rate/token controls; add privacy-safe tick/correction/RTT telemetry. Determine whether a dedicated race queue shares infrastructure but not 1v1 possession/rules.
 - **Acceptance gate:** two independent clients complete actual matches through real input; impairment matrix includes latency, jitter, asymmetric delays, loss/reorder, hitch and disconnect/rejoin; no unexplained hash/correction drift; malformed/flooded clients do not break unrelated rooms; forfeit/timeout/reconnect produces one consistent result. Source-only harness hashes are not enough.
 - **Dependency:** Stage 1 and stable Stage 3 simulation API.
 
@@ -318,6 +329,8 @@ Stages 2 and 3 can proceed in parallel after Stage 1 if separately authorized; S
 5. Is keyboard-only acceptable for the first desktop release, or are controller/touch required?
 6. Which unreferenced generated diagnostics (especially browser crash dumps and duplicate logs) may be excluded from future source snapshots? Historical reports, licenses and database evidence remain protected until explicitly reviewed.
 
-## 12. Stop condition
+## 12. Current continuation gate
 
-This document is a renovation proposal based on the current checkout. It is not authorization for fixes, refactors, installs, asset acquisition, cleanup, test regeneration, database access/migration or release work. The source-level leads marked unverified require later authorized tests. **Stop here for owner review; do not begin original Phase 8.**
+The owner has approved staged continuation. Stage 1’s baseline is captured but partial because the Chromium binary needed for browser E2E is absent; Stage 2 cannot be accepted until a supported browser/device target and WebGPU/fallback policy are selected. A live preview is running: `/` is the current 2D match and `/dev-engine.html` is the separate 3D engine demo. Stage 3’s simulation unit/golden/balance checks passed, but the human/browser journey remains unverified.
+
+Continue in dependency order after resolving the Stage 2 target decision. This is not permission to bypass the explicit cleanup, licensing, database safeguards or acceptance gates in this plan. **Original Phase 8 remains unstarted and must wait until Stages 1–7 are complete and reviewed, with a separate release-readiness go/no-go.**
