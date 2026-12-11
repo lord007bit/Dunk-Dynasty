@@ -1,0 +1,95 @@
+name: Windows desktop runtime smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/desktop-windows-smoke.yml'
+      - 'desktop/**'
+      - 'packages/client/src/game/game.ts'
+      - 'public/game.html'
+      - 'scripts/build.mjs'
+      - 'scripts/desktop-*'
+      - 'tests/e2e/desktop-offline.spec.ts'
+      - 'playwright.desktop.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+  push:
+    paths:
+      - '.github/workflows/desktop-windows-smoke.yml'
+      - 'desktop/**'
+      - 'packages/client/src/game/game.ts'
+      - 'public/game.html'
+      - 'scripts/build.mjs'
+      - 'scripts/desktop-*'
+      - 'tests/e2e/desktop-offline.spec.ts'
+      - 'playwright.desktop.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runtime-smoke:
+    # Windows Server 2022 is a CI runtime check, not a substitute for testing a retail Windows 10 GPU.
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.3
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Install the pinned Electron runtime
+        run: npm run electron:install
+
+      - name: Run desktop shell and licensed asset-pipeline tests
+        run: npm run test:desktop
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Run static-only browser diagnostic
+        run: npm run e2e:desktop
+
+      - name: Launch source Electron and audit offline runtime requests
+        run: npm run test:desktop-electron
+
+      - name: Build x64 NSIS smoke installer
+        run: npm run package:desktop:win
+
+      - name: Launch packaged Electron and audit offline runtime requests
+        shell: pwsh
+        run: |
+          $env:DD_DESKTOP_ELECTRON_EXECUTABLE = (Resolve-Path '.r1-output/desktop-release/win-unpacked/Dunk Dynasty.exe').Path
+          npm run test:desktop-electron
+
+      - name: Preserve Windows installer smoke artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-nsis-smoke-installer
+          path: .r1-output/desktop-release/Dunk-Dynasty-0.0.0-x64.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve runtime egress audit log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-desktop-egress-audit
+          path: .r1-output/desktop-runtime/blocked-external-origins.log
+          if-no-files-found: warn
+          retention-days: 14

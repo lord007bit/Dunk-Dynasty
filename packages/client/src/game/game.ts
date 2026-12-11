@@ -26,6 +26,12 @@ import {
   type WelcomeInfo, type SnapshotFrame,
 } from '@dd/net';
 
+declare const __DD_OFFLINE_BUILD__: boolean;
+declare global {
+  interface Window { __DD_DESKTOP__?: { offline: boolean; runtime: string } }
+}
+const OFFLINE_RUNTIME = __DD_OFFLINE_BUILD__ || window.__DD_DESKTOP__?.offline === true || document.body.dataset.ddRuntime === 'electron-offline';
+
 const canvas = document.getElementById('c') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
 
@@ -416,6 +422,7 @@ document.getElementById('resetPractice')?.addEventListener('click', () => {
   localStorage.removeItem(PRACTICE_KEY); practiceTracker.reset(); setNetStatus('Practice milestones reset.');
 });
 function connectNet(helloMode: number, status: string, code?: string): void {
+  if (__DD_OFFLINE_BUILD__ || OFFLINE_RUNTIME) return;
   const old = netCtl; netCtl = null; old?.close();
   netCtl = new NetGame(); cancelQueueBtn.hidden = false;
   netCtl.connect(helloMode, code); setNetStatus(status);
@@ -776,6 +783,11 @@ hooks.autopilot = (on) => {
   return false;
 };
 hooks.net = (action, code) => {
+  if (__DD_OFFLINE_BUILD__) {
+    if (action === 'practice') { (document.getElementById('practice') as HTMLButtonElement).click(); return true; }
+    return false;
+  }
+  if (OFFLINE_RUNTIME) return false;
   if (action === 'queue') { netCtl = new NetGame(); netCtl.connect(HELLO_MODE.QUEUE_1V1); setNetStatus('queueing 1v1…'); return true; }
   if (action === 'race') { netCtl = new NetGame(); netCtl.connect(HELLO_MODE.VS_AI_RACE); setNetStatus('starting shooting race vs AI…'); return true; }
   if (action === 'practice') { (document.getElementById('practice') as HTMLButtonElement).click(); return true; }
