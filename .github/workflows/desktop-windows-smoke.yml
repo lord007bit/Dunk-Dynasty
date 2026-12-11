@@ -96,6 +96,29 @@ jobs:
           $env:DD_DESKTOP_ELECTRON_EXECUTABLE = (Resolve-Path '.r1-output/desktop-release/win-unpacked/Dunk Dynasty.exe').Path
           npm run test:desktop-electron
 
+      - name: Install, launch, and uninstall the NSIS package
+        shell: pwsh
+        run: |
+          $installer = (Resolve-Path '.r1-output/desktop-release/Dunk-Dynasty-0.0.0-x64.exe').Path
+          $installRoot = Join-Path $env:RUNNER_TEMP 'DunkDynastyInstall'
+          $installedApp = Join-Path $installRoot 'Dunk Dynasty.exe'
+          $uninstaller = Join-Path $installRoot 'Uninstall Dunk Dynasty.exe'
+          Remove-Item -Recurse -Force $installRoot -ErrorAction SilentlyContinue
+          try {
+            $install = Start-Process -FilePath $installer -ArgumentList @('/S', "/D=$installRoot") -Wait -PassThru
+            if ($install.ExitCode -ne 0) { throw "NSIS install exited with code $($install.ExitCode)" }
+            if (-not (Test-Path $installedApp)) { throw "installed executable missing: $installedApp" }
+            $env:DD_DESKTOP_ELECTRON_EXECUTABLE = $installedApp
+            npm run test:desktop-electron
+            if ($LASTEXITCODE -ne 0) { throw "installed Electron smoke exited with code $LASTEXITCODE" }
+          } finally {
+            if (Test-Path $uninstaller) {
+              $remove = Start-Process -FilePath $uninstaller -ArgumentList '/S' -Wait -PassThru
+              if ($remove.ExitCode -ne 0) { throw "NSIS uninstall exited with code $($remove.ExitCode)" }
+            }
+          }
+          if (Test-Path $installedApp) { throw 'NSIS uninstall left the application executable installed' }
+
       - name: Preserve Windows installer smoke artifact
         if: success()
         uses: actions/upload-artifact@v4
