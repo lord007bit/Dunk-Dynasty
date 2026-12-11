@@ -56,7 +56,27 @@ jobs:
         run: npm run electron:install
 
       - name: Run desktop shell and licensed asset-pipeline tests
-        run: npm run test:desktop
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force '.r1-output/desktop-runtime' | Out-Null
+          npm run test:desktop *>&1 | Tee-Object -FilePath '.r1-output/desktop-runtime/desktop-tests.log'
+          $testExitCode = $LASTEXITCODE
+          if ($testExitCode -ne 0) {
+            $tail = (Get-Content '.r1-output/desktop-runtime/desktop-tests.log' -Tail 60) -join "`n"
+            $escaped = $tail -replace '%', '%25' -replace '\r', '%0D' -replace '\n', '%0A'
+            Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "Desktop packaging tests failed with exit code $testExitCode.`n$tail"
+            Write-Output "::error title=Desktop packaging tests failed::$escaped"
+          }
+          exit $testExitCode
+
+      - name: Preserve desktop test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-desktop-test-log
+          path: .r1-output/desktop-runtime/desktop-tests.log
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Install Playwright Chromium
         run: npx playwright install chromium
