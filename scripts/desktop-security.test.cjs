@@ -12,7 +12,7 @@ const {
   resolveLocalPath,
 } = require('../desktop/security.cjs');
 
-const rendererRoot = path.join(path.sep, 'app', 'dist', 'desktop', 'app');
+const rendererRoot = path.resolve(path.sep, 'app', 'dist', 'desktop', 'app');
 
 test('only the exact local app origin is considered internal', () => {
   assert.equal(isAllowedAppUrl(APP_URL), true);
