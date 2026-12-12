@@ -17,7 +17,13 @@ export default defineConfig({
     screenshot: 'off',
     launchOptions: {
       ...(process.env.DD_CHROMIUM_PATH ? { executablePath: process.env.DD_CHROMIUM_PATH } : {}),
-      args: ['--no-sandbox', '--disable-dev-shm-usage'],
+      args: [
+        '--no-sandbox', '--disable-dev-shm-usage',
+        ...(process.platform === 'linux' ? [
+          '--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-vulkan=swiftshader',
+          '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+        ] : []),
+      ],
     },
   },
   webServer: {

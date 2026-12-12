@@ -31,9 +31,10 @@ test('staged Electron app is a minimal, renderer-only offline package', () => {
   assert.deepEqual(fs.readdirSync(stage).sort(), ['desktop', 'dist', 'package.json']);
   assert.deepEqual(fs.readdirSync(path.join(stage, 'desktop')).sort(), ['main.cjs', 'preload.cjs', 'security.cjs']);
   const packagedRenderer = path.join(stage, 'dist', 'desktop', 'app');
-  assert.deepEqual(fs.readdirSync(packagedRenderer).sort(), ['assets', 'game.js', 'index.html']);
+  assert.deepEqual(fs.readdirSync(packagedRenderer).sort(), ['assets', 'engine-smoke.html', 'engine-smoke.js', 'game.js', 'index.html', 'third-party-notices.html']);
   assert.equal(fs.existsSync(path.join(packagedRenderer, 'assets', 'manifest.json')), true);
   assert.equal(fs.existsSync(path.join(packagedRenderer, 'assets', 'licenses.json')), true);
+  assert.equal(fs.existsSync(path.join(packagedRenderer, 'third-party-notices.html')), true);
   assert.equal(fs.existsSync(path.join(stage, 'dist', 'server')), false);
   assert.equal(fs.existsSync(path.join(stage, 'packages', 'server')), false);
   assert.equal(fs.existsSync(path.join(stage, 'node_modules')), false);

@@ -2,8 +2,8 @@
 import { test, expect } from '@playwright/test';
 
 test('audio unlocks on gesture and plays the fixture beep', async ({ page }) => {
-  await page.goto('/');
-  await page.waitForSelector('body[data-boot="ok-webgpu"], body[data-boot="ok-no-webgpu"]', { timeout: 30000 });
+  await page.goto('/dev-engine.html');
+  await page.waitForSelector('body[data-boot="ok-webgpu"], body[data-boot="ok-webgl2"], body[data-boot="ok-no-renderer"]', { timeout: 30000 });
   // gesture: click (pointerdown listener unlocks AudioContext)
   await page.click('body');
   await page.waitForFunction(() => {

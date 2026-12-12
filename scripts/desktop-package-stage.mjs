@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RENDERER = path.join(ROOT, 'dist', 'desktop', 'app');
 const STAGE = path.join(ROOT, '.r1-output', 'desktop-package');
-const REQUIRED_RENDERER_FILES = ['assets', 'game.js', 'index.html'];
+const REQUIRED_RENDERER_FILES = ['assets', 'engine-smoke.html', 'engine-smoke.js', 'game.js', 'index.html', 'third-party-notices.html'];
 const RUNTIME_FILES = ['main.cjs', 'preload.cjs', 'security.cjs'];
 
 if (!fs.existsSync(path.join(RENDERER, 'index.html'))) {

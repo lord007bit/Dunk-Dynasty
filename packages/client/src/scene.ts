@@ -1,8 +1,8 @@
 /** Phase-1 engine test scene: procedural geometry + imported GLB assets, deliberate lighting. */
 
 import {
-  Scene, SceneNode, Renderer, MaterialInstance, MaterialFactory,
-  makePlane, makeBox, makeSphere, makeCapsule, makeCylinder, GlbDocument, GlbPrimitive, MeshHandle,
+  Scene, SceneNode, type RenderBackend, type MaterialInstance, type MaterialFactoryLike, type GPUMesh, WebGL2Renderer,
+  makePlane, makeBox, makeSphere, makeCapsule, makeCylinder, type GlbDocument, type GlbPrimitive, type MeshHandle,
 } from '@dd/engine';
 
 export interface SceneRefs {
@@ -32,7 +32,7 @@ function interleave(p: GlbPrimitive): { vertices: Float32Array; indices: Uint32A
 }
 
 function addMesh(
-  renderer: Renderer, scene: Scene, name: string, vertices: Float32Array, indices: Uint32Array,
+  renderer: RenderBackend, scene: Scene, name: string, vertices: Float32Array, indices: Uint32Array,
   material: MaterialInstance, parent: SceneNode, castShadow = true,
 ): { node: SceneNode; handle: MeshHandle } {
   const handle = renderer.createMesh(name, { vertices, indices });
@@ -41,9 +41,22 @@ function addMesh(
   return { node, handle };
 }
 
+/** Re-upload retained GPU mesh CPU data after a WebGPU device loss into the WebGL2 backend. */
+export function migrateSceneMeshesToWebGL(scene: Scene, renderer: WebGL2Renderer): void {
+  for (const renderable of scene.renderables) {
+    const previous = renderable.mesh as MeshHandle & Partial<GPUMesh>;
+    if (!previous.cpuVertices || !previous.cpuIndices) throw new Error(`mesh ${previous.id} has no retained CPU data for fallback`);
+    const geometry = { vertices: previous.cpuVertices, indices: previous.cpuIndices };
+    renderable.mesh = previous.cpuSkinPacked
+      ? renderer.createSkinnedMesh(previous.id, geometry, previous.cpuSkinPacked)
+      : renderer.createMesh(previous.id, geometry);
+    renderer.attachMaterial(renderable.material);
+  }
+}
+
 export function buildScene(
   scene: Scene,
-  renderer: Renderer,
+  renderer: RenderBackend,
   mats: {
     ground: MaterialInstance; metal: MaterialInstance; rough: MaterialInstance;
     accent: MaterialInstance; pedestal: MaterialInstance; helmet: MaterialInstance; box: MaterialInstance;
@@ -121,7 +134,7 @@ export interface SceneMaterials {
   accent: MaterialInstance; pedestal: MaterialInstance; helmet: MaterialInstance; box: MaterialInstance;
 }
 
-export function materialsFor(renderer: Renderer, factory: MaterialFactory, images: { helmetBase: ImageBitmap | null; boxBase: ImageBitmap | null }, boxColor?: [number, number, number, number]): SceneMaterials {
+export function materialsFor(renderer: RenderBackend, factory: MaterialFactoryLike, images: { helmetBase: ImageBitmap | null; boxBase: ImageBitmap | null }, boxColor?: [number, number, number, number]): SceneMaterials {
   const ground = factory.fromImageData('ground-checker', factory.makeChecker(512, 512, 8, [0.78,0.78,0.76], [0.30,0.32,0.35]), { uvScale: 2, roughness: 0.55, metallic: 0.0 });
   const metal = factory.fromParams('sphere-metal', { baseColor: [0.95, 0.62, 0.25, 1], metallic: 0.95, roughness: 0.18 });
   const rough = factory.fromParams('sphere-rough', { baseColor: [0.28, 0.44, 0.86, 1], metallic: 0.02, roughness: 0.85 });

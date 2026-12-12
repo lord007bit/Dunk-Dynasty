@@ -12,7 +12,7 @@ export class DirectionalLight {
   groundColor: Vec3 = v3(0.16, 0.14, 0.12);
   ambientIntensity = 0.5;
 
-  /** shadow fit */
+  /** WebGPU 0..1-depth shadow fit; the current WebGL2 fallback deliberately does not consume it. */
   shadowCenter: Vec3 = v3(0, 0.8, 0);
   shadowRadius = 8;
   readonly viewProj: Mat4;

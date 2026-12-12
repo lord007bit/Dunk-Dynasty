@@ -16,6 +16,7 @@ export default defineConfig({
     screenshot: 'off',
     channel: 'chromium',
     launchOptions: {
+      ...(process.env.DD_CHROMIUM_PATH ? { executablePath: process.env.DD_CHROMIUM_PATH } : {}),
       // G1-verified flags: enable WebGPU over SwiftShader Vulkan in headless Linux
       args: [
         '--enable-unsafe-webgpu',

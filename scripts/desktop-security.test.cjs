@@ -50,5 +50,6 @@ test('renderer static assets get explicit content types', () => {
   assert.equal(mimeTypeFor('index.html'), 'text/html; charset=utf-8');
   assert.equal(mimeTypeFor('game.js'), 'text/javascript; charset=utf-8');
   assert.equal(mimeTypeFor('assets/models/player.glb'), 'model/gltf-binary');
+  assert.equal(mimeTypeFor('assets/legal/ELECTRON-LICENSE.txt'), 'text/plain; charset=utf-8');
   assert.equal(mimeTypeFor('assets/unknown.bin'), 'application/octet-stream');
 });

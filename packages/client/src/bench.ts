@@ -7,9 +7,10 @@ import {
   Scene, Renderer, Camera, DirectionalLight, Stats, Logger,
   parseGlb, Animator, glbPrimitiveGeometry,
   makePlane, makeBox, makeCylinder, makeTorus, makeSphere,
-  MaterialInstance,
+  MaterialInstance, type RenderBackend, type SkinBinding,
 } from '@dd/engine';
 import { BENCH_CONSTANTS } from './benchConstants';
+import { createRendererWithFallback, requestedRendererPreference } from './renderer-backend';
 
 /** court/hoop/ball constants (mirror of planned sim constants — single source lands in packages/sim in P3) */
 
@@ -28,7 +29,7 @@ interface Bench {
   follow: (i: number) => number;
 }
 
-const canvas = document.getElementById('c') as HTMLCanvasElement;
+let canvas = document.getElementById('c') as HTMLCanvasElement;
 canvas.width = 1280; canvas.height = 760;
 
 const stats = new Stats();
@@ -188,7 +189,19 @@ async function makeCrowdTexture(): Promise<ImageBitmap> {
 }
 
 async function boot(): Promise<void> {
-  const renderer = await Renderer.create(canvas, { scene, camera, light, stats, logger });
+  const selection = await createRendererWithFallback(
+    canvas,
+    { scene, camera, light, stats, logger },
+    () => {
+      const replacement = canvas.cloneNode(false) as HTMLCanvasElement;
+      replacement.width = canvas.width; replacement.height = canvas.height;
+      canvas.replaceWith(replacement); canvas = replacement;
+      return replacement;
+    },
+    requestedRendererPreference(),
+  );
+  const renderer: RenderBackend = selection.renderer;
+  canvas = selection.canvas;
   renderer.resize(canvas.width, canvas.height);
   const onResize = () => { canvas.width = innerWidth; canvas.height = innerHeight; renderer.resize(canvas.width, canvas.height); };
   addEventListener('resize', onResize);
@@ -382,7 +395,7 @@ async function boot(): Promise<void> {
     { url: '/assets/models/ual-mannequin.glb', clip: 'Idle_Loop', mat: jerseyMat, pos: [-1.7, -0.4], yaw: 0.4 },
     { url: '/assets/models/ual-mannequin.glb', clip: 'Jog_Fwd_Loop', mat: jerseyMat2, pos: [0.9, -2.1], yaw: -2.4 },
   ];
-  const loadedAnimators: Array<{ anim: Animator; name: string; playing: boolean; skins: Array<{ dirty: boolean }> }> = [];
+  const loadedAnimators: Array<{ anim: Animator; name: string; playing: boolean; skins: SkinBinding[] }> = [];
   const charNodes: Array<ReturnType<Scene['node']>> = [];
   let charIndex = 0;
   for (const def of charDefs) {
@@ -405,25 +418,24 @@ async function boot(): Promise<void> {
     ]));
     const animator = new Animator(doc);
     animator.play(def.clip, true);
-    const skins: Array<{ dirty: boolean }> = [];
+    const skins: SkinBinding[] = [];
     loadedAnimators.push({ anim: animator, name: `char${charIndex}`, playing: true, skins });
-    let skinShared: { buffer: GPUBuffer; data: Float32Array<ArrayBuffer>; dirty: boolean } | null = null;
+    let skinShared: SkinBinding | null = null;
     for (let pi = 0; pi < doc.meshes[0].primitives.length; pi++) {
       const prim = doc.meshes[0].primitives[pi];
       const { geom, skinPacked } = glbPrimitiveGeometry(prim);
       const mat = def.mat;
       const mesh = skinPacked
-        ? renderer.meshes.createSkinned(`c${charIndex}p${pi}`, geom.vertices as unknown as Float32Array<ArrayBuffer>, geom.indices as unknown as Uint32Array<ArrayBuffer>, skinPacked)
+        ? renderer.createSkinnedMesh(`c${charIndex}p${pi}`, geom, skinPacked)
         : renderer.createMesh(`c${charIndex}p${pi}`, geom);
       renderer.attachMaterial(mat);
       const node = scene.node(`c${charIndex}m${pi}`, placement);
       if (skinPacked && animator.jointMatrices) {
         if (!skinShared) {
-          skinShared = {
-            buffer: renderer.device.createBuffer({ size: animator.jointMatrices.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | GPUBufferUsage.COPY_SRC, label: `joints${charIndex}` }),
-            data: animator.jointMatrices as unknown as Float32Array<ArrayBuffer>,
-            dirty: true,
-          };
+          skinShared = renderer.createSkinBinding(
+            animator.jointMatrices as unknown as Float32Array<ArrayBuffer>,
+            `joints${charIndex}`,
+          );
         }
         scene.add({ node, mesh, material: mat, castShadow: true, skinBinding: skinShared });
         skins.push(skinShared);
@@ -460,7 +472,11 @@ async function boot(): Promise<void> {
   (bench as unknown as { dumpJoints: (i: number) => Promise<unknown> }).dumpJoints = (i: number) => {
     const a = loadedAnimators[i];
     if (!a?.skins[0]) return Promise.resolve({ error: 'no skin' });
-    const buf = (a.skins[0] as unknown as { buffer: GPUBuffer }).buffer;
+    const binding = a.skins[0];
+    if (!(renderer instanceof Renderer) || !binding.buffer) {
+      return Promise.resolve({ error: 'GPU joint-buffer diagnostics require WebGPU', backend: renderer.deviceLabel });
+    }
+    const buf = binding.buffer;
     const dev = renderer.device;
     const staging = dev.createBuffer({ size: buf.size, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
     const enc = dev.createCommandEncoder();

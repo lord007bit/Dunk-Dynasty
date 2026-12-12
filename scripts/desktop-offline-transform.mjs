@@ -72,13 +72,63 @@ export function createDesktopOfflineGameSource(source, fileName = 'game.ts') {
   }
 }
 
+export function createDesktopOfflineEngineSource(source, fileName = 'main.ts') {
+  const sourceFile = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const transformer = (context) => {
+    const visit = (node) => {
+      if (
+        ts.isImportDeclaration(node)
+        && ts.isStringLiteral(node.moduleSpecifier)
+        && node.moduleSpecifier.text === './netdiagnostics'
+      ) return undefined;
+      if (ts.isIfStatement(node) && node.expression.getText(sourceFile).includes('OFFLINE_BUILD')) return undefined;
+      if (
+        ts.isVariableStatement(node)
+        && node.declarationList.declarations.some((decl) => ts.isIdentifier(decl.name) && decl.name.text === 'reporter')
+      ) return undefined;
+      if (
+        ts.isExpressionStatement(node)
+        && ts.isCallExpression(node.expression)
+        && ts.isPropertyAccessExpression(node.expression.expression)
+        && ts.isIdentifier(node.expression.expression.expression)
+        && node.expression.expression.expression.text === 'reporter'
+      ) return undefined;
+      if (
+        ts.isVariableStatement(node)
+        && node.declarationList.declarations.some((decl) => ts.isIdentifier(decl.name) && decl.name.text === 'net')
+      ) {
+        const net = context.factory.createObjectLiteralExpression([
+          context.factory.createPropertyAssignment('rtt', context.factory.createNull()),
+          context.factory.createPropertyAssignment('status', context.factory.createStringLiteral('offline')),
+        ], false);
+        return context.factory.createVariableStatement(undefined, context.factory.createVariableDeclarationList([
+          context.factory.createVariableDeclaration('net', undefined, undefined, net),
+        ], ts.NodeFlags.Const));
+      }
+      return ts.visitEachChild(node, visit, context);
+    };
+    return (root) => ts.visitNode(root, visit);
+  };
+  const result = ts.transform(sourceFile, [transformer]);
+  try {
+    return ts.createPrinter({ newLine: ts.NewLineKind.LineFeed }).printFile(result.transformed[0]);
+  } finally {
+    result.dispose();
+  }
+}
+
 export function desktopOfflinePlugin() {
   return {
     name: 'desktop-offline-network-exclusion',
     setup(build) {
       const gameEntry = /[/\\]packages[/\\]client[/\\]src[/\\]game[/\\]game\.ts$/;
+      const engineEntry = /[/\\]packages[/\\]client[/\\]src[/\\]main\.ts$/;
       build.onLoad({ filter: gameEntry }, async (args) => ({
         contents: createDesktopOfflineGameSource(await readFile(args.path, 'utf8'), args.path),
+        loader: 'ts',
+      }));
+      build.onLoad({ filter: engineEntry }, async (args) => ({
+        contents: createDesktopOfflineEngineSource(await readFile(args.path, 'utf8'), args.path),
         loader: 'ts',
       }));
     },

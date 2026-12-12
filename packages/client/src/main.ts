@@ -2,16 +2,21 @@
 
 import {
   ENGINE_VERSION, Stats, Logger, EngineLoop, Config, Scene, Camera, DirectionalLight,
+  MAX_RENDERABLE_OBJECTS,
   detectCapabilities, DiagnosticsReporter, InputSystem, DEFAULT_ACTION_MAP, AudioSystem,
-  Renderer, MaterialFactory, AssetStore, parseGlb, type GlbDocument, EventBus,
+  Renderer, WebGL2Renderer, type RenderBackend, type MaterialFactoryLike,
+  AssetStore, parseGlb, type GlbDocument, EventBus,
 } from '@dd/engine';
 import { Hud } from './hud';
 import { NetDiagnostics } from './netdiagnostics';
-import { buildScene, materialsFor } from './scene';
+import { buildScene, materialsFor, migrateSceneMeshesToWebGL } from './scene';
 
 declare global {
   interface Window { __dd?: Record<string, unknown> }
 }
+
+declare const __DD_OFFLINE_BUILD__: boolean;
+const OFFLINE_BUILD = typeof __DD_OFFLINE_BUILD__ !== 'undefined' && __DD_OFFLINE_BUILD__;
 
 const logger = new Logger('info');
 const stats = new Stats();
@@ -24,23 +29,40 @@ const reporter = new DiagnosticsReporter(logger);
 reporter.start();
 
 const body = document.body;
-const canvas = document.createElement('canvas');
-canvas.tabIndex = 0;
+function makeCanvas(): HTMLCanvasElement {
+  const element = document.createElement('canvas');
+  element.tabIndex = 0;
+  return element;
+}
+let canvas = makeCanvas();
 document.getElementById('app')!.appendChild(canvas);
+
+function replaceCanvas(): HTMLCanvasElement {
+  const replacement = makeCanvas();
+  canvas.replaceWith(replacement);
+  canvas = replacement;
+  return canvas;
+}
 
 function markBoot(state: string): void { body.dataset.boot = state; }
 function showCapabilityOverlay(report: Awaited<ReturnType<typeof detectCapabilities>>): void {
   document.getElementById('cap-overlay')?.classList.add('show');
   const err = document.getElementById('cap-error');
-  if (err) err.textContent = report.webgpu.error ?? 'navigator.gpu missing';
+  if (err) err.textContent = report.webgpu.error ?? report.webgl2.error ?? 'no supported graphics context';
   const detail = document.getElementById('cap-detail');
-  if (detail) detail.textContent = `adapter probe: ${report.webgpu.adapterInfo ? JSON.stringify(report.webgpu.adapterInfo) : 'none'} · UA: ${navigator.userAgent}`;
+  if (detail) detail.textContent = `WebGPU adapter: ${report.webgpu.adapterInfo ? JSON.stringify(report.webgpu.adapterInfo) : 'none'} · WebGL2: ${report.webgl2.version ?? 'unavailable'} · UA: ${navigator.userAgent}`;
 }
 
 async function boot(): Promise<void> {
   const report = await detectCapabilities();
-  const net = new NetDiagnostics();
-  net.connect(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+  let net: { rtt: number | null; status: string };
+  if (OFFLINE_BUILD) {
+    net = { rtt: null, status: 'offline' };
+  } else {
+    const diagnostics = new NetDiagnostics();
+    diagnostics.connect(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+    net = diagnostics;
+  }
   const audio = new AudioSystem();
   const input = new InputSystem(canvas, DEFAULT_ACTION_MAP);
   input.attach(window);
@@ -52,23 +74,48 @@ async function boot(): Promise<void> {
   light.shadowCenter = new Float32Array([0, 1, 0]);
   const scene = new Scene();
 
-  let renderer: Renderer | null = null;
+  let renderer: RenderBackend | null = null;
   let refs: Awaited<ReturnType<typeof buildScene>> | null = null;
-  let materialFactory: MaterialFactory | null = null;
+  let materialFactory: MaterialFactoryLike | null = null;
   let helmetNode: import('@dd/engine').SceneNode | null = null;
+  const rendererOptions = { scene, camera, light, stats, logger };
+  const requestedBackend = new URLSearchParams(location.search).get('renderer');
+  let attemptedWebGpu = false;
 
-  if (report.webgpu.supported) {
+  if (report.webgpu.supported && requestedBackend !== 'webgl2') {
+    attemptedWebGpu = true;
     try {
-      renderer = await Renderer.create(canvas, { scene, camera, light, stats, logger });
+      renderer = await Renderer.create(canvas, rendererOptions);
       materialFactory = renderer.materials;
+      report.webgpu.deviceCreated = true;
+      report.rendererMode = 'webgpu';
     } catch (e) {
       report.webgpu.error = String((e as Error).message ?? e);
       report.webgpu.supported = false;
-      report.rendererMode = 'no-webgpu';
-      logger.error('renderer init failed', report.webgpu.error);
+      logger.error('WebGPU renderer init failed; trying WebGL2 fallback', report.webgpu.error);
     }
   }
-  if (!report.webgpu.supported) showCapabilityOverlay(report);
+  if (!renderer && report.webgl2.supported && requestedBackend !== 'webgpu') {
+    // A canvas that has acquired a WebGPU context cannot also become WebGL2. Replace it before fallback.
+    if (attemptedWebGpu) {
+      canvas = replaceCanvas();
+      input.setCanvas(canvas);
+    }
+    try {
+      renderer = WebGL2Renderer.create(canvas, rendererOptions);
+      materialFactory = renderer.materials;
+      report.rendererMode = 'webgl2';
+      logger.info('using WebGL2/OpenGL ES fallback', renderer.deviceLabel);
+    } catch (e) {
+      report.webgl2.error = String((e as Error).message ?? e);
+      report.webgl2.supported = false;
+      logger.error('WebGL2 fallback init failed', report.webgl2.error);
+    }
+  }
+  if (!renderer) {
+    report.rendererMode = 'no-renderer';
+    showCapabilityOverlay(report);
+  }
 
   // ---- assets (GLB fixtures) ----
   const store = new AssetStore('', (u) => fetch(u));
@@ -182,29 +229,70 @@ async function boot(): Promise<void> {
     }
   });
 
-  // resize: canvas backing store + renderer targets (initial + on resize)
+  // Resize backing store and all backend-specific targets together.
+  let sized = false;
+  const applySize = () => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    const changed = canvas.width !== w || canvas.height !== h;
+    if (changed) { canvas.width = w; canvas.height = h; }
+    if (renderer && (changed || !sized)) renderer.resize(w, h);
+    sized = true;
+  };
   if (renderer) {
-    const applySize = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w; canvas.height = h;
-        renderer!.resize(w, h);
-      }
-    };
     applySize();
     window.addEventListener('resize', applySize);
-    (loop as unknown as { addFrame: (fn: () => void) => void }).addFrame(applySize);
+    loop.addFrame(applySize);
     loop.start();
   }
-  markBoot(report.webgpu.supported ? 'ok-webgpu' : 'ok-no-webgpu');
+
+  const setBootForRenderer = () => {
+    body.dataset.rendererMode = report.rendererMode;
+    markBoot(report.rendererMode === 'webgpu' ? 'ok-webgpu' : report.rendererMode === 'webgl2' ? 'ok-webgl2' : 'ok-no-renderer');
+  };
+  setBootForRenderer();
+
+  // A lost WebGPU device cannot be changed to WebGL on the same canvas. Replace it, retain
+  // the scene/material CPU data, and recreate the scene buffers in the OpenGL fallback.
+  const activeWebGpu = renderer instanceof Renderer ? renderer : null;
+  if (activeWebGpu) {
+    void activeWebGpu.deviceLost.then(async (loss) => {
+      if (renderer !== activeWebGpu || activeWebGpu.isDestroyed) return;
+      logger.error('WebGPU device lost; switching to WebGL2 fallback', { reason: loss.reason, message: loss.message });
+      activeWebGpu.destroy();
+      renderer = null;
+      if (!report.webgl2.supported) {
+        report.rendererMode = 'no-renderer';
+        showCapabilityOverlay(report);
+        setBootForRenderer();
+        return;
+      }
+      canvas = replaceCanvas();
+      input.setCanvas(canvas);
+      try {
+        const fallback = WebGL2Renderer.create(canvas, rendererOptions);
+        migrateSceneMeshesToWebGL(scene, fallback);
+        renderer = fallback;
+        materialFactory = fallback.materials;
+        report.rendererMode = 'webgl2';
+        applySize();
+        setBootForRenderer();
+      } catch (error) {
+        report.webgl2.supported = false;
+        report.webgl2.error = String((error as Error).message ?? error);
+        report.rendererMode = 'no-renderer';
+        showCapabilityOverlay(report);
+        setBootForRenderer();
+      }
+    });
+  }
 
   // ---- HUD ----
   hud = new Hud({
     stats,
-    adapter: renderer ? renderer.deviceLabel : (report.webgpu.error ?? 'none'),
-    rendererMode: report.rendererMode,
+    adapter: () => renderer?.deviceLabel ?? report.webgpu.error ?? report.webgl2.error ?? 'none',
+    rendererMode: () => report.rendererMode,
     objectCount: () => renderer?.objectCount ?? 0,
     audio: () => `${audio.state} (${audio.loadedCount} clips)`,
     lastAction: () => lastAction,
@@ -216,10 +304,50 @@ async function boot(): Promise<void> {
   const versionEl = document.getElementById('engine-version');
   if (versionEl) versionEl.textContent = ENGINE_VERSION;
 
-  // ---- debug handle for E2E ----
+  // ---- debug handle for E2E and target-device diagnostics ----
+  const missingTextureSmoke = async () => {
+    const activeRenderer = renderer;
+    if (!(activeRenderer instanceof Renderer) || scene.renderables.length === 0) throw new Error('WebGPU missing-texture smoke requires the primary backend');
+    const material = scene.renderables[0].material;
+    const originalTexture = material.texture;
+    material.texture = null;
+    try {
+      activeRenderer.attachMaterial(material);
+      activeRenderer.render(0);
+      await activeRenderer.device.queue.onSubmittedWorkDone();
+      return true;
+    } finally {
+      material.texture = originalTexture;
+      if (!activeRenderer.isDestroyed) activeRenderer.attachMaterial(material);
+    }
+  };
+  const simulateWebGpuDeviceLoss = () => {
+    if (!(renderer instanceof Renderer)) throw new Error('device-loss smoke requires the primary WebGPU backend');
+    renderer.device.destroy();
+  };
+  const capacitySmoke = () => {
+    if (!renderer || scene.renderables.length === 0) throw new Error('renderer scene is unavailable');
+    const originalLength = scene.renderables.length;
+    const seed = scene.renderables[0];
+    while (scene.renderables.length < MAX_RENDERABLE_OBJECTS + 8) scene.renderables.push(seed);
+    try {
+      const draws = renderer.render(0);
+      return { requested: scene.renderables.length, rendered: renderer.objectCount, draws, limit: MAX_RENDERABLE_OBJECTS };
+    } finally {
+      scene.renderables.length = originalLength;
+    }
+  };
+  const destroyRenderer = () => {
+    const current = renderer;
+    renderer = null;
+    current?.destroy();
+    report.rendererMode = 'no-renderer';
+    setBootForRenderer();
+  };
   window.__dd = {
     version: ENGINE_VERSION,
     capability: report,
+    rendererMode: () => report.rendererMode,
     stats,
     events: events.recent(),
     net,
@@ -227,6 +355,10 @@ async function boot(): Promise<void> {
     input,
     config: config.data,
     readback: renderer ? () => renderer!.readback(320, 200) : async () => ({ mean: 0, sd: 0, width: 0, height: 0 }),
+    missingTextureSmoke: renderer instanceof Renderer ? missingTextureSmoke : null,
+    simulateWebGpuDeviceLoss: renderer instanceof Renderer ? simulateWebGpuDeviceLoss : null,
+    capacitySmoke: renderer ? capacitySmoke : null,
+    destroyRenderer,
     sceneInfo: () => ({ renderables: scene.renderables.length, nodes: scene.root.children.length }),
     logs: () => logger.tail(50),
   };

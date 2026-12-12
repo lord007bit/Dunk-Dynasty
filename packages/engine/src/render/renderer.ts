@@ -1,7 +1,7 @@
 /**
  * Renderer — forward pass with MSAA4, 2048² PCF shadow map, debug line pass.
- * Pipelines created once at init; per-frame uniform slices come from the frame ring
- * (dynamic offsets, zero per-frame allocation). See .skills/webgpu-rendering.
+ * Pipelines are created once at init; per-frame uniforms and shadow-object lists reuse scratch
+ * storage. Camera/light math helpers still have some temporary allocations. See .skills/webgpu-rendering.
  * GPU skinning: skinned pipeline variants + read-only joint-matrix storage buffer per character
  * (65 joints × 64 B = 4160 B — uploaded once per dirty frame).
  */
@@ -10,20 +10,22 @@ import { Camera } from './camera';
 import { DirectionalLight } from './light';
 import { DebugDraw } from './debug';
 import { MaterialFactory, MeshFactory, GPUMesh, MaterialInstance } from './material';
-import { Scene, Renderable } from './scene';
+import { MeshHandle, Scene, Renderable, SkinBinding } from './scene';
 import { UniformRing, initDevice, DeviceInitResult } from './device';
 import { WGSL_PBR, WGSL_PBR_SKINNED, WGSL_SHADOW, WGSL_SHADOW_SKINNED, WGSL_DEBUG } from './shaders';
 import { GeometryData } from '../assets/procedural';
 import { Stats } from '../core/stats';
 import { Logger } from '../core/log';
+import { RenderBackend, RendererLossInfo } from './backend';
+import { createSolidColorTexture } from './texture';
+import { boundedRenderableCount, MAX_RENDERABLE_OBJECTS, UNIFORM_RING_BLOCK_BYTES } from './capacity';
 
 const RING_FRAMES = 4;
-const RING_BLOCK = 64 * 1024;   // 64 KB/frame → 256 objects @256 B
+const RING_BLOCK = UNIFORM_RING_BLOCK_BYTES; // 128 KB/frame → 512 aligned object slices (240 shadow + 240 forward)
 const SHADOW_SIZE = 2048;
 const CAMERA_UNIFORM_SIZE = 80; // viewProj 64 + camPos 16
 const LIGHT_UNIFORM_SIZE = 128;
 const OBJ_UNIFORM_SIZE = 64;
-const MAX_OBJECTS = 240;
 
 export interface RendererOptions {
   scene: Scene;
@@ -33,8 +35,11 @@ export interface RendererOptions {
   logger?: Logger;
 }
 
-export class Renderer {
+export class Renderer implements RenderBackend {
   readonly device: GPUDevice;
+  readonly deviceLost: Promise<RendererLossInfo>;
+  private destroyed = false;
+  private deviceIsLost = false;
   readonly context: GPUCanvasContext;
   readonly format: GPUTextureFormat;
   readonly adapterInfo: DeviceInitResult['adapterInfo'];
@@ -72,13 +77,21 @@ export class Renderer {
 
   private frameIndex = 0;
   private objCount = 0;
+  private warnedCapacity = false;
+  private scratchCamera = new Float32Array(CAMERA_UNIFORM_SIZE / 4);
   private scratchLight = new Float32Array(LIGHT_UNIFORM_SIZE / 4);
+  private shadowObjects: Array<{ r: Renderable; off: number }> = [];
+  private readonly skinBuffers = new Set<GPUBuffer>();
 
   private init: DeviceInitResult;
 
   private constructor(init: DeviceInitResult, opts: RendererOptions) {
     this.init = init;
     this.device = init.device;
+    this.deviceLost = this.device.lost.then((info) => {
+      this.deviceIsLost = true;
+      return { backend: 'webgpu' as const, reason: String(info.reason), message: info.message };
+    });
     this.context = init.context;
     this.format = init.format;
     this.adapterInfo = init.adapterInfo;
@@ -304,6 +317,7 @@ export class Renderer {
   }
 
   get deviceLabel(): string { return `${this.adapterInfo.vendor} ${this.adapterInfo.architecture}`; }
+  get isDestroyed(): boolean { return this.destroyed; }
 
   /** Materials must bind against the ring; call after ring exists. */
   attachMaterial(mat: MaterialInstance): void {
@@ -368,24 +382,15 @@ export class Renderer {
   private flatNormalFallback: GPUTexture | null = null;
   private grayFallback: GPUTexture | null = null;
   private flatNormalTexture(): GPUTexture {
-    if (!this.flatNormalFallback) {
-      this.flatNormalFallback = this.device.createTexture({ size: [1, 1, 1], format: 'rgba8unorm', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST });
-      this.device.queue.writeTexture({ texture: this.flatNormalFallback }, new Uint8Array([128, 128, 255, 255]), { bytesPerRow: 4, rowsPerImage: 1 }, [1, 1, 1]);
-    }
+    this.flatNormalFallback ??= createSolidColorTexture(this.device, [128, 128, 255, 255], 'fallback-flat-normal');
     return this.flatNormalFallback;
   }
   private grayTexture(): GPUTexture {
-    if (!this.grayFallback) {
-      this.grayFallback = this.device.createTexture({ size: [1, 1, 1], format: 'rgba8unorm', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST });
-      this.device.queue.writeTexture({ texture: this.grayFallback }, new Uint8Array([204, 204, 204, 255]), { bytesPerRow: 4, rowsPerImage: 1 }, [1, 1, 1]);
-    }
+    this.grayFallback ??= createSolidColorTexture(this.device, [204, 204, 204, 255], 'fallback-gray-roughness');
     return this.grayFallback;
   }
   private debugFallbackTexture(): GPUTexture {
-    if (!this.whiteFallback) {
-      this.whiteFallback = this.device.createTexture({ size: [1, 1, 1], format: 'rgba8unorm', usage: GPUTextureUsage.TEXTURE_BINDING | GPUBufferUsage.COPY_DST as unknown as number });
-      this.device.queue.writeTexture({ texture: this.whiteFallback }, new Uint8Array([255,255,255,255]), { bytesPerRow: 4, rowsPerImage: 1 }, [1,1,1]);
-    }
+    this.whiteFallback ??= createSolidColorTexture(this.device, [255, 255, 255, 255], 'fallback-white');
     return this.whiteFallback;
   }
   private fallbackSampler(): GPUSampler {
@@ -398,27 +403,70 @@ export class Renderer {
     return this.meshes.create(id, geom.vertices as unknown as Float32Array<ArrayBuffer>, geom.indices as unknown as Uint32Array<ArrayBuffer>);
   }
 
+  createSkinnedMesh(id: string, geom: GeometryData, skinPacked: Uint32Array<ArrayBuffer>): GPUMesh {
+    return this.meshes.createSkinned(
+      id,
+      geom.vertices as unknown as Float32Array<ArrayBuffer>,
+      geom.indices as unknown as Uint32Array<ArrayBuffer>,
+      skinPacked,
+    );
+  }
+
+  createSkinBinding(data: Float32Array<ArrayBuffer>, label = 'joints'): SkinBinding {
+    if (data.byteLength === 0 || data.byteLength % (16 * Float32Array.BYTES_PER_ELEMENT) !== 0) throw new RangeError('skin matrices must contain complete 4×4 joint matrices');
+    const buffer = this.device.createBuffer({
+      size: data.byteLength,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | GPUBufferUsage.COPY_SRC,
+      label,
+    });
+    this.skinBuffers.add(buffer);
+    return { buffer, data, dirty: true };
+  }
+
+  updateVertices(mesh: MeshHandle, vertices: Float32Array<ArrayBuffer>, byteOffset = 0): void {
+    this.meshes.updateVertices(mesh as GPUMesh, vertices, byteOffset);
+  }
+
   resize(width: number, height: number): void {
-    if (this.width === width && this.height === height) return;
-    this.width = width; this.height = height;
-    this.msaaTexture?.destroy(); this.depthTexture?.destroy();
-    this.msaaTexture = this.device.createTexture({
-      size: [width, height, 1], format: this.format, sampleCount: 4,
+    if (this.destroyed) throw new Error('renderer has been destroyed');
+    if (this.deviceIsLost) throw new Error('WebGPU device is lost');
+    if (!Number.isFinite(width) || !Number.isFinite(height)) throw new RangeError('renderer size must be finite');
+    const w = Math.floor(width), h = Math.floor(height);
+    if (w <= 0 || h <= 0) {
+      this.width = 0; this.height = 0;
+      this.msaaTexture?.destroy(); this.msaaTexture = null;
+      this.depthTexture?.destroy(); this.depthTexture = null;
+      return;
+    }
+    if (this.width === w && this.height === h) return;
+
+    // Allocate first so a failed resize leaves the currently working targets intact.
+    const nextMsaa = this.device.createTexture({
+      size: [w, h, 1], format: this.format, sampleCount: 4,
       usage: GPUTextureUsage.RENDER_ATTACHMENT,
       label: 'msaa-color',
     });
-    this.depthTexture = this.device.createTexture({
-      size: [width, height, 1], format: 'depth24plus', sampleCount: 4,
-      usage: GPUTextureUsage.RENDER_ATTACHMENT,
-      label: 'depth',
-    });
+    let nextDepth: GPUTexture;
+    try {
+      nextDepth = this.device.createTexture({
+        size: [w, h, 1], format: 'depth24plus', sampleCount: 4,
+        usage: GPUTextureUsage.RENDER_ATTACHMENT,
+        label: 'depth',
+      });
+    } catch (error) {
+      nextMsaa.destroy();
+      throw error;
+    }
+    this.msaaTexture?.destroy(); this.depthTexture?.destroy();
+    this.msaaTexture = nextMsaa; this.depthTexture = nextDepth;
+    this.width = w; this.height = h;
   }
 
   /** Upload dirty joint-matrix buffers (once per frame, before both passes). */
   private uploadSkinData(renderables: Renderable[]): void {
     for (const r of renderables) {
       const skin = r.skinBinding;
-      if (!skin || !skin.dirty) continue;
+      if (!skin?.buffer || !skin.dirty) continue;
       this.device.queue.writeBuffer(skin.buffer, 0, skin.data);
       skin.dirty = false;
     }
@@ -426,7 +474,7 @@ export class Renderer {
 
   /** One rendered frame. Returns number of draws. */
   render(frameDt: number): number {
-    if (this.width === 0 || this.height === 0) return 0;
+    if (this.destroyed || this.deviceIsLost || this.width === 0 || this.height === 0) return 0;
     const dev = this.device;
     this.frameIndex++;
     this.ring.beginFrame(this.frameIndex);
@@ -436,7 +484,7 @@ export class Renderer {
     this.light.updateShadowCamera();
 
     // write frame uniforms
-    const cam = new Float32Array(CAMERA_UNIFORM_SIZE / 4);
+    const cam = this.scratchCamera;
     cam.set(this.camera.viewProj, 0);
     cam[16] = this.camera.position[0]; cam[17] = this.camera.position[1]; cam[18] = this.camera.position[2]; cam[19] = 1;
     dev.queue.writeBuffer(this.cameraBuffer, 0, cam);
@@ -445,13 +493,18 @@ export class Renderer {
 
     this.scene.updateWorld();
     const renderables = this.scene.renderables;
+    if (renderables.length > MAX_RENDERABLE_OBJECTS && !this.warnedCapacity) {
+      this.warnedCapacity = true;
+      this.logger?.warn('renderer object capacity reached; excess renderables are skipped', { limit: MAX_RENDERABLE_OBJECTS, count: renderables.length });
+    }
     this.uploadSkinData(renderables);
 
     let draws = 0;
     let triangles = 0;
 
     // ---------- shadow pass ----------
-    const shadowObjs: Array<{ r: Renderable; off: number }> = [];
+    const shadowObjs = this.shadowObjects;
+    shadowObjs.length = 0;
     const shadowPassEnc = dev.createCommandEncoder({ label: 'shadow-pass' });
     {
       const pass = shadowPassEnc.beginRenderPass({
@@ -465,7 +518,7 @@ export class Renderer {
       });
       for (const r of renderables) {
         if (!r.castShadow) continue;
-        if (shadowObjs.length >= MAX_OBJECTS) break;
+        if (shadowObjs.length >= MAX_RENDERABLE_OBJECTS) break;
         const off = this.ring.alloc(OBJ_UNIFORM_SIZE);
         dev.queue.writeBuffer(this.ring.buffer, off, r.node.worldMatrix);
         shadowObjs.push({ r, off });
@@ -475,13 +528,13 @@ export class Renderer {
       let activeSkinned: boolean | null = null;
       for (const { r, off } of shadowObjs) {
         const m = r.mesh as unknown as GPUMesh;
-        const skinned = !!r.skinBinding && !!m.skinBuffer;
+        const skinned = !!r.skinBinding?.buffer && !!m.skinBuffer;
         if (activeSkinned !== skinned) {
           pass.setPipeline(skinned ? this.skinnedShadowPipeline : this.shadowPipeline);
           activeSkinned = skinned;
         }
         if (skinned) {
-          pass.setBindGroup(1, this.skinnedShadowGroup(r.skinBinding!.buffer), [off]);
+          pass.setBindGroup(1, this.skinnedShadowGroup(r.skinBinding!.buffer!), [off]);
           pass.setVertexBuffer(0, m.vertexBuffer);
           pass.setVertexBuffer(1, m.skinBuffer!);
         } else {
@@ -519,9 +572,12 @@ export class Renderer {
       pass.setPipeline(this.pbrPipeline);
       pass.setBindGroup(0, this.group0);
       let activeSkinned = false;
+      let forwardObjects = 0;
       for (const r of renderables) {
+        if (forwardObjects >= MAX_RENDERABLE_OBJECTS) break;
+        forwardObjects++;
         const m = r.mesh as unknown as GPUMesh;
-        const skinned = !!r.skinBinding && !!m.skinBuffer;
+        const skinned = !!r.skinBinding?.buffer && !!m.skinBuffer;
         const off = this.ring.alloc(OBJ_UNIFORM_SIZE);
         dev.queue.writeBuffer(this.ring.buffer, off, r.node.worldMatrix);
         if (activeSkinned !== skinned) {
@@ -529,7 +585,7 @@ export class Renderer {
           activeSkinned = skinned;
         }
         if (skinned) {
-          pass.setBindGroup(1, this.skinnedForwardGroup(r.material, r.skinBinding!.buffer), [off]);
+          pass.setBindGroup(1, this.skinnedForwardGroup(r.material, r.skinBinding!.buffer!), [off]);
           pass.setVertexBuffer(0, m.vertexBuffer);
           pass.setVertexBuffer(1, m.skinBuffer!);
         } else {
@@ -559,7 +615,7 @@ export class Renderer {
       this.stats.draws = draws;
       this.stats.triangles = Math.round(triangles);
     }
-    this.objCount = renderables.length;
+    this.objCount = boundedRenderableCount(renderables.length);
     return draws;
   }
 
@@ -581,6 +637,10 @@ export class Renderer {
 
   /** Render current scene into an offscreen target and read pixels back (automated visual tests). */
   async readback(width = 320, height = 200): Promise<{ mean: number; sd: number; width: number; height: number }> {
+    if (this.destroyed || this.deviceIsLost) throw new Error('renderer is unavailable');
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) throw new RangeError('readback size must be positive integers');
+    this.ring.beginFrame(++this.frameIndex);
+    this.scene.updateWorld();
     const dev = this.device;
     const tex = dev.createTexture({
       size: [width, height, 1], format: 'rgba8unorm',
@@ -602,9 +662,12 @@ export class Renderer {
       pass.setPipeline(this.pbrOffscreenPipeline);
       pass.setBindGroup(0, this.group0);
       let activeSkinned = false;
+      let offscreenObjects = 0;
       for (const r of renderables) {
+        if (offscreenObjects >= MAX_RENDERABLE_OBJECTS) break;
+        offscreenObjects++;
         const m = r.mesh as unknown as GPUMesh;
-        const skinned = !!r.skinBinding && !!m.skinBuffer;
+        const skinned = !!r.skinBinding?.buffer && !!m.skinBuffer;
         const off = this.ring.alloc(OBJ_UNIFORM_SIZE);
         dev.queue.writeBuffer(this.ring.buffer, off, r.node.worldMatrix);
         if (activeSkinned !== skinned) {
@@ -612,7 +675,7 @@ export class Renderer {
           activeSkinned = skinned;
         }
         if (skinned) {
-          pass.setBindGroup(1, this.skinnedForwardGroup(r.material, r.skinBinding!.buffer), [off]);
+          pass.setBindGroup(1, this.skinnedForwardGroup(r.material, r.skinBinding!.buffer!), [off]);
           pass.setVertexBuffer(0, m.vertexBuffer);
           pass.setVertexBuffer(1, m.skinBuffer!);
         } else {
@@ -646,6 +709,9 @@ export class Renderer {
 
   /** Raw RGBA pixels of an offscreen render (color-probe tests). */
   async readbackPixels(width = 64, height = 64): Promise<{ width: number; height: number; rgba: Uint8Array }> {
+    if (this.destroyed || this.deviceIsLost) throw new Error('renderer is unavailable');
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) throw new RangeError('readback size must be positive integers');
+    this.ring.beginFrame(++this.frameIndex);
     const dev = this.device;
     const tex = dev.createTexture({
       size: [width, height, 1], format: 'rgba8unorm',
@@ -665,14 +731,17 @@ export class Renderer {
       });
       pass.setPipeline(this.pbrOffscreenPipeline);
       pass.setBindGroup(0, this.group0);
+      let pixelObjects = 0;
       for (const r of this.scene.renderables) {
+        if (pixelObjects >= MAX_RENDERABLE_OBJECTS) break;
+        pixelObjects++;
         const m = r.mesh as unknown as GPUMesh;
         const off = this.ring.alloc(OBJ_UNIFORM_SIZE);
         dev.queue.writeBuffer(this.ring.buffer, off, r.node.worldMatrix);
-        const skinned = !!r.skinBinding && !!m.skinBuffer;
+        const skinned = !!r.skinBinding?.buffer && !!m.skinBuffer;
         if (skinned) {
           pass.setPipeline(this.skinnedPbrOffscreenPipeline);
-          pass.setBindGroup(1, this.skinnedForwardGroup(r.material, r.skinBinding!.buffer), [off]);
+          pass.setBindGroup(1, this.skinnedForwardGroup(r.material, r.skinBinding!.buffer!), [off]);
           pass.setVertexBuffer(0, m.vertexBuffer);
           pass.setVertexBuffer(1, m.skinBuffer!);
         } else {
@@ -712,9 +781,25 @@ export class Renderer {
   }
 
   destroy(): void {
-    this.ring.destroy();
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.offscreenDepthCache?.destroy();
+    this.offscreenDepthCache = null;
+    this.msaaTexture?.destroy(); this.msaaTexture = null;
+    this.depthTexture?.destroy(); this.depthTexture = null;
     this.shadowTexture.destroy();
-    this.msaaTexture?.destroy();
-    this.depthTexture?.destroy();
+    this.whiteFallback?.destroy(); this.whiteFallback = null;
+    this.flatNormalFallback?.destroy(); this.flatNormalFallback = null;
+    this.grayFallback?.destroy(); this.grayFallback = null;
+    this.cameraBuffer.destroy();
+    this.lightBuffer.destroy();
+    this.debug.destroy();
+    this.meshes.destroyAll();
+    for (const buffer of this.skinBuffers) buffer.destroy();
+    this.skinBuffers.clear();
+    this.materials.destroy();
+    this.ring.destroy();
+    this.context.unconfigure();
+    this.device.destroy();
   }
 }

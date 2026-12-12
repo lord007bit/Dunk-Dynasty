@@ -7,8 +7,9 @@
  * → RENDER (interpolated at frame rate). Debug hooks on `__sandbox` for e2e/soak instrumentation.
  */
 import {
-  Scene, Renderer, Camera, DirectionalLight, Stats, Logger,
+  Scene, Camera, DirectionalLight, Stats, Logger,
   parseGlb, glbPrimitiveGeometry, InputSystem, type ActionMapDef, type MaterialInstance,
+  type RenderBackend, type SkinBinding,
   makePlane, makeBox, makeCylinder, makeTorus, makeSphere,
   PoseRuntime, VerletNet, PhysicsWorld,
 } from '@dd/engine';
@@ -16,9 +17,10 @@ import {
   createMatch, NEUTRAL_INPUT, DEFAULT_HOOP, COURT, SHOOT, TICK,
   type PlayerInput,
 } from '@dd/sim';
+import { createRendererWithFallback, requestedRendererPreference } from '../renderer-backend';
 
 // ---------- module-level logger/stats/scene (module scope for hook access) ----------
-const canvas = document.getElementById('c') as HTMLCanvasElement;
+let canvas = document.getElementById('c') as HTMLCanvasElement;
 const stats = new Stats();
 const logger = new Logger('info');
 const scene = new Scene();
@@ -144,7 +146,19 @@ function handleEvent(): void {
 }
 
 async function boot(): Promise<void> {
-  const renderer = await Renderer.create(canvas, { scene, camera, light, stats, logger });
+  const selection = await createRendererWithFallback(
+    canvas,
+    { scene, camera, light, stats, logger },
+    () => {
+      const replacement = canvas.cloneNode(false) as HTMLCanvasElement;
+      replacement.width = canvas.width; replacement.height = canvas.height;
+      canvas.replaceWith(replacement); canvas = replacement; input.setCanvas(replacement);
+      return replacement;
+    },
+    requestedRendererPreference(),
+  );
+  const renderer: RenderBackend = selection.renderer;
+  canvas = selection.canvas;
   renderer.resize(canvas.width, canvas.height);
   const onResize = () => { canvas.width = innerWidth; canvas.height = innerHeight; renderer.resize(canvas.width, canvas.height); };
   addEventListener('resize', onResize);
@@ -262,7 +276,10 @@ async function boot(): Promise<void> {
       netVertices[i * 8 + 6] = 0; netVertices[i * 8 + 7] = 0;
     }
   }
-  const netMesh = renderer.meshes.create('net-dyn', netVertices as unknown as Float32Array<ArrayBuffer>, new Uint32Array(netIdx) as unknown as Uint32Array<ArrayBuffer>);
+  const netMesh = renderer.createMesh('net-dyn', {
+    vertices: netVertices as unknown as Float32Array<ArrayBuffer>,
+    indices: new Uint32Array(netIdx) as unknown as Uint32Array<ArrayBuffer>,
+  });
   const netNode = scene.node('net', hoopRoot);
   scene.add({ node: netNode, mesh: netMesh, material: netMat, castShadow: false });
   let netMaxDisplace = 0;
@@ -282,7 +299,7 @@ async function boot(): Promise<void> {
       nx /= l; nz /= l;
       netPosArr[i * 8 + 3] = nx; netPosArr[i * 8 + 4] = 0.25; netPosArr[i * 8 + 5] = nz;
     }
-    renderer.meshes.updateVertices(netMesh, netPosArr);
+    renderer.updateVertices(netMesh, netPosArr as unknown as Float32Array<ArrayBuffer>);
   };
   writeNetVertices();
 
@@ -301,20 +318,16 @@ async function boot(): Promise<void> {
   const cz = (doc.boundsMin[2] + doc.boundsMax[2]) / 2;
   const charNode = scene.node('player0');
   const pose = new PoseRuntime(doc);
-  let skinShared: { buffer: GPUBuffer; data: Float32Array<ArrayBuffer>; dirty: boolean } | null = null;
+  let skinShared: SkinBinding | null = null;
   for (let pi = 0; pi < doc.meshes[0].primitives.length; pi++) {
     const prim = doc.meshes[0].primitives[pi];
     const { geom, skinPacked } = glbPrimitiveGeometry(prim);
     const mesh = skinPacked && pose.jointMatrices
-      ? renderer.meshes.createSkinned(`c0p${pi}`, geom.vertices as unknown as Float32Array<ArrayBuffer>, geom.indices as unknown as Uint32Array<ArrayBuffer>, skinPacked as unknown as Uint32Array<ArrayBuffer>)
+      ? renderer.createSkinnedMesh(`c0p${pi}`, geom, skinPacked as unknown as Uint32Array<ArrayBuffer>)
       : renderer.createMesh(`c0p${pi}`, geom);
     const node = scene.node(`c0m${pi}`, charNode);
     if (skinPacked && pose.jointMatrices && !skinShared) {
-      skinShared = {
-        buffer: renderer.device.createBuffer({ size: pose.jointMatrices.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | GPUBufferUsage.COPY_SRC, label: 'jointsP3' }),
-        data: pose.jointMatrices as unknown as Float32Array<ArrayBuffer>,
-        dirty: true,
-      };
+      skinShared = renderer.createSkinBinding(pose.jointMatrices as unknown as Float32Array<ArrayBuffer>, 'jointsP3');
     }
     scene.add({ node, mesh, material: jerseyMat, castShadow: true, skinBinding: skinShared ?? undefined });
   }

@@ -42,6 +42,8 @@ export class InputSystem {
     private now: () => number = () => performance.now(),
   ) {}
 
+  setCanvas(canvas: HTMLElement | null): void { this.canvas = canvas; }
+
   attach(target: HTMLElement | Window): void {
     const t = target as HTMLElement;
     const onKeyDown = (e: KeyboardEvent) => this.onKey(e.code, true);

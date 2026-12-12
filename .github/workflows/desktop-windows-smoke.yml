@@ -6,11 +6,17 @@ on:
     paths:
       - '.github/workflows/desktop-windows-smoke.yml'
       - 'desktop/**'
-      - 'packages/client/src/game/game.ts'
-      - 'public/game.html'
+      - 'packages/client/src/**'
+      - 'packages/engine/src/**'
+      - 'assets/**'
+      - 'public/**'
       - 'scripts/build.mjs'
       - 'scripts/desktop-*'
       - 'tests/e2e/desktop-offline.spec.ts'
+      - 'tests/e2e/smoke.spec.ts'
+      - 'tests/e2e/render-backends.spec.ts'
+      - 'tests/unit/render-backend.test.ts'
+      - 'tests/unit/capability.test.ts'
       - 'playwright.desktop.config.ts'
       - 'package.json'
       - 'package-lock.json'
@@ -18,11 +24,17 @@ on:
     paths:
       - '.github/workflows/desktop-windows-smoke.yml'
       - 'desktop/**'
-      - 'packages/client/src/game/game.ts'
-      - 'public/game.html'
+      - 'packages/client/src/**'
+      - 'packages/engine/src/**'
+      - 'assets/**'
+      - 'public/**'
       - 'scripts/build.mjs'
       - 'scripts/desktop-*'
       - 'tests/e2e/desktop-offline.spec.ts'
+      - 'tests/e2e/smoke.spec.ts'
+      - 'tests/e2e/render-backends.spec.ts'
+      - 'tests/unit/render-backend.test.ts'
+      - 'tests/unit/capability.test.ts'
       - 'playwright.desktop.config.ts'
       - 'package.json'
       - 'package-lock.json'
@@ -134,5 +146,14 @@ jobs:
         with:
           name: windows-desktop-egress-audit
           path: .r1-output/desktop-runtime/blocked-external-origins.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Preserve Electron and Chromium version evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-desktop-runtime-versions
+          path: .r1-output/desktop-runtime/runtime-versions.json
           if-no-files-found: warn
           retention-days: 14

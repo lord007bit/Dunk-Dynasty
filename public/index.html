@@ -49,11 +49,10 @@
   <div id="boot-banner">DD Engine <span id="engine-version"></span></div>
   <div id="cap-overlay">
     <div class="card">
-      <h2>WebGPU unavailable</h2>
-      <p>This build renders with <code>WebGPU</code>, which your browser did not provide
+      <h2>Graphics backend unavailable</h2>
+      <p>This build could not start its primary <code>WebGPU</code> renderer or its <code>WebGL2 / OpenGL ES 3</code> fallback
         (<span id="cap-error">unknown reason</span>).</p>
-      <p>Supported today: Chrome/Edge ≥ 113 · Safari ≥ 26 · Firefox ≥ 141 (Windows) / 147 (macOS Apple Silicon).
-        The engine booted in diagnostics-only mode: menus, input, audio and telemetry are live; rendering is not.</p>
+      <p>The app remains in diagnostics-only mode. A supported graphics context is required to render the local scene.</p>
       <p id="cap-detail" style="color:var(--text)"></p>
     </div>
   </div>

@@ -60,12 +60,16 @@ export class DebugDraw {
 
   /** vertex count to draw this frame */
   get vertexCount(): number { return this.count / STRIDE; }
+  get vertexFloatCount(): number { return this.count; }
+  get vertexData(): Float32Array<ArrayBuffer> { return this.data; }
   get isEmpty(): boolean { return this.count === 0; }
 
   /** upload CPU data for this frame */
   flush(device: GPUDevice): void {
     if (this.vertexBuffer && this.count > 0) device.queue.writeBuffer(this.vertexBuffer, 0, this.data, 0, this.count);
   }
+
+  destroy(): void { this.vertexBuffer?.destroy(); }
 
   /** model transform for lines (identity; positions are world-space) */
   static identity(): Mat4 { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); }

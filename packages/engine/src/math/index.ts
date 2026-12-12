@@ -122,6 +122,16 @@ export function m4PerspectiveZ01(out: Mat4, fovyRad: number, aspect: number, nea
   out[14] = near * far * nf;
   return out;
 }
+/** Perspective projection with NDC depth range -1..1 (OpenGL/WebGL). */
+export function m4PerspectiveGL(out: Mat4, fovyRad: number, aspect: number, near: number, far: number): Mat4 {
+  const f = 1 / Math.tan(fovyRad / 2);
+  const nf = 1 / (near - far);
+  out.fill(0);
+  out[0] = f / aspect; out[5] = f;
+  out[10] = (far + near) * nf; out[11] = -1;
+  out[14] = 2 * near * far * nf;
+  return out;
+}
 /** Orthographic projection with NDC depth range 0..1 (WebGPU), for shadow maps. */
 export function m4OrthoZ01(out: Mat4, l: number, r: number, b: number, t: number, near: number, far: number): Mat4 {
   // view-space front is -Z; NDC depth 0..1: z=-near → 0, z=-far → 1

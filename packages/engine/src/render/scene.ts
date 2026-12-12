@@ -40,9 +40,10 @@ export class SceneNode {
   }
 }
 
-/** GPU skinning binding: renderer uploads `data` (16 floats × count) to `buffer` when dirty. */
+/** Joint-matrix binding: WebGPU uploads the optional storage buffer; WebGL2 CPU-skins from `data`. */
 export interface SkinBinding {
-  buffer: GPUBuffer;
+  /** WebGPU storage buffer; absent on the WebGL2 fallback, which consumes `data` directly. */
+  buffer?: GPUBuffer;
   /** joint matrices in mesh-local space, row-major 4×4 per joint (Animator.jointMatrices) */
   data: Float32Array<ArrayBuffer>;
   dirty: boolean;

@@ -4,8 +4,8 @@ import { Stats } from '@dd/engine';
 
 export interface HudSources {
   stats: Stats;
-  adapter: string;
-  rendererMode: 'webgpu' | 'no-webgpu';
+  adapter: () => string;
+  rendererMode: () => 'webgpu' | 'webgl2' | 'no-renderer';
   objectCount: () => number;
   audio: () => string;
   lastAction: () => string;
@@ -35,9 +35,10 @@ export class Hud {
     const mem = (performance as unknown as { memory?: { usedJSHeapSize: number; jsHeapSizeLimit: number } }).memory;
     const net = this.sources.net();
     const fps = s.fps as number;
+    const rendererMode = this.sources.rendererMode();
     const rows: Array<[string, string, string?]> = [
-      ['renderer', this.sources.rendererMode, this.sources.rendererMode === 'webgpu' ? 'good' : 'bad'],
-      ['gpu', this.esc(this.sources.adapter || '—')],
+      ['renderer', rendererMode, rendererMode === 'no-renderer' ? 'bad' : 'good'],
+      ['gpu', this.esc(this.sources.adapter() || '—')],
       ['fps', String(fps), fps >= 30 ? 'good' : fps > 0 ? '' : 'bad'],
       ['frame ms', `${s.frameMsAvg} avg / ${s.frameMs} last`],
       ['sim / render ms', `${s.simMs} / ${s.renderMs}`],
