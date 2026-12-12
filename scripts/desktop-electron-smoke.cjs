@@ -141,6 +141,34 @@ async function main() {
     await page.locator('#practice').click();
     await waitForSummary(page, 'practice');
 
+    // Probe the primary backend on the actual Electron Chromium/GPU. A missing WebGPU adapter is
+    // recorded so target-device qualification can distinguish unsupported from a failed renderer.
+    await page.goto('app://dunk-dynasty/engine-smoke.html?renderer=webgpu');
+    await page.waitForSelector('body[data-boot="ok-webgpu"], body[data-boot="ok-no-renderer"]', { timeout: timeoutMs });
+    await page.waitForFunction(() => window.__dd?.capability !== undefined, null, { timeout: timeoutMs });
+    const webgpuDiagnostic = await page.evaluate(() => {
+      const dd = window.__dd;
+      return {
+        mode: dd?.rendererMode?.() ?? 'missing',
+        capability: dd?.capability?.webgpu ?? null,
+        renderables: dd?.sceneInfo?.().renderables ?? 0,
+      };
+    });
+    assert.ok(['webgpu', 'no-renderer'].includes(webgpuDiagnostic.mode), `unexpected forced-WebGPU mode: ${JSON.stringify(webgpuDiagnostic)}`);
+    if (webgpuDiagnostic.mode === 'webgpu') {
+      await page.waitForFunction(() => (window.__dd?.sceneInfo?.().renderables ?? 0) > 0, null, { timeout: timeoutMs });
+      await page.waitForTimeout(500);
+      const webgpuReadback = await page.evaluate(() => window.__dd.readback());
+      assert.ok(webgpuReadback.sd > 2, `WebGPU smoke scene should render nonblank pixels: ${JSON.stringify(webgpuReadback)}`);
+      const missingTexture = await page.evaluate(() => window.__dd.missingTextureSmoke());
+      assert.equal(missingTexture, true, 'WebGPU fallback texture must submit successfully in Electron');
+      const capacity = await page.evaluate(() => window.__dd.capacitySmoke());
+      assert.equal(capacity.requested, capacity.limit + 8, 'WebGPU capacity test should exceed the supported object count');
+      assert.equal(capacity.rendered, capacity.limit, 'WebGPU must clamp draws without uniform/resource overflow');
+      webgpuDiagnostic.readback = webgpuReadback;
+      webgpuDiagnostic.capacity = capacity;
+    }
+
     // Exercise the packaged OpenGL-capable fallback independently of the WebGPU primary path.
     await page.goto('app://dunk-dynasty/engine-smoke.html?renderer=webgl2');
     await page.waitForSelector('body[data-boot="ok-webgl2"]', { timeout: timeoutMs });
@@ -154,6 +182,25 @@ async function main() {
     const capacity = await page.evaluate(() => window.__dd.capacitySmoke());
     assert.equal(capacity.requested, capacity.limit + 8, 'capacity test should exceed the supported object count');
     assert.equal(capacity.rendered, capacity.limit, 'fallback must clamp draws without uniform/resource overflow');
+    const webgl2Diagnostic = await page.evaluate(() => ({
+      mode: window.__dd.rendererMode(),
+      capability: window.__dd.capability?.webgl2 ?? null,
+      renderables: window.__dd.sceneInfo().renderables,
+    }));
+    webgl2Diagnostic.readback = renderReadback;
+    webgl2Diagnostic.capacity = capacity;
+    runtimeRecord.graphics = { webgpu: webgpuDiagnostic, webgl2: webgl2Diagnostic };
+    writeRuntimeEvidence();
+    console.log(`[electron-renderers] ${JSON.stringify(runtimeRecord.graphics)}`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const summary = `\n### Electron renderer evidence\n\n- WebGPU mode: ${webgpuDiagnostic.mode}\n- WebGPU adapter: ${JSON.stringify(webgpuDiagnostic.capability?.adapterInfo ?? null)}\n- WebGL2 mode: ${webgl2Diagnostic.mode}\n- WebGL2 renderer: ${webgl2Diagnostic.capability?.renderer ?? 'unavailable'}\n- WebGL2 version: ${webgl2Diagnostic.capability?.version ?? 'unavailable'}\n`;
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+    }
+    if (process.env.GITHUB_ACTIONS) {
+      const evidence = `WebGPU=${webgpuDiagnostic.mode}; adapter=${JSON.stringify(webgpuDiagnostic.capability?.adapterInfo ?? null)}; WebGL2=${webgl2Diagnostic.mode}; renderer=${webgl2Diagnostic.capability?.renderer ?? 'unavailable'}; version=${webgl2Diagnostic.capability?.version ?? 'unavailable'}`;
+      const escaped = evidence.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+      console.log(`::notice title=Electron renderer backend evidence::${escaped}`);
+    }
     await page.setViewportSize({ width: 1000, height: 700 });
     await page.waitForFunction(() => {
       const canvas = document.querySelector('#app canvas');
