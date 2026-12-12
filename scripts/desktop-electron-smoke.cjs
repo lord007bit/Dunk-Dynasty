@@ -118,8 +118,13 @@ async function main() {
     writeRuntimeEvidence();
     console.log(`[electron-notices] ${JSON.stringify(notices)}`);
     if (process.env.GITHUB_STEP_SUMMARY) {
-      const summary = `\n### Electron runtime evidence\n\n- Electron: ${runtime.electron}\n- Chromium: ${runtime.chromium}\n- Node: ${runtime.node}\n- Platform/arch: ${runtime.platform}/${runtime.arch}\n- Packaged Electron license: ${notices.electron.length > 0}\n- Packaged Chromium notices: ${notices.chromium.length > 0}\n- Launch: ${runtimeRecord.launch}\n`;
+      const summary = `\n### Electron runtime evidence\n\n- Electron: ${runtime.electron}\n- Chromium: ${runtime.chromium}\n- Node: ${runtime.node}\n- Platform/arch: ${runtime.platform}/${runtime.arch}\n- Electron license bytes: ${notices.electron[0].bytes}\n- Chromium notice bytes: ${notices.chromium[0].bytes}\n- Launch: ${runtimeRecord.launch}\n`;
       fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+    }
+    if (process.env.GITHUB_ACTIONS) {
+      const evidence = `Electron=${runtime.electron}; Chromium=${runtime.chromium}; Node=${runtime.node}; platform=${runtime.platform}/${runtime.arch}; Electron license=${notices.electron[0].bytes} bytes; Chromium notices=${notices.chromium[0].bytes} bytes; launch=${runtimeRecord.launch}`;
+      const escaped = evidence.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+      console.log(`::notice title=Embedded desktop runtime evidence::${escaped}`);
     }
     await page.goto('app://dunk-dynasty/');
     await page.waitForSelector('body[data-game="ok"]', { timeout: timeoutMs });
