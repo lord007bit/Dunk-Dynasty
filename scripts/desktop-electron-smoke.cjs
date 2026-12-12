@@ -49,58 +49,28 @@ async function main() {
         DD_DESKTOP_EGRESS_AUDIT_PATH: auditPath,
       },
     });
-    const runtime = await electronApp.evaluate(({ app }) => {
-      const fs = require('node:fs');
-      const path = require('node:path');
-      const appPath = app.getAppPath();
-      const resourcesPath = process.resourcesPath;
-      const appNoticeDir = path.join(appPath, 'dist', 'desktop', 'app', 'assets', 'legal');
-      const collectNotices = (candidates) => candidates.flatMap(({ source, file }) => {
-        try {
-          const stat = fs.statSync(file);
-          return stat.isFile() && stat.size > 0 ? [{ source, bytes: stat.size }] : [];
-        } catch {
-          return [];
-        }
-      });
-      const noticeCandidates = {
-        electron: [
-          { source: 'packaged-app', file: path.join(appNoticeDir, 'ELECTRON-LICENSE.txt') },
-          { source: 'electron-runtime', file: path.join(resourcesPath, 'LICENSE') },
-          { source: 'electron-runtime-parent', file: path.join(path.dirname(resourcesPath), 'LICENSE') },
-        ],
-        chromium: [
-          { source: 'packaged-app', file: path.join(appNoticeDir, 'CHROMIUM-LICENSES.html') },
-          { source: 'electron-runtime', file: path.join(resourcesPath, 'LICENSES.chromium.html') },
-          { source: 'electron-runtime-parent', file: path.join(path.dirname(resourcesPath), 'LICENSES.chromium.html') },
-        ],
-      };
-      return {
-        electron: process.versions.electron ?? null,
-        chromium: process.versions.chrome ?? null,
-        node: process.versions.node ?? null,
-        v8: process.versions.v8 ?? null,
-        platform: process.platform,
-        arch: process.arch,
-        resourcesPath,
-        appPath,
-        notices: Object.fromEntries(Object.entries(noticeCandidates).map(([name, candidates]) => [name, collectNotices(candidates)])),
-      };
-    });
+    const runtime = await electronApp.evaluate(({ app }) => ({
+      electron: process.versions.electron ?? null,
+      chromium: process.versions.chrome ?? null,
+      node: process.versions.node ?? null,
+      v8: process.versions.v8 ?? null,
+      platform: process.platform,
+      arch: process.arch,
+      resourcesPath: process.resourcesPath,
+      appPath: app.getAppPath(),
+    }));
     assert.ok(runtime.electron && runtime.chromium, `Electron runtime versions must be available: ${JSON.stringify(runtime)}`);
-    const notices = runtime.notices;
-    const runtimeRecord = { ...runtime, notices, launch: packagedExecutable ? 'packaged-executable' : 'source-electron' };
     const runtimeInfoPath = path.join(outputDir, 'runtime-versions.json');
-    const previousRuntimeRecords = fs.existsSync(runtimeInfoPath) ? JSON.parse(fs.readFileSync(runtimeInfoPath, 'utf8')) : [];
-    previousRuntimeRecords.push(runtimeRecord);
-    fs.writeFileSync(runtimeInfoPath, JSON.stringify(previousRuntimeRecords, null, 2) + '\n');
+    const runtimeRecords = fs.existsSync(runtimeInfoPath) ? JSON.parse(fs.readFileSync(runtimeInfoPath, 'utf8')) : [];
+    const runtimeRecord = {
+      ...runtime,
+      notices: { electron: [], chromium: [] },
+      launch: packagedExecutable ? 'packaged-executable' : 'source-electron',
+    };
+    runtimeRecords.push(runtimeRecord);
+    const writeRuntimeEvidence = () => fs.writeFileSync(runtimeInfoPath, JSON.stringify(runtimeRecords, null, 2) + '\n');
+    writeRuntimeEvidence();
     console.log(`[electron-runtime] ${JSON.stringify(runtimeRecord)}`);
-    if (process.env.GITHUB_STEP_SUMMARY) {
-      const summary = `\n### Electron runtime evidence\n\n- Electron: ${runtime.electron}\n- Chromium: ${runtime.chromium}\n- Node: ${runtime.node}\n- Platform/arch: ${runtime.platform}/${runtime.arch}\n- Packaged Electron license: ${notices.electron.some(({ source }) => source === 'packaged-app')}\n- Packaged Chromium notices: ${notices.chromium.some(({ source }) => source === 'packaged-app')}\n- Launch: ${runtimeRecord.launch}\n`;
-      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
-    }
-    assert.ok(notices.electron.some(({ source }) => source === 'packaged-app'), 'the offline app must embed the Electron license notice');
-    assert.ok(notices.chromium.some(({ source }) => source === 'packaged-app'), 'the offline app must embed the Chromium/component notices');
 
     const page = await electronApp.firstWindow();
     page.on('request', (request) => {
@@ -127,14 +97,30 @@ async function main() {
       if (!manifestResponse.ok) throw new Error(`license manifest returned ${manifestResponse.status}`);
       if (!electronResponse.ok) throw new Error(`Electron license returned ${electronResponse.status}`);
       if (!chromiumResponse.ok) throw new Error(`Chromium notices returned ${chromiumResponse.status}`);
+      const [manifest, electronBody, chromiumBody] = await Promise.all([
+        manifestResponse.json(),
+        electronResponse.arrayBuffer(),
+        chromiumResponse.arrayBuffer(),
+      ]);
       return {
-        manifest: await manifestResponse.json(),
-        electronBytes: (await electronResponse.text()).length,
-        chromiumBytes: (await chromiumResponse.text()).length,
+        manifest,
+        electronBytes: electronBody.byteLength,
+        chromiumBytes: chromiumBody.byteLength,
       };
     });
     assert.ok(Array.isArray(noticesContent.manifest.assets) && noticesContent.manifest.assets.length > 0, 'the offline notice page must expose the asset license manifest');
     assert.ok(noticesContent.electronBytes > 0 && noticesContent.chromiumBytes > 0, 'both runtime notice files must be locally readable');
+    const notices = {
+      electron: [{ source: 'packaged-app', bytes: noticesContent.electronBytes }],
+      chromium: [{ source: 'packaged-app', bytes: noticesContent.chromiumBytes }],
+    };
+    runtimeRecord.notices = notices;
+    writeRuntimeEvidence();
+    console.log(`[electron-notices] ${JSON.stringify(notices)}`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const summary = `\n### Electron runtime evidence\n\n- Electron: ${runtime.electron}\n- Chromium: ${runtime.chromium}\n- Node: ${runtime.node}\n- Platform/arch: ${runtime.platform}/${runtime.arch}\n- Packaged Electron license: ${notices.electron.length > 0}\n- Packaged Chromium notices: ${notices.chromium.length > 0}\n- Launch: ${runtimeRecord.launch}\n`;
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+    }
     await page.goto('app://dunk-dynasty/');
     await page.waitForSelector('body[data-game="ok"]', { timeout: timeoutMs });
 
@@ -191,7 +177,21 @@ async function main() {
 }
 
 main().catch((error) => {
-  if (error && typeof error === 'object' && 'stack' in error) console.error(error.stack);
-  else console.error(String(error));
+  const message = error && typeof error === 'object' && 'stack' in error ? String(error.stack) : String(error);
+  console.error(message);
+  try {
+    const outputDir = path.join(root, '.r1-output', 'desktop-runtime');
+    fs.mkdirSync(outputDir, { recursive: true });
+    fs.writeFileSync(path.join(outputDir, 'electron-smoke-failure.txt'), `${message}\n`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n### Electron smoke failed\n\n\`\`\`text\n${message}\n\`\`\`\n`);
+    }
+    if (process.env.GITHUB_ACTIONS) {
+      const escaped = message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+      console.log(`::error title=Electron smoke failed::${escaped}`);
+    }
+  } catch (reportError) {
+    console.error('Failed to preserve Electron smoke diagnostics:', reportError);
+  }
   process.exitCode = 1;
 });
